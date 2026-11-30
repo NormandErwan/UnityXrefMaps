@@ -19,8 +19,9 @@ BEFORE any response, plan or action:
   `PackageReference` in a `.csproj` carries no `Version`.
 - Renovate's open issue "Dependency Dashboard" is not a backlog task. Its automerge rules:
   `renovate.json`.
-- Line endings: `.cs` files are LF since PR #13. A diff that rewrites a whole file means its line
-  endings changed: restore them before committing.
+- Line endings: LF everywhere except `*.cmd`/`*.bat`, enforced by `.gitattributes` and
+  `.editorconfig`. A diff that rewrites a whole file means its line endings changed: restore them
+  before committing.
 - Git tags: UnityCsReference uses lightweight tags; needle-mirror package repositories use
   annotated tags. Code reading `Tag.Target` must handle both.
 - Commits and PR titles: Conventional Commits (`fix:`, `feat:`, `ci:`, `chore(deps):`).
