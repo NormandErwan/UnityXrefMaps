@@ -22,29 +22,51 @@ namespace UnityXrefMaps
             }
         }
 
-        // https://docs.unity3d.com/Packages/com.unity.package-manager-doctools@3.14/manual/index.html
-        // https://github.com/dotnet/docfx/blob/main/src/Docfx.Dotnet/SymbolUrlResolver.cs#L37
+        /// <summary>
+        /// Returns the href of a package API entry, following the URL layout DocFX uses for the package API sites.
+        /// </summary>
+        /// <param name="apiUrl">The root URL of the package API, e.g. <c>https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/</c>.</param>
+        /// <param name="type">The kind of entry: the comment id prefix (<c>N</c>, <c>T</c>, <c>M</c>, <c>P</c>, <c>F</c>, <c>E</c>, <c>Overload</c>).</param>
+        /// <param name="uid">The uid of the entry, without the comment id prefix.</param>
+        /// <returns>
+        /// A namespace or a type: its own page (<c>{apiUrl}{uid}.html</c>). Any member: the page of its declaring type,
+        /// with an anchor made of its uid where every non-word character becomes <c>_</c>.
+        /// </returns>
+        /// <seealso href="https://docs.unity3d.com/Packages/com.unity.package-manager-doctools@3.14/manual/index.html"/>
+        /// <seealso href="https://github.com/dotnet/docfx/blob/main/src/Docfx.Dotnet/SymbolUrlResolver.cs#L37"/>
         private static string FixPackage(string apiUrl, string type, string uid)
         {
-            switch (type)
+            if (type is "N" or "T")
             {
-                case "N":
-                case "T":
-                    return $"{apiUrl}{uid}.html";
-                default:
-                    // A member is documented on its declaring type's page, under an anchor made from its uid
-                    return $"{apiUrl}{GetDeclaringTypeFullName(uid)}.html#{NonWordCharRegex().Replace(uid, "_")}";
+                return $"{apiUrl}{uid}.html";
             }
+
+            string anchor = NonWordCharRegex().Replace(uid, "_");
+
+            return $"{apiUrl}{GetDeclaringTypeFullName(uid)}.html#{anchor}";
         }
 
-        // The uid without its parameters and its last segment. The member name is not used: it differs from the uid for
-        // constructors (#ctor), operators (op_*), indexers (Item) and finalizers (Finalize).
-        private static string GetDeclaringTypeFullName(string uid)
+        /// <summary>
+        /// Returns the full name of the type that declares a member, read from the member's uid.
+        /// </summary>
+        /// <remarks>
+        /// A member uid is <c>Namespace.Type.Member</c>, followed for a method by its parameter list and, for a
+        /// conversion operator, by its return type: <c>Namespace.Type.op_Implicit(Namespace.Source)~Namespace.Target</c>.
+        /// The parameter list can hold dots, so it is removed first; the declaring type is then everything before the
+        /// last dot. The member's display name is not used: it differs from its uid for constructors (<c>#ctor</c>),
+        /// operators (<c>op_Equality</c>), indexers (<c>Item</c>) and finalizers (<c>Finalize</c>).
+        /// </remarks>
+        /// <example>
+        /// <c>UnityEngine.InputSystem.InputActionMap.#ctor(System.String)</c> gives <c>UnityEngine.InputSystem.InputActionMap</c>.
+        /// </example>
+        private static string GetDeclaringTypeFullName(string memberUid)
         {
-            int parametersIndex = uid.IndexOf('(');
-            string memberFullName = parametersIndex < 0 ? uid : uid.Substring(0, parametersIndex);
+            int parameterListStart = memberUid.IndexOf('(');
+            string memberFullName = parameterListStart < 0 ? memberUid : memberUid[..parameterListStart];
 
-            return memberFullName.Substring(0, Math.Max(memberFullName.LastIndexOf('.'), 0));
+            int memberNameStart = memberFullName.LastIndexOf('.');
+
+            return memberNameStart < 0 ? string.Empty : memberFullName[..memberNameStart];
         }
 
         private static string FixUnity(string apiUrl, string type, string uid, IEnumerable<string> hrefNamespacesToTrim)
