@@ -45,7 +45,10 @@ internal static partial class RepositoryExtensions
 
             repository.RemoveUntrackedFiles();
         }
-        catch (Exception) { }
+        catch (Exception exception)
+        {
+            logger.LogWarning(exception, "Failed to remove untracked files");
+        }
     }
 
     public static IEnumerable<(string name, string release)> GetLatestVersions(this Repository unityRepository)

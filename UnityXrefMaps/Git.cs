@@ -17,11 +17,21 @@ internal static class Git
     /// <returns>The synced repository on the latest commit of the specified branch.</returns>
     public static Repository GetSyncRepository(string sourceUrl, string path, string branch, ILogger logger)
     {
-        // Clone this repository to the specified branch if it doesn't exist
-        bool clone = !Directory.Exists(path);
+        // Clone this repository to the specified branch if it doesn't exist or is not a valid repository
+        bool clone = !Repository.IsValid(path);
 
         if (clone)
         {
+            if (Directory.Exists(path))
+            {
+                if (logger.IsEnabled(LogLevel.Warning))
+                {
+                    logger.LogWarning("'{Path}' exists but is not a valid repository, deleting it", path);
+                }
+
+                DeleteDirectory(path);
+            }
+
             if (logger.IsEnabled(LogLevel.Information))
             {
                 logger.LogInformation("Cloning {SourceUrl} to {Path}", sourceUrl, path);
@@ -62,5 +72,16 @@ internal static class Git
         }
 
         return repository;
+    }
+
+    private static void DeleteDirectory(string path)
+    {
+        // Git object files are read-only on some platforms, which blocks the deletion.
+        foreach (string file in Directory.EnumerateFiles(path, "*", SearchOption.AllDirectories))
+        {
+            File.SetAttributes(file, FileAttributes.Normal);
+        }
+
+        Directory.Delete(path, recursive: true);
     }
 }
