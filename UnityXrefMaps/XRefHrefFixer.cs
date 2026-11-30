@@ -11,11 +11,10 @@ namespace UnityXrefMaps
             string[] parts = xrefMapReference.CommentId!.Split(':');
             string type = parts[0];
             string uid = parts[1];
-            string name = xrefMapReference.Name!;
 
             if (isPackage)
             {
-                return FixPackage(apiUrl, name, type, uid);
+                return FixPackage(apiUrl, type, uid);
             }
             else
             {
@@ -25,41 +24,21 @@ namespace UnityXrefMaps
 
         // https://docs.unity3d.com/Packages/com.unity.package-manager-doctools@3.14/manual/index.html
         // https://github.com/dotnet/docfx/blob/main/src/Docfx.Dotnet/SymbolUrlResolver.cs#L37
-        private static string FixPackage(string apiUrl, string name, string type, string uid)
+        private static string FixPackage(string apiUrl, string type, string uid)
         {
-            string classFullName;
-
             switch (type)
             {
                 case "N":
                 case "T":
-                    string _namespace = uid;
-
-                    return $"{apiUrl}{_namespace}.html";
-                case "M":
-                    Match methodNameMatch = MethodNameRegex().Match(name);
-
-                    // The regex needs a '(': without it, use the name as is
-                    string methodName = methodNameMatch.Success ? name.Substring(0, methodNameMatch.Groups[1].Value.Length) : name;
-
-                    int methodNameIndex = uid.IndexOf(methodName);
-
-                    classFullName = methodNameIndex > 0 ? uid.Substring(0, methodNameIndex - 1) : GetDeclaringTypeFullName(uid);
-
-                    return $"{apiUrl}{classFullName}.html#{NonWordCharRegex().Replace(uid, "_")}";
-                case "P":
-                case "F":
+                    return $"{apiUrl}{uid}.html";
                 default:
-                    int nameIndex = uid.IndexOf(name);
-
-                    classFullName = nameIndex > 0 ? uid.Substring(0, nameIndex - 1) : GetDeclaringTypeFullName(uid);
-
-                    return $"{apiUrl}{classFullName}.html#{NonWordCharRegex().Replace(uid, "_")}";
+                    // A member is documented on its declaring type's page, under an anchor made from its uid
+                    return $"{apiUrl}{GetDeclaringTypeFullName(uid)}.html#{NonWordCharRegex().Replace(uid, "_")}";
             }
         }
 
-        // Fallback when the member name is not found in the uid: the declaring type is the uid without its parameters and last segment.
-        // The type page exists on the package API site; the anchor is kept and falls back to the top of the page when absent.
+        // The uid without its parameters and its last segment. The member name is not used: it differs from the uid for
+        // constructors (#ctor), operators (op_*), indexers (Item) and finalizers (Finalize).
         private static string GetDeclaringTypeFullName(string uid)
         {
             int parametersIndex = uid.IndexOf('(');
@@ -134,8 +113,5 @@ namespace UnityXrefMaps
 
         [GeneratedRegex(@"\W")]
         private static partial Regex NonWordCharRegex();
-
-        [GeneratedRegex(@"([^<>]*).*\(")]
-        private static partial Regex MethodNameRegex();
     }
 }

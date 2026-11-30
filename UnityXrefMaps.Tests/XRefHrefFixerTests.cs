@@ -92,9 +92,11 @@ namespace UnityXrefMaps.Tests
             Assert.Equal(expected, href);
         }
 
-        // Real references from a DocFX xref map of com.unity.inputsystem whose name is not in their uid (indexers,
-        // operators, finalizers). The expected hrefs are the ones DocFX generated for them.
+        // Real references from a DocFX xref map of com.unity.inputsystem whose name differs from their uid (constructors,
+        // indexers, operators, finalizers). The expected hrefs are the ones DocFX generated for them.
         [Theory]
+        [InlineData("InputAction()", "M:UnityEngine.InputSystem.InputAction.#ctor", "UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction__ctor")]
+        [InlineData("InputActionMap(string)", "M:UnityEngine.InputSystem.InputActionMap.#ctor(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap__ctor_System_String_")]
         [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionAsset.Item(System.String)", "UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Item_System_String_")]
         [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionMap.Item(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap_Item_System_String_")]
         [InlineData("operator ==(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Equality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Equality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
