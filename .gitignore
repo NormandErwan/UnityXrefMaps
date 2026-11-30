@@ -426,3 +426,7 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Claude Code: regenerated each session by .claude/hooks/session-start.sh
+.claude/CLAUDE.md
+.claude/skills/

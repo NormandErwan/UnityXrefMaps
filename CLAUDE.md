@@ -1,0 +1,27 @@
+# CLAUDE.md
+
+## Session Bootstrap
+
+`.claude/CLAUDE.md` and `.claude/skills/` are regenerated automatically at every session start by
+`.claude/hooks/session-start.sh`, which pulls them fresh from https://github.com/NormandErwan/Claude.
+They are never committed here (see `.gitignore`) - no manual sync step needed.
+
+BEFORE any response, plan or action:
+
+1. Read and follow `.claude/CLAUDE.md`.
+   If the file cannot be read, stop and report the error before proceeding.
+
+## Repository conventions
+
+- Prerequisites, build and test command: `README.md` "Contribute". CI runs the same command
+  (`.github/workflows/ci.yml`).
+- Packages: Central Package Management. Versions live only in `Directory.Packages.props`; a
+  `PackageReference` in a `.csproj` carries no `Version`.
+- Renovate's open issue "Dependency Dashboard" is not a backlog task. Its automerge rules:
+  `renovate.json`.
+- Line endings: `.cs` files are LF since PR #13. A diff that rewrites a whole file means its line
+  endings changed: restore them before committing.
+- Git tags: UnityCsReference uses lightweight tags; needle-mirror package repositories use
+  annotated tags. Code reading `Tag.Target` must handle both.
+- Commits and PR titles: Conventional Commits (`fix:`, `feat:`, `ci:`, `chore(deps):`).
+- Backlog: GitHub issues, conventions in `BACKLOG.md`.
