@@ -133,6 +133,18 @@ internal sealed partial class BuildCommand : RootCommand
             {
                 Match versionMatch = VersionRegex().Match(repositoryTag);
 
+                if (!versionMatch.Success)
+                {
+                    result = false;
+
+                    if (logger.IsEnabled(LogLevel.Error))
+                    {
+                        logger.LogError("Skipping '{RepositoryTag}': it does not contain a major.minor.patch version", repositoryTag);
+                    }
+
+                    continue;
+                }
+
                 string shortVersion = $"{versionMatch.Groups["majorVersion"].Value}.{versionMatch.Groups["minorVersion"].Value}";
 
                 if (logger.IsEnabled(LogLevel.Information))
