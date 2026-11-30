@@ -246,7 +246,25 @@ jobs:
           path: ${{ runner.temp }}/xref_artifacts
           merge-multiple: true
 
+      - name: Check that at least one xref map was generated
+        id: check-xref-maps
+        shell: pwsh
+        env:
+          XREF_ARTIFACTS_PATH: ${{ runner.temp }}/xref_artifacts
+        run: |
+          $maps = @(Get-ChildItem -Path $env:XREF_ARTIFACTS_PATH -Filter xrefmap.yml -Recurse -File -ErrorAction SilentlyContinue)
+
+          $found = if ($maps.Count -gt 0) { 'true' } else { 'false' }
+
+          if ($found -eq 'false')
+          {
+            Write-Output '::warning::No xref map was generated, skipping the deployment.'
+          }
+
+          Write-Output "found=$found" >> $env:GITHUB_OUTPUT
+
       - name: Deploy pages
+        if: ${{ steps.check-xref-maps.outputs.found == 'true' }}
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
