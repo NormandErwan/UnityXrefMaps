@@ -29,6 +29,18 @@ namespace UnityXrefMaps.Tests
         }
 
         [Fact]
+        public void TrimNamespaces_NotSet_IsEmpty()
+        {
+            // --trimNamespaces is optional (packages do not use it): System.CommandLine returns an empty array, not null.
+            BuildCommand buildCommand = new(new LoggerFactory());
+
+            string[]? trimNamespaces = buildCommand.Parse([]).GetValue<string[]>("--trimNamespaces");
+
+            Assert.NotNull(trimNamespaces);
+            Assert.Empty(trimNamespaces);
+        }
+
+        [Fact]
         public async Task RepositoryTag_NotMatchingVersion_IsSkippedWithError()
         {
             const string branch = "main";

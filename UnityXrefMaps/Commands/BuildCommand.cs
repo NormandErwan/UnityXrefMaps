@@ -218,7 +218,7 @@ internal sealed partial class BuildCommand : RootCommand
 
                 XrefMap xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
 
-                xrefMap.References = [.. xrefMapService.Process(string.Format(apiUrl!, shortVersion), xrefMap.References!, trimNamespaces!, isPackage)];
+                xrefMap.References = [.. xrefMapService.Process(string.Format(apiUrl!, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
 
                 await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
             }
