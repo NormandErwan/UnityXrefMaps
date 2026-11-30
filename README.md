@@ -64,7 +64,7 @@ You need to provide at least:
 Example:
 
 ```bash
-unityxrefmaps \
+unityXrefMaps \
     --repositoryPath xref/Unity/Repository \
     --repositoryTags 6000.0.1f1 \
     --trimNamespaces UnityEditor \
@@ -82,7 +82,7 @@ You need to provide at least:
 Example:
 
 ```bash
-unityxrefmaps \
+unityXrefMaps \
     --repositoryUrl "https://github.com/needle-mirror/com.unity.inputsystem.git" \
     --repositoryTags '1.0.0' \
     --apiUrl "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/"
@@ -105,8 +105,9 @@ unityXrefMaps test \
 
 - To run this program:
 
-    1. Install [.NET 9.0](https://dotnet.microsoft.com/download/dotnet) SDK.
-    2. Install [DocFX](https://www.nuget.org/packages/docfx).
+    1. Install the [.NET SDK](https://dotnet.microsoft.com/download/dotnet) matching the projects' `TargetFramework`
+       (.NET 10).
+    2. Install [DocFX](https://www.nuget.org/packages/docfx) as a global tool: `dotnet tool install --global docfx`.
     3. Clone this repository on your computer.
     4. Open a terminal on the cloned repository and run:
 
@@ -114,6 +115,16 @@ unityXrefMaps test \
         cd UnityXrefMaps
         dotnet run
         ```
+
+- To build and run the tests, as the CI does:
+
+    ```sh
+    dotnet test -c Release
+    ```
+
+  The tests need DocFX installed and network access: `CommandTests` clone
+  [com.unity.inputsystem](https://github.com/needle-mirror/com.unity.inputsystem) and check the generated links
+  online, so they run for minutes.
 
 - For any question or comment, please [open a new issue](https://github.com/NormandErwan/UnityXrefMaps/issues/new).
 

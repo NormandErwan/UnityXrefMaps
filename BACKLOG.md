@@ -1,13 +1,13 @@
 # Backlog
 
-Work not done yet, one GitHub issue per task, one milestone per plan. Format and rules: the `backlog` skill.
+Work not done yet, one GitHub issue per task. Format and rules: the `backlog` skill.
 
 ## Conventions
 
-- Tracker: GitHub issues (NormandErwan/UnityXrefMaps), plans as milestones
+- Tracker: GitHub issues (NormandErwan/UnityXrefMaps), plans as a parent issue with sub-issues or a GitHub Project
 - New tasks: add without asking
-- Finished task: delete its section
-- Finished plan: delete its section
+- Finished task: close its issue, linking the PR
+- Finished plan: close its parent issue, or archive its Project
 - Owner steps: on
 - Extra fields: none
 
