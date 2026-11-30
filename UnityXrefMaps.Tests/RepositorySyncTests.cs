@@ -6,94 +6,95 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Testing;
 using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
-namespace UnityXrefMaps.Tests;
-
-public sealed class RepositorySyncTests : IDisposable
+namespace UnityXrefMaps.Tests
 {
-    private readonly string _sourcePath = TestRepository.NewTempPath();
-    private readonly string _clonePath = TestRepository.NewTempPath();
-
-    public void Dispose()
+    public sealed class RepositorySyncTests : IDisposable
     {
-        TestRepository.Delete(_sourcePath);
-        TestRepository.Delete(_clonePath);
-    }
+        private readonly string _sourcePath = TestRepository.NewTempPath();
+        private readonly string _clonePath = TestRepository.NewTempPath();
 
-    private string InitSource()
-    {
-        Repository.Init(_sourcePath);
-        using var source = new Repository(_sourcePath);
-        TestRepository.Commit(source, "initial", DateTimeOffset.UtcNow);
+        public void Dispose()
+        {
+            TestRepository.Delete(_sourcePath);
+            TestRepository.Delete(_clonePath);
+        }
 
-        return source.Head.FriendlyName;
-    }
+        private string InitSource()
+        {
+            Repository.Init(_sourcePath);
+            using var source = new Repository(_sourcePath);
+            TestRepository.Commit(source, "initial", DateTimeOffset.UtcNow);
 
-    [Fact]
-    public void GetSyncRepository_EmptyFolder_Clones()
-    {
-        string branch = InitSource();
-        Directory.CreateDirectory(_clonePath);
+            return source.Head.FriendlyName;
+        }
 
-        using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger());
+        [Fact]
+        public void GetSyncRepository_EmptyFolder_Clones()
+        {
+            string branch = InitSource();
+            Directory.CreateDirectory(_clonePath);
 
-        Assert.True(Repository.IsValid(_clonePath));
-    }
+            using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger());
 
-    [Fact]
-    public void GetSyncRepository_FolderWithoutGit_ThrowsAndKeepsFiles()
-    {
-        string branch = InitSource();
+            Assert.True(Repository.IsValid(_clonePath));
+        }
 
-        // A mistyped path pointing at unrelated files.
-        Directory.CreateDirectory(_clonePath);
-        string unrelated = Path.Combine(_clonePath, "unrelated.txt");
-        File.WriteAllText(unrelated, "keep me");
+        [Fact]
+        public void GetSyncRepository_FolderWithoutGit_ThrowsAndKeepsFiles()
+        {
+            string branch = InitSource();
 
-        Assert.Throws<InvalidOperationException>(() => Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()));
-        Assert.True(File.Exists(unrelated));
-    }
+            // A mistyped path pointing at unrelated files.
+            Directory.CreateDirectory(_clonePath);
+            string unrelated = Path.Combine(_clonePath, "unrelated.txt");
+            File.WriteAllText(unrelated, "keep me");
 
-    [Fact]
-    public void GetSyncRepository_BrokenRepositoryFolder_DeletesAndReClones()
-    {
-        string branch = InitSource();
+            Assert.Throws<InvalidOperationException>(() => Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()));
+            Assert.True(File.Exists(unrelated));
+        }
 
-        // A broken clone, e.g. left by an interrupted clone: a `.git` folder that is not a valid repository.
-        Directory.CreateDirectory(Path.Combine(_clonePath, ".git"));
-        string stale = Path.Combine(_clonePath, "stale.txt");
-        File.WriteAllText(stale, "stale");
+        [Fact]
+        public void GetSyncRepository_BrokenRepositoryFolder_DeletesAndReClones()
+        {
+            string branch = InitSource();
 
-        FakeLogger logger = new();
+            // A broken clone, e.g. left by an interrupted clone: a `.git` folder that is not a valid repository.
+            Directory.CreateDirectory(Path.Combine(_clonePath, ".git"));
+            string stale = Path.Combine(_clonePath, "stale.txt");
+            File.WriteAllText(stale, "stale");
 
-        using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, logger);
+            FakeLogger logger = new();
 
-        Assert.True(Repository.IsValid(_clonePath));
-        Assert.False(File.Exists(stale));
-        Assert.Equal(branch, repository.Head.FriendlyName);
-    }
+            using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, logger);
 
-    [Fact]
-    [UnsupportedOSPlatform("windows")]
-    public void HardReset_RemoveUntrackedFilesFails_LogsWarningWithException()
-    {
-        Assert.SkipWhen(OperatingSystem.IsWindows(), "Relies on POSIX folder permissions.");
-        Assert.SkipWhen(Environment.UserName == "root", "Root ignores folder permissions.");
+            Assert.True(Repository.IsValid(_clonePath));
+            Assert.False(File.Exists(stale));
+            Assert.Equal(branch, repository.Head.FriendlyName);
+        }
 
-        Repository.Init(_clonePath);
-        using var repository = new Repository(_clonePath);
-        TestRepository.Commit(repository, "initial", DateTimeOffset.UtcNow);
+        [Fact]
+        [UnsupportedOSPlatform("windows")]
+        public void HardReset_RemoveUntrackedFilesFails_LogsWarningWithException()
+        {
+            Assert.SkipWhen(OperatingSystem.IsWindows(), "Relies on POSIX folder permissions.");
+            Assert.SkipWhen(Environment.UserName == "root", "Root ignores folder permissions.");
 
-        // An untracked file in a read-only folder cannot be deleted.
-        string folder = Path.Combine(_clonePath, "locked");
-        Directory.CreateDirectory(folder);
-        File.WriteAllText(Path.Combine(folder, "untracked.txt"), "untracked");
-        File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+            Repository.Init(_clonePath);
+            using var repository = new Repository(_clonePath);
+            TestRepository.Commit(repository, "initial", DateTimeOffset.UtcNow);
 
-        FakeLogger logger = new();
+            // An untracked file in a read-only folder cannot be deleted.
+            string folder = Path.Combine(_clonePath, "locked");
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "untracked.txt"), "untracked");
+            File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserExecute);
 
-        repository.HardReset("HEAD", logger);
+            FakeLogger logger = new();
 
-        FakeLogRecord warning = Assert.Single(logger.Collector.GetSnapshot(), record => record.Level == LogLevel.Warning);
-        Assert.NotNull(warning.Exception);
+            repository.HardReset("HEAD", logger);
+
+            FakeLogRecord warning = Assert.Single(logger.Collector.GetSnapshot(), record => record.Level == LogLevel.Warning);
+            Assert.NotNull(warning.Exception);
+        }
     }
 }

@@ -48,7 +48,10 @@ internal static partial class RepositoryExtensions
         }
         catch (Exception exception)
         {
-            logger.LogWarning(exception, "Failed to remove untracked files");
+            if (logger.IsEnabled(LogLevel.Warning))
+            {
+                logger.LogWarning(exception, "Failed to remove untracked files");
+            }
         }
     }
 
