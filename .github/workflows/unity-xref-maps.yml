@@ -33,10 +33,10 @@ jobs:
       - name: Get UnityCsReference repository tags
         shell: pwsh
         id: get-unity-repository-tags
+        env:
+          REPOSITORY_PATH: ${{ steps.clone-unity-cs-reference-repository.outputs.repositoryPath }}
         run: |
-          $repositoryPath = '${{ steps.clone-unity-cs-reference-repository.outputs.repositoryPath }}'
-
-          Push-Location $repositoryPath
+          Push-Location $env:REPOSITORY_PATH
 
           $sortedRepositoryTagObjects = git tag
             | ForEach-Object {
@@ -54,8 +54,10 @@ jobs:
       - name: Get Unity repository versions and filter
         shell: pwsh
         id: set-unity-repository-versions
+        env:
+          TAGS: ${{ steps.get-unity-repository-tags.outputs.tags }}
         run: |
-          $tagsString = '${{ steps.get-unity-repository-tags.outputs.tags }}' | ConvertFrom-Json
+          $tagsString = $env:TAGS | ConvertFrom-Json
 
           $repositoryVersions = $tagsString
             | ForEach-Object {
@@ -149,9 +151,12 @@ jobs:
       - name: Resolve versions
         shell: pwsh
         id: resolve-versions
+        env:
+          REPOSITORY_VERSIONS: ${{ steps.set-unity-repository-versions.outputs.versions }}
+          RELEASES_VERSIONS: ${{ steps.set-unity-releases-versions.outputs.versions }}
         run: |
-          $repositoryVersions = '${{ steps.set-unity-repository-versions.outputs.versions }}' | ConvertFrom-Json
-          $versions = '${{ steps.set-unity-releases-versions.outputs.versions }}' | ConvertFrom-Json
+          $repositoryVersions = $env:REPOSITORY_VERSIONS | ConvertFrom-Json
+          $versions = $env:RELEASES_VERSIONS | ConvertFrom-Json
 
           $resolvedVersions = @()
 
@@ -200,10 +205,13 @@ jobs:
 
       - name: Generate Xref map
         shell: pwsh
+        env:
+          RESOLVED_VERSIONS: ${{ needs.get-unity-versions.outputs.unityResolvedVersions }}
+          SHORT_VERSION: ${{ matrix.shortVersion }}
         run: |
-          $versions = '${{ needs.get-unity-versions.outputs.unityResolvedVersions }}' | ConvertFrom-Json
+          $versions = $env:RESOLVED_VERSIONS | ConvertFrom-Json
 
-          $version = $versions | Where-Object { $_.ShortVersion -eq '${{ matrix.shortVersion }}' } | Select-Object -First 1
+          $version = $versions | Where-Object { $_.ShortVersion -eq $env:SHORT_VERSION } | Select-Object -First 1
 
           if ($version -eq $null)
           {
