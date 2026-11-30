@@ -19,19 +19,47 @@ public sealed class RepositorySyncTests : IDisposable
         TestRepository.Delete(_clonePath);
     }
 
-    [Fact]
-    public void GetSyncRepository_ExistingNonRepositoryFolder_DeletesAndReClones()
+    private string InitSource()
     {
         Repository.Init(_sourcePath);
-        string branch;
-        using (var source = new Repository(_sourcePath))
-        {
-            TestRepository.Commit(source, "initial", DateTimeOffset.UtcNow);
-            branch = source.Head.FriendlyName;
-        }
+        using var source = new Repository(_sourcePath);
+        TestRepository.Commit(source, "initial", DateTimeOffset.UtcNow);
 
-        // A folder that exists but is not a repository, e.g. left by an interrupted clone.
+        return source.Head.FriendlyName;
+    }
+
+    [Fact]
+    public void GetSyncRepository_EmptyFolder_Clones()
+    {
+        string branch = InitSource();
         Directory.CreateDirectory(_clonePath);
+
+        using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger());
+
+        Assert.True(Repository.IsValid(_clonePath));
+    }
+
+    [Fact]
+    public void GetSyncRepository_FolderWithoutGit_ThrowsAndKeepsFiles()
+    {
+        string branch = InitSource();
+
+        // A mistyped path pointing at unrelated files.
+        Directory.CreateDirectory(_clonePath);
+        string unrelated = Path.Combine(_clonePath, "unrelated.txt");
+        File.WriteAllText(unrelated, "keep me");
+
+        Assert.Throws<InvalidOperationException>(() => Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()));
+        Assert.True(File.Exists(unrelated));
+    }
+
+    [Fact]
+    public void GetSyncRepository_BrokenRepositoryFolder_DeletesAndReClones()
+    {
+        string branch = InitSource();
+
+        // A broken clone, e.g. left by an interrupted clone: a `.git` folder that is not a valid repository.
+        Directory.CreateDirectory(Path.Combine(_clonePath, ".git"));
         string stale = Path.Combine(_clonePath, "stale.txt");
         File.WriteAllText(stale, "stale");
 

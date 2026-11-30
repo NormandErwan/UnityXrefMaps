@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Linq;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
 using LogLevel = Microsoft.Extensions.Logging.LogLevel;
@@ -22,11 +24,18 @@ internal static class Git
 
         if (clone)
         {
-            if (Directory.Exists(path))
+            if (Directory.Exists(path) && Directory.EnumerateFileSystemEntries(path).Any())
             {
+                // Only a broken clone is deleted: a mistyped path must not erase unrelated files.
+                if (!Path.Exists(Path.Combine(path, ".git")))
+                {
+                    throw new InvalidOperationException(
+                        $"'{path}' is not empty and is not a Git repository. Delete it or choose another repository path.");
+                }
+
                 if (logger.IsEnabled(LogLevel.Warning))
                 {
-                    logger.LogWarning("'{Path}' exists but is not a valid repository, deleting it", path);
+                    logger.LogWarning("'{Path}' holds a broken Git repository, deleting it", path);
                 }
 
                 DeleteDirectory(path);
