@@ -91,5 +91,27 @@ namespace UnityXrefMaps.Tests
 
             Assert.Equal(expected, href);
         }
+
+        // Real references from a DocFX xref map of com.unity.inputsystem whose name is not in their uid (indexers,
+        // operators, finalizers). The expected hrefs are the ones DocFX generated for them.
+        [Theory]
+        [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionAsset.Item(System.String)", "UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Item_System_String_")]
+        [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionMap.Item(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap_Item_System_String_")]
+        [InlineData("operator ==(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Equality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Equality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
+        [InlineData("operator !=(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Inequality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Inequality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
+        [InlineData("~RebindingOperation()", "M:UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation.Finalize", "UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation.html#UnityEngine_InputSystem_InputActionRebindingExtensions_RebindingOperation_Finalize")]
+        [InlineData("implicit operator InputAction(InputActionReference)", "M:UnityEngine.InputSystem.InputActionReference.op_Implicit(UnityEngine.InputSystem.InputActionReference)~UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputActionReference.html#UnityEngine_InputSystem_InputActionReference_op_Implicit_UnityEngine_InputSystem_InputActionReference__UnityEngine_InputSystem_InputAction")]
+        public void Package_Fix_RealNameNotInUid_MatchesDocFxHref(string name, string commentId, string expectedPage)
+        {
+            const string apiUrl = "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/";
+
+            XrefMapReference xrefMapReference = new()
+            {
+                Name = name,
+                CommentId = commentId,
+            };
+
+            Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
+        }
     }
 }
