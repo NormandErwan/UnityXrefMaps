@@ -72,5 +72,24 @@ namespace UnityXrefMaps.Tests
 
             Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
         }
+
+        [Theory]
+        [InlineData("Enable", "M:UnityEngine.InputSystem.InputActionAsset.Enable", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Enable")]
+        [InlineData("Enable()", "M:UnityEngine.InputSystem.InputActionAsset.Disable", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Disable")]
+        [InlineData("Contains(InputAction)", "M:UnityEngine.InputSystem.InputActionAsset.Find(UnityEngine.InputSystem.InputAction)", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Find_UnityEngine_InputSystem_InputAction_")]
+        [InlineData("remoting", "P:UnityEngine.InputSystem.InputSystem.settings", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_settings")]
+        [InlineData("remoting", "F:UnityEngine.InputSystem.InputSystem.settings", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_settings")]
+        public void Package_Fix_NameNotInUid_FallsBackToDeclaringType(string name, string commentId, string expected)
+        {
+            XrefMapReference xrefMapReference = new()
+            {
+                Name = name,
+                CommentId = commentId,
+            };
+
+            string href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, Array.Empty<string>(), true);
+
+            Assert.Equal(expected, href);
+        }
     }
 }

@@ -39,18 +39,33 @@ namespace UnityXrefMaps
                 case "M":
                     Match methodNameMatch = MethodNameRegex().Match(name);
 
-                    string methodName = name.Substring(0, methodNameMatch.Groups[1].Value.Length);
+                    // The regex needs a '(': without it, use the name as is
+                    string methodName = methodNameMatch.Success ? name.Substring(0, methodNameMatch.Groups[1].Value.Length) : name;
 
-                    classFullName = uid.Substring(0, uid.IndexOf(methodName) - 1);
+                    int methodNameIndex = uid.IndexOf(methodName);
+
+                    classFullName = methodNameIndex > 0 ? uid.Substring(0, methodNameIndex - 1) : GetDeclaringTypeFullName(uid);
 
                     return $"{apiUrl}{classFullName}.html#{NonWordCharRegex().Replace(uid, "_")}";
                 case "P":
                 case "F":
                 default:
-                    classFullName = uid.Substring(0, uid.IndexOf(name) - 1);
+                    int nameIndex = uid.IndexOf(name);
+
+                    classFullName = nameIndex > 0 ? uid.Substring(0, nameIndex - 1) : GetDeclaringTypeFullName(uid);
 
                     return $"{apiUrl}{classFullName}.html#{NonWordCharRegex().Replace(uid, "_")}";
             }
+        }
+
+        // Fallback when the member name is not found in the uid: the declaring type is the uid without its parameters and last segment.
+        // The type page exists on the package API site; the anchor is kept and falls back to the top of the page when absent.
+        private static string GetDeclaringTypeFullName(string uid)
+        {
+            int parametersIndex = uid.IndexOf('(');
+            string memberFullName = parametersIndex < 0 ? uid : uid.Substring(0, parametersIndex);
+
+            return memberFullName.Substring(0, Math.Max(memberFullName.LastIndexOf('.'), 0));
         }
 
         private static string FixUnity(string apiUrl, string type, string uid, IEnumerable<string> hrefNamespacesToTrim)
