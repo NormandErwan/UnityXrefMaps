@@ -39,13 +39,28 @@ internal static partial class RepositoryExtensions
 
         repository.Reset(ResetMode.Hard, commit);
 
+        TryRemoveUntrackedFiles(repository, logger);
+    }
+
+    /// <summary>
+    /// Removes the untracked files of <paramref name="repository"/>. A failure is logged as a warning, not thrown:
+    /// leftover untracked files do not stop the build.
+    /// </summary>
+    private static void TryRemoveUntrackedFiles(Repository repository, ILogger logger)
+    {
         try
         {
             logger.LogInformation($"Removing untracked files");
 
             repository.RemoveUntrackedFiles();
         }
-        catch (Exception) { }
+        catch (Exception exception)
+        {
+            if (logger.IsEnabled(LogLevel.Warning))
+            {
+                logger.LogWarning(exception, "Failed to remove untracked files");
+            }
+        }
     }
 
     public static IEnumerable<(string name, string release)> GetLatestVersions(this Repository unityRepository)
