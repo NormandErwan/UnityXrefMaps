@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
@@ -80,7 +81,17 @@ internal static class Utils
         {
             if (!process.HasExited)
             {
-                process.Kill(entireProcessTree: true);
+                try
+                {
+                    process.Kill(entireProcessTree: true);
+
+                    // Kill is asynchronous: wait for the process, bounded in case it cannot be stopped.
+                    process.WaitForExit(TimeSpan.FromSeconds(10));
+                }
+                catch (Exception e) when (e is Win32Exception or AggregateException)
+                {
+                    // Some processes of the tree could not be killed: the cancellation still propagates.
+                }
             }
 
             throw;
@@ -100,9 +111,11 @@ internal static class Utils
     /// <returns><c>true</c> if the response status code is in the range 200-299.</returns>
     public static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default, HttpClient? httpClient = null)
     {
-        if (string.IsNullOrEmpty(uri))
+        // HttpClient throws outside HttpRequestException on these, which would stop the whole run.
+        if (!Uri.TryCreate(uri, UriKind.Absolute, out Uri? absoluteUri)
+            || (absoluteUri.Scheme != Uri.UriSchemeHttp && absoluteUri.Scheme != Uri.UriSchemeHttps))
         {
-            logger.LogError("Empty URI");
+            logger.LogError("Invalid URI '{Uri}'", uri);
 
             return false;
         }
