@@ -84,19 +84,29 @@ internal static class Utils
     /// </summary>
     /// <param name="uri">The URI to request.</param>
     /// <param name="maxAttempts">The maximum number of requests sent when the server answers 429 or 503.</param>
+    /// <param name="httpClient">The client sending the requests, <see cref="s_httpClient"/> when <c>null</c>.</param>
     /// <returns><c>true</c> if the response status code is in the range 200-299.</returns>
-    public static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default)
+    public static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default, HttpClient? httpClient = null)
     {
+        if (string.IsNullOrEmpty(uri))
+        {
+            logger.LogError("Empty URI");
+
+            return false;
+        }
+
+        httpClient ??= s_httpClient;
+
         try
         {
-            HttpResponseMessage response = await s_httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
+            HttpResponseMessage response = await httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
 
             for (int attempt = 1; attempt < maxAttempts && IsTransient(response.StatusCode); attempt++)
             {
                 await Task.Delay(GetRetryDelay(response, attempt), cancellationToken);
 
                 response.Dispose();
-                response = await s_httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
+                response = await httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
             }
 
             if (!response.IsSuccessStatusCode && response.StatusCode != System.Net.HttpStatusCode.NotFound)
@@ -109,6 +119,13 @@ internal static class Utils
         catch (HttpRequestException e)
         {
             logger.LogError(e, "Exception on {Uri}", uri);
+
+            return false;
+        }
+        catch (TaskCanceledException e) when (!cancellationToken.IsCancellationRequested)
+        {
+            // HttpClient.Timeout elapsed: the caller did not cancel.
+            logger.LogError(e, "Timeout on {Uri}", uri);
 
             return false;
         }

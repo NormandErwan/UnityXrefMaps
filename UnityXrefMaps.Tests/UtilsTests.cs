@@ -1,5 +1,6 @@
 using System;
 using System.Net;
+using System.Net.Http;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
@@ -63,6 +64,63 @@ namespace UnityXrefMaps.Tests
 
             Assert.Equal(expected, exists);
             Assert.Equal(maxAttempts, requestCount);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        public async Task TestUriExists_NullOrEmptyUri_ReturnsFalse(string? uri)
+        {
+            bool exists = await Utils.TestUriExists(
+                uri,
+                1,
+                NullLogger.Instance,
+                TestContext.Current.CancellationToken);
+
+            Assert.False(exists);
+        }
+
+        [Fact]
+        public async Task TestUriExists_Timeout_ReturnsFalse()
+        {
+            using var httpClient = new HttpClient(new HangingHandler()) { Timeout = TimeSpan.FromMilliseconds(100) };
+
+            bool exists = await Utils.TestUriExists(
+                "http://127.0.0.1/",
+                1,
+                NullLogger.Instance,
+                TestContext.Current.CancellationToken,
+                httpClient);
+
+            Assert.False(exists);
+        }
+
+        [Fact]
+        public async Task TestUriExists_CallerCancellation_Throws()
+        {
+            using var httpClient = new HttpClient(new HangingHandler());
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+            cts.CancelAfter(TimeSpan.FromMilliseconds(100));
+
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Utils.TestUriExists(
+                "http://127.0.0.1/",
+                1,
+                NullLogger.Instance,
+                cts.Token,
+                httpClient));
+        }
+
+        /// <summary>
+        /// Never answers until the request is cancelled.
+        /// </summary>
+        private sealed class HangingHandler : HttpMessageHandler
+        {
+            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+
+                throw new InvalidOperationException();
+            }
         }
 
         private static int GetFreePort()
