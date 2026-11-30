@@ -4,10 +4,10 @@ Work not done yet, one GitHub issue per task. Format and rules: the `backlog` sk
 
 ## Conventions
 
-- Tracker: GitHub issues (NormandErwan/UnityXrefMaps), plans as a parent issue with sub-issues or a GitHub Project
+- Tracker: GitHub issues (NormandErwan/UnityXrefMaps), plans as a parent issue with sub-issues
 - New tasks: add without asking
 - Finished task: close its issue, linking the PR
-- Finished plan: close its parent issue, or archive its Project
+- Finished plan: close its parent issue
 - Owner steps: on
 - Extra fields: none
 
