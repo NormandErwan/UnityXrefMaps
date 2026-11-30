@@ -205,10 +205,13 @@ jobs:
 
       - name: Generate Xref map
         shell: pwsh
+        env:
+          RESOLVED_VERSIONS: ${{ needs.get-unity-versions.outputs.unityResolvedVersions }}
+          SHORT_VERSION: ${{ matrix.shortVersion }}
         run: |
-          $versions = '${{ needs.get-unity-versions.outputs.unityResolvedVersions }}' | ConvertFrom-Json
+          $versions = $env:RESOLVED_VERSIONS | ConvertFrom-Json
 
-          $version = $versions | Where-Object { $_.ShortVersion -eq '${{ matrix.shortVersion }}' } | Select-Object -First 1
+          $version = $versions | Where-Object { $_.ShortVersion -eq $env:SHORT_VERSION } | Select-Object -First 1
 
           if ($version -eq $null)
           {
