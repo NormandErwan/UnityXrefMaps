@@ -50,6 +50,10 @@ namespace UnityXrefMaps.Tests
                 {
                     // Listener disposed.
                 }
+                catch (InvalidOperationException)
+                {
+                    // Listener stopped before the loop asked for the next request.
+                }
             }, TestContext.Current.CancellationToken);
 
             bool exists = await Utils.TestUriExists(
