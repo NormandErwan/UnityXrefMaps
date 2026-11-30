@@ -36,7 +36,7 @@ internal sealed class TestCommand : Command
 
             XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
 
-            ILogger logger = loggerFactory.CreateLogger<BuildCommand>();
+            ILogger logger = loggerFactory.CreateLogger<TestCommand>();
 
             string? xrefPath = parseResult.GetValue(xrefPathOption);
             int maxAttempts = parseResult.GetValue(maxAttemptsOption);
