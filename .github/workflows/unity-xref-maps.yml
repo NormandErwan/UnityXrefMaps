@@ -246,6 +246,19 @@ jobs:
           path: ${{ runner.temp }}/xref_artifacts
           merge-multiple: true
 
+      - name: Check that at least one xref map was generated
+        shell: pwsh
+        env:
+          XREF_ARTIFACTS_PATH: ${{ runner.temp }}/xref_artifacts
+        run: |
+          $maps = @(Get-ChildItem -Path $env:XREF_ARTIFACTS_PATH -Filter xrefmap.yml -Recurse -File -ErrorAction SilentlyContinue)
+
+          if ($maps.Count -eq 0)
+          {
+            Write-Output '::error::No xref map was generated, nothing to deploy.'
+            exit 1
+          }
+
       - name: Deploy pages
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
