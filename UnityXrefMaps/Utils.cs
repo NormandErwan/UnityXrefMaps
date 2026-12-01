@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
@@ -72,9 +73,45 @@ internal static class Utils
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
 
-        await process.WaitForExitAsync(cancellationToken);
+        try
+        {
+            await process.WaitForExitAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            KillProcessTree(process);
+
+            throw;
+        }
 
         return process.ExitCode;
+    }
+
+    /// <summary>
+    /// Kills the process and its children if it is still running.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="Process.Kill(bool)"/> returns before the process is gone, so this waits for it, bounded in case it
+    /// cannot be stopped. A <see cref="Win32Exception"/> or an <see cref="AggregateException"/> means some processes
+    /// of the tree could not be killed: they are swallowed so the caller's cancellation still propagates.
+    /// </remarks>
+    private static void KillProcessTree(Process process)
+    {
+        if (process.HasExited)
+        {
+            return;
+        }
+
+        try
+        {
+            process.Kill(entireProcessTree: true);
+
+            process.WaitForExit(TimeSpan.FromSeconds(10));
+        }
+        catch (Exception e) when (e is Win32Exception or AggregateException)
+        {
+            // Some processes of the tree could not be killed.
+        }
     }
 
     /// <summary>
