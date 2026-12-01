@@ -20,8 +20,9 @@ internal static partial class RepositoryExtensions
     /// <returns>The collection of tags.</returns>
     public static IEnumerable<string> GetTags(this Repository repository)
     {
+        // Tag.Target peels an annotated tag one level, to the commit. PeeledTarget peels a tag of a tag too.
         return repository.Tags
-            .OrderByDescending(tag => (tag.Target as Commit)!.Author.When)
+            .OrderByDescending(tag => (tag.PeeledTarget as Commit)?.Author.When ?? DateTimeOffset.MinValue)
             .Select(tag => tag.FriendlyName);
     }
 
