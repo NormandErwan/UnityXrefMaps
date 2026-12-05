@@ -81,7 +81,7 @@ namespace UnityXrefMaps
             }
             else
             {
-                href = uid;
+                href = type.Equals("M") ? ReplaceOperatorName(uid) : uid;
 
                 foreach (string hrefNamespaceToTrim in hrefNamespacesToTrim)
                 {
@@ -99,19 +99,6 @@ namespace UnityXrefMaps
                 href = MethodHrefPointerRegex().Replace(href, string.Empty);
                 href = MethodHrefRegex().Replace(href, string.Empty);
 
-                // Fix href of operator
-                if (type.Equals("M") && uid.Contains(".op_"))
-                {
-                    href = href.Replace(".op_", ".operator_");
-
-                    href = href.Replace(".operator_Subtraction", ".operator_subtract");
-                    href = href.Replace(".operator_Multiply", ".operator_multiply");
-                    href = href.Replace(".operator_Division", ".operator_divide");
-                    href = href.Replace(".operator_Addition", ".operator_add");
-                    href = href.Replace(".operator_Equality", ".operator_eq");
-                    href = href.Replace(".operator_Implicit~", ".operator_");
-                }
-
                 // Fix href of properties
                 if (type.Equals("F") || type.Equals("M") || type.Equals("P"))
                 {
@@ -121,6 +108,119 @@ namespace UnityXrefMaps
 
             return apiUrl + href + ".html";
         }
+
+        /// <summary>
+        /// The page names the Unity Scripting API gives to operators whose name differs from their metadata name.
+        /// </summary>
+        /// <remarks>
+        /// Unity documents the unary minus on the page of the binary one. Any other operator keeps its metadata name,
+        /// as the newer Unity types do (<c>PhysicsMask-operator_BitwiseAnd</c>); Unity's URLs ignore case.
+        /// </remarks>
+        private static readonly Dictionary<string, string> s_unityOperatorNames = new()
+        {
+            ["Addition"] = "add",
+            ["Subtraction"] = "subtract",
+            ["UnaryNegation"] = "subtract",
+            ["Multiply"] = "multiply",
+            ["Division"] = "divide",
+            ["Equality"] = "eq",
+            ["Inequality"] = "ne",
+            ["LessThan"] = "lt",
+            ["GreaterThan"] = "gt",
+            ["LessThanOrEqual"] = "lte",
+            ["GreaterThanOrEqual"] = "gte",
+        };
+
+        /// <summary>
+        /// The C# keywords Unity uses to name a conversion operator to a built-in type.
+        /// </summary>
+        private static readonly Dictionary<string, string> s_builtInTypeKeywords = new()
+        {
+            ["System.Boolean"] = "bool",
+            ["System.Byte"] = "byte",
+            ["System.SByte"] = "sbyte",
+            ["System.Char"] = "char",
+            ["System.Int16"] = "short",
+            ["System.UInt16"] = "ushort",
+            ["System.Int32"] = "int",
+            ["System.UInt32"] = "uint",
+            ["System.Int64"] = "long",
+            ["System.UInt64"] = "ulong",
+            ["System.Single"] = "float",
+            ["System.Double"] = "double",
+            ["System.Decimal"] = "decimal",
+            ["System.String"] = "string",
+            ["System.Object"] = "object",
+        };
+
+        /// <summary>
+        /// Replaces an operator's member name, parameters and return type in its uid by the name of its Unity
+        /// Scripting API page: <c>Namespace.Type.op_Inequality(Namespace.Type,Namespace.Type)</c> becomes
+        /// <c>Namespace.Type.operator_ne</c>.
+        /// </summary>
+        /// <returns>The uid with its operator renamed, or the uid unchanged when it is not an operator.</returns>
+        private static string ReplaceOperatorName(string uid)
+        {
+            Match match = OperatorUidRegex().Match(uid);
+
+            if (!match.Success)
+            {
+                return uid;
+            }
+
+            string name = match.Groups["name"].Value;
+            Group target = match.Groups["target"];
+
+            string pageName = target.Success
+                ? GetConversionPageName(target.Value)
+                : s_unityOperatorNames.GetValueOrDefault(name, name);
+
+            return $"{match.Groups["type"].Value}.operator_{pageName}";
+        }
+
+        /// <summary>
+        /// Returns the name Unity gives to the page of a conversion operator (<c>implicit</c> or <c>explicit</c>):
+        /// the name of the type it converts to.
+        /// </summary>
+        /// <param name="target">The uid of the target type, e.g. <c>System.Int32</c> or <c>Namespace.Type{`0}</c>.</param>
+        /// <returns>
+        /// The C# keyword of a built-in type (<c>int</c>), <c>T</c> for a type parameter, otherwise the type's name
+        /// without its namespace, with <c>T</c> appended when it is generic (<c>SerializableEnumT</c>).
+        /// </returns>
+        private static string GetConversionPageName(string target)
+        {
+            if (s_builtInTypeKeywords.TryGetValue(target, out string? keyword))
+            {
+                return keyword;
+            }
+
+            if (TypeParameterRegex().IsMatch(target))
+            {
+                return "T";
+            }
+
+            bool isGeneric = target.EndsWith('}');
+            string typeName = target;
+
+            // Removes the innermost generic arguments first: `A{B{`0}}` needs two passes.
+            while (typeName.Contains('{'))
+            {
+                typeName = GenericArgumentsRegex().Replace(typeName, string.Empty);
+            }
+
+            typeName = typeName[(typeName.LastIndexOf('.') + 1)..];
+
+            return isGeneric ? typeName + "T" : typeName;
+        }
+
+        [GeneratedRegex(@"^(?<type>.+)\.op_(?<name>\w+)(\(.*\))?(~(?<target>.+))?$")]
+        private static partial Regex OperatorUidRegex();
+
+        [GeneratedRegex(@"^`+\d+$")]
+        private static partial Regex TypeParameterRegex();
+
+        [GeneratedRegex(@"\{[^{}]*\}")]
+        private static partial Regex GenericArgumentsRegex();
 
         [GeneratedRegex(@"`{2}\d")]
         private static partial Regex GenericHrefRegex();
