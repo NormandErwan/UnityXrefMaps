@@ -15,6 +15,11 @@ namespace UnityXrefMaps.Tests
             "GameObject",
             "T:UnityEngine.GameObject",
             "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/GameObject.html")]
+        [InlineData(
+            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
+            "SetHoles(int, int, bool[,])",
+            "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
+            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/TerrainData.SetHoles.html")]
         public void Unity_Fix(string apiUrl, string name, string commentId, string expected)
         {
             XrefMapReference xrefMapReference = new()
@@ -62,6 +67,11 @@ namespace UnityXrefMaps.Tests
             "remoting",
             "P:UnityEngine.InputSystem.InputSystem.remoting",
             "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_remoting")]
+        [InlineData(
+            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+            "SetHoles(int, int, bool[,])",
+            "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
+            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.TerrainData.html#UnityEngine_TerrainData_SetHoles_System_Int32_System_Int32_System_Boolean_0__0___")]
         public void Package_Fix(string apiUrl, string name, string commentId, string expected)
         {
             XrefMapReference xrefMapReference = new()
