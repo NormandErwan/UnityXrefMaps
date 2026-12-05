@@ -71,6 +71,23 @@ namespace UnityXrefMaps.Tests
             Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
         }
 
+        // Conversion targets whose generic arguments must be removed from the page name, nested ones included.
+        [Theory]
+        [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~System.Span{System.Collections.Generic.List{System.Int32}}", "Namespace.Type-operator_SpanT")]
+        [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~Namespace.Outer{System.Int32}.Inner", "Namespace.Type-operator_Inner")]
+        public void Unity_Fix_ConversionToGenericType_RemovesGenericArguments(string commentId, string expectedPage)
+        {
+            const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
+
+            XrefMapReference xrefMapReference = new()
+            {
+                Name = "operator",
+                CommentId = commentId,
+            };
+
+            Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false));
+        }
+
         [Theory]
         [InlineData(
             "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
