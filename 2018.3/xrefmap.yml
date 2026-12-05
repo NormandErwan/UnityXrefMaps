@@ -1354,7 +1354,7 @@ references:
 - uid: Unity.Collections.NativeArray`1.op_Inequality(Unity.Collections.NativeArray{`0},Unity.Collections.NativeArray{`0})
   name: operator !=(NativeArray<T>, NativeArray<T>)
   name.vb: <>(NativeArray(Of T), NativeArray(Of T))
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Unity.Collections.NativeArray_1-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Unity.Collections.NativeArray_1-operator_ne.html
   commentId: M:Unity.Collections.NativeArray`1.op_Inequality(Unity.Collections.NativeArray{`0},Unity.Collections.NativeArray{`0})
   isSpec: 
   fullName: Unity.Collections.NativeArray<T>.operator !=(Unity.Collections.NativeArray<T>, Unity.Collections.NativeArray<T>)
@@ -1754,7 +1754,7 @@ references:
 - uid: Unity.Collections.NativeSlice`1.op_Implicit(Unity.Collections.NativeArray{`0})~Unity.Collections.NativeSlice{`0}
   name: implicit operator NativeSlice<T>(NativeArray<T>)
   name.vb: CType(NativeArray(Of T))
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Unity.Collections.NativeSlice_1-operator_Unity.Collections.NativeSlice{_0}.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Unity.Collections.NativeSlice_1-operator_NativeSliceT.html
   commentId: M:Unity.Collections.NativeSlice`1.op_Implicit(Unity.Collections.NativeArray{`0})~Unity.Collections.NativeSlice{`0}
   isSpec: 
   fullName: Unity.Collections.NativeSlice<T>.implicit operator Unity.Collections.NativeSlice<T>(Unity.Collections.NativeArray<T>)
@@ -1764,7 +1764,7 @@ references:
 - uid: Unity.Collections.NativeSlice`1.op_Inequality(Unity.Collections.NativeSlice{`0},Unity.Collections.NativeSlice{`0})
   name: operator !=(NativeSlice<T>, NativeSlice<T>)
   name.vb: <>(NativeSlice(Of T), NativeSlice(Of T))
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Unity.Collections.NativeSlice_1-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Unity.Collections.NativeSlice_1-operator_ne.html
   commentId: M:Unity.Collections.NativeSlice`1.op_Inequality(Unity.Collections.NativeSlice{`0},Unity.Collections.NativeSlice{`0})
   isSpec: 
   fullName: Unity.Collections.NativeSlice<T>.operator !=(Unity.Collections.NativeSlice<T>, Unity.Collections.NativeSlice<T>)
@@ -11674,7 +11674,7 @@ references:
 - uid: UnityEditor.Build.Content.ObjectIdentifier.op_GreaterThan(UnityEditor.Build.Content.ObjectIdentifier,UnityEditor.Build.Content.ObjectIdentifier)
   name: operator >(ObjectIdentifier, ObjectIdentifier)
   name.vb: '>(ObjectIdentifier, ObjectIdentifier)'
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Build.Content.ObjectIdentifier-operator_GreaterThan.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Build.Content.ObjectIdentifier-operator_gt.html
   commentId: M:UnityEditor.Build.Content.ObjectIdentifier.op_GreaterThan(UnityEditor.Build.Content.ObjectIdentifier,UnityEditor.Build.Content.ObjectIdentifier)
   isSpec: 
   fullName: UnityEditor.Build.Content.ObjectIdentifier.operator >(UnityEditor.Build.Content.ObjectIdentifier, UnityEditor.Build.Content.ObjectIdentifier)
@@ -11684,7 +11684,7 @@ references:
 - uid: UnityEditor.Build.Content.ObjectIdentifier.op_Inequality(UnityEditor.Build.Content.ObjectIdentifier,UnityEditor.Build.Content.ObjectIdentifier)
   name: operator !=(ObjectIdentifier, ObjectIdentifier)
   name.vb: <>(ObjectIdentifier, ObjectIdentifier)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Build.Content.ObjectIdentifier-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Build.Content.ObjectIdentifier-operator_ne.html
   commentId: M:UnityEditor.Build.Content.ObjectIdentifier.op_Inequality(UnityEditor.Build.Content.ObjectIdentifier,UnityEditor.Build.Content.ObjectIdentifier)
   isSpec: 
   fullName: UnityEditor.Build.Content.ObjectIdentifier.operator !=(UnityEditor.Build.Content.ObjectIdentifier, UnityEditor.Build.Content.ObjectIdentifier)
@@ -11694,7 +11694,7 @@ references:
 - uid: UnityEditor.Build.Content.ObjectIdentifier.op_LessThan(UnityEditor.Build.Content.ObjectIdentifier,UnityEditor.Build.Content.ObjectIdentifier)
   name: operator <(ObjectIdentifier, ObjectIdentifier)
   name.vb: <(ObjectIdentifier, ObjectIdentifier)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Build.Content.ObjectIdentifier-operator_LessThan.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Build.Content.ObjectIdentifier-operator_lt.html
   commentId: M:UnityEditor.Build.Content.ObjectIdentifier.op_LessThan(UnityEditor.Build.Content.ObjectIdentifier,UnityEditor.Build.Content.ObjectIdentifier)
   isSpec: 
   fullName: UnityEditor.Build.Content.ObjectIdentifier.operator <(UnityEditor.Build.Content.ObjectIdentifier, UnityEditor.Build.Content.ObjectIdentifier)
@@ -18934,7 +18934,7 @@ references:
 - uid: UnityEditor.EditorCurveBinding.op_Inequality(UnityEditor.EditorCurveBinding,UnityEditor.EditorCurveBinding)
   name: operator !=(EditorCurveBinding, EditorCurveBinding)
   name.vb: <>(EditorCurveBinding, EditorCurveBinding)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/EditorCurveBinding-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/EditorCurveBinding-operator_ne.html
   commentId: M:UnityEditor.EditorCurveBinding.op_Inequality(UnityEditor.EditorCurveBinding,UnityEditor.EditorCurveBinding)
   isSpec: 
   fullName: UnityEditor.EditorCurveBinding.operator !=(UnityEditor.EditorCurveBinding, UnityEditor.EditorCurveBinding)
@@ -39864,7 +39864,7 @@ references:
 - uid: UnityEditor.ExternalVersionControl.op_Implicit(UnityEditor.ExternalVersionControl)~System.String
   name: implicit operator string(ExternalVersionControl)
   name.vb: CType(ExternalVersionControl)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ExternalVersionControl-operator_System.String.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ExternalVersionControl-operator_string.html
   commentId: M:UnityEditor.ExternalVersionControl.op_Implicit(UnityEditor.ExternalVersionControl)~System.String
   isSpec: 
   fullName: UnityEditor.ExternalVersionControl.implicit operator string(UnityEditor.ExternalVersionControl)
@@ -40254,7 +40254,7 @@ references:
 - uid: UnityEditor.GUID.op_GreaterThan(UnityEditor.GUID,UnityEditor.GUID)
   name: operator >(GUID, GUID)
   name.vb: '>(GUID, GUID)'
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/GUID-operator_GreaterThan.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/GUID-operator_gt.html
   commentId: M:UnityEditor.GUID.op_GreaterThan(UnityEditor.GUID,UnityEditor.GUID)
   isSpec: 
   fullName: UnityEditor.GUID.operator >(UnityEditor.GUID, UnityEditor.GUID)
@@ -40264,7 +40264,7 @@ references:
 - uid: UnityEditor.GUID.op_Inequality(UnityEditor.GUID,UnityEditor.GUID)
   name: operator !=(GUID, GUID)
   name.vb: <>(GUID, GUID)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/GUID-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/GUID-operator_ne.html
   commentId: M:UnityEditor.GUID.op_Inequality(UnityEditor.GUID,UnityEditor.GUID)
   isSpec: 
   fullName: UnityEditor.GUID.operator !=(UnityEditor.GUID, UnityEditor.GUID)
@@ -40274,7 +40274,7 @@ references:
 - uid: UnityEditor.GUID.op_LessThan(UnityEditor.GUID,UnityEditor.GUID)
   name: operator <(GUID, GUID)
   name.vb: <(GUID, GUID)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/GUID-operator_LessThan.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/GUID-operator_lt.html
   commentId: M:UnityEditor.GUID.op_LessThan(UnityEditor.GUID,UnityEditor.GUID)
   isSpec: 
   fullName: UnityEditor.GUID.operator <(UnityEditor.GUID, UnityEditor.GUID)
@@ -71384,7 +71384,7 @@ references:
 - uid: UnityEditor.SceneManagement.StageHandle.op_Inequality(UnityEditor.SceneManagement.StageHandle,UnityEditor.SceneManagement.StageHandle)
   name: operator !=(StageHandle, StageHandle)
   name.vb: <>(StageHandle, StageHandle)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/SceneManagement.StageHandle-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/SceneManagement.StageHandle-operator_ne.html
   commentId: M:UnityEditor.SceneManagement.StageHandle.op_Inequality(UnityEditor.SceneManagement.StageHandle,UnityEditor.SceneManagement.StageHandle)
   isSpec: 
   fullName: UnityEditor.SceneManagement.StageHandle.operator !=(UnityEditor.SceneManagement.StageHandle, UnityEditor.SceneManagement.StageHandle)
@@ -71684,7 +71684,7 @@ references:
 - uid: UnityEditor.SceneView.CameraMode.op_Inequality(UnityEditor.SceneView.CameraMode,UnityEditor.SceneView.CameraMode)
   name: operator !=(CameraMode, CameraMode)
   name.vb: <>(CameraMode, CameraMode)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/SceneView.CameraMode-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/SceneView.CameraMode-operator_ne.html
   commentId: M:UnityEditor.SceneView.CameraMode.op_Inequality(UnityEditor.SceneView.CameraMode,UnityEditor.SceneView.CameraMode)
   isSpec: 
   fullName: UnityEditor.SceneView.CameraMode.operator !=(UnityEditor.SceneView.CameraMode, UnityEditor.SceneView.CameraMode)
@@ -93424,7 +93424,7 @@ references:
 - uid: UnityEngine.Animations.AnimationClipPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimationClipPlayable
   name: explicit operator AnimationClipPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationClipPlayable-operator_Explicit~Animations.AnimationClipPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationClipPlayable-operator_AnimationClipPlayable.html
   commentId: M:UnityEngine.Animations.AnimationClipPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimationClipPlayable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationClipPlayable.explicit operator UnityEngine.Animations.AnimationClipPlayable(UnityEngine.Playables.Playable)
@@ -93434,7 +93434,7 @@ references:
 - uid: UnityEngine.Animations.AnimationClipPlayable.op_Implicit(UnityEngine.Animations.AnimationClipPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationClipPlayable)
   name.vb: CType(AnimationClipPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationClipPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationClipPlayable-operator_Playable.html
   commentId: M:UnityEngine.Animations.AnimationClipPlayable.op_Implicit(UnityEngine.Animations.AnimationClipPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationClipPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationClipPlayable)
@@ -93524,7 +93524,7 @@ references:
 - uid: UnityEngine.Animations.AnimationLayerMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimationLayerMixerPlayable
   name: explicit operator AnimationLayerMixerPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationLayerMixerPlayable-operator_Explicit~Animations.AnimationLayerMixerPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationLayerMixerPlayable-operator_AnimationLayerMixerPlayable.html
   commentId: M:UnityEngine.Animations.AnimationLayerMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimationLayerMixerPlayable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationLayerMixerPlayable.explicit operator UnityEngine.Animations.AnimationLayerMixerPlayable(UnityEngine.Playables.Playable)
@@ -93534,7 +93534,7 @@ references:
 - uid: UnityEngine.Animations.AnimationLayerMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationLayerMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationLayerMixerPlayable)
   name.vb: CType(AnimationLayerMixerPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationLayerMixerPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationLayerMixerPlayable-operator_Playable.html
   commentId: M:UnityEngine.Animations.AnimationLayerMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationLayerMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationLayerMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationLayerMixerPlayable)
@@ -93594,7 +93594,7 @@ references:
 - uid: UnityEngine.Animations.AnimationMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimationMixerPlayable
   name: explicit operator AnimationMixerPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationMixerPlayable-operator_Explicit~Animations.AnimationMixerPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationMixerPlayable-operator_AnimationMixerPlayable.html
   commentId: M:UnityEngine.Animations.AnimationMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimationMixerPlayable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationMixerPlayable.explicit operator UnityEngine.Animations.AnimationMixerPlayable(UnityEngine.Playables.Playable)
@@ -93604,7 +93604,7 @@ references:
 - uid: UnityEngine.Animations.AnimationMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationMixerPlayable)
   name.vb: CType(AnimationMixerPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationMixerPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationMixerPlayable-operator_Playable.html
   commentId: M:UnityEngine.Animations.AnimationMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationMixerPlayable)
@@ -93714,7 +93714,7 @@ references:
 - uid: UnityEngine.Animations.AnimationPlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Animations.AnimationPlayableOutput
   name: explicit operator AnimationPlayableOutput(PlayableOutput)
   name.vb: CType(PlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationPlayableOutput-operator_Explicit~Animations.AnimationPlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationPlayableOutput-operator_AnimationPlayableOutput.html
   commentId: M:UnityEngine.Animations.AnimationPlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Animations.AnimationPlayableOutput
   isSpec: 
   fullName: UnityEngine.Animations.AnimationPlayableOutput.explicit operator UnityEngine.Animations.AnimationPlayableOutput(UnityEngine.Playables.PlayableOutput)
@@ -93724,7 +93724,7 @@ references:
 - uid: UnityEngine.Animations.AnimationPlayableOutput.op_Implicit(UnityEngine.Animations.AnimationPlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(AnimationPlayableOutput)
   name.vb: CType(AnimationPlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationPlayableOutput-operator_Playables.PlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimationPlayableOutput-operator_PlayableOutput.html
   commentId: M:UnityEngine.Animations.AnimationPlayableOutput.op_Implicit(UnityEngine.Animations.AnimationPlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Animations.AnimationPlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Animations.AnimationPlayableOutput)
@@ -94394,7 +94394,7 @@ references:
 - uid: UnityEngine.Animations.AnimatorControllerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimatorControllerPlayable
   name: explicit operator AnimatorControllerPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimatorControllerPlayable-operator_Explicit~Animations.AnimatorControllerPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimatorControllerPlayable-operator_AnimatorControllerPlayable.html
   commentId: M:UnityEngine.Animations.AnimatorControllerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Animations.AnimatorControllerPlayable
   isSpec: 
   fullName: UnityEngine.Animations.AnimatorControllerPlayable.explicit operator UnityEngine.Animations.AnimatorControllerPlayable(UnityEngine.Playables.Playable)
@@ -94404,7 +94404,7 @@ references:
 - uid: UnityEngine.Animations.AnimatorControllerPlayable.op_Implicit(UnityEngine.Animations.AnimatorControllerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimatorControllerPlayable)
   name.vb: CType(AnimatorControllerPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimatorControllerPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Animations.AnimatorControllerPlayable-operator_Playable.html
   commentId: M:UnityEngine.Animations.AnimatorControllerPlayable.op_Implicit(UnityEngine.Animations.AnimatorControllerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimatorControllerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimatorControllerPlayable)
@@ -100964,7 +100964,7 @@ references:
 - uid: UnityEngine.Audio.AudioClipPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Audio.AudioClipPlayable
   name: explicit operator AudioClipPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioClipPlayable-operator_Explicit~Audio.AudioClipPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioClipPlayable-operator_AudioClipPlayable.html
   commentId: M:UnityEngine.Audio.AudioClipPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Audio.AudioClipPlayable
   isSpec: 
   fullName: UnityEngine.Audio.AudioClipPlayable.explicit operator UnityEngine.Audio.AudioClipPlayable(UnityEngine.Playables.Playable)
@@ -100974,7 +100974,7 @@ references:
 - uid: UnityEngine.Audio.AudioClipPlayable.op_Implicit(UnityEngine.Audio.AudioClipPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AudioClipPlayable)
   name.vb: CType(AudioClipPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioClipPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioClipPlayable-operator_Playable.html
   commentId: M:UnityEngine.Audio.AudioClipPlayable.op_Implicit(UnityEngine.Audio.AudioClipPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Audio.AudioClipPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Audio.AudioClipPlayable)
@@ -101134,7 +101134,7 @@ references:
 - uid: UnityEngine.Audio.AudioMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Audio.AudioMixerPlayable
   name: explicit operator AudioMixerPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioMixerPlayable-operator_Explicit~Audio.AudioMixerPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioMixerPlayable-operator_AudioMixerPlayable.html
   commentId: M:UnityEngine.Audio.AudioMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Audio.AudioMixerPlayable
   isSpec: 
   fullName: UnityEngine.Audio.AudioMixerPlayable.explicit operator UnityEngine.Audio.AudioMixerPlayable(UnityEngine.Playables.Playable)
@@ -101144,7 +101144,7 @@ references:
 - uid: UnityEngine.Audio.AudioMixerPlayable.op_Implicit(UnityEngine.Audio.AudioMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AudioMixerPlayable)
   name.vb: CType(AudioMixerPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioMixerPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioMixerPlayable-operator_Playable.html
   commentId: M:UnityEngine.Audio.AudioMixerPlayable.op_Implicit(UnityEngine.Audio.AudioMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Audio.AudioMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Audio.AudioMixerPlayable)
@@ -101314,7 +101314,7 @@ references:
 - uid: UnityEngine.Audio.AudioPlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Audio.AudioPlayableOutput
   name: explicit operator AudioPlayableOutput(PlayableOutput)
   name.vb: CType(PlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioPlayableOutput-operator_Explicit~Audio.AudioPlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioPlayableOutput-operator_AudioPlayableOutput.html
   commentId: M:UnityEngine.Audio.AudioPlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Audio.AudioPlayableOutput
   isSpec: 
   fullName: UnityEngine.Audio.AudioPlayableOutput.explicit operator UnityEngine.Audio.AudioPlayableOutput(UnityEngine.Playables.PlayableOutput)
@@ -101324,7 +101324,7 @@ references:
 - uid: UnityEngine.Audio.AudioPlayableOutput.op_Implicit(UnityEngine.Audio.AudioPlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(AudioPlayableOutput)
   name.vb: CType(AudioPlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioPlayableOutput-operator_Playables.PlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Audio.AudioPlayableOutput-operator_PlayableOutput.html
   commentId: M:UnityEngine.Audio.AudioPlayableOutput.op_Implicit(UnityEngine.Audio.AudioPlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Audio.AudioPlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Audio.AudioPlayableOutput)
@@ -105264,7 +105264,7 @@ references:
 - uid: UnityEngine.BoneWeight.op_Inequality(UnityEngine.BoneWeight,UnityEngine.BoneWeight)
   name: operator !=(BoneWeight, BoneWeight)
   name.vb: <>(BoneWeight, BoneWeight)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/BoneWeight-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/BoneWeight-operator_ne.html
   commentId: M:UnityEngine.BoneWeight.op_Inequality(UnityEngine.BoneWeight,UnityEngine.BoneWeight)
   isSpec: 
   fullName: UnityEngine.BoneWeight.operator !=(UnityEngine.BoneWeight, UnityEngine.BoneWeight)
@@ -105594,7 +105594,7 @@ references:
 - uid: UnityEngine.Bounds.op_Inequality(UnityEngine.Bounds,UnityEngine.Bounds)
   name: operator !=(Bounds, Bounds)
   name.vb: <>(Bounds, Bounds)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Bounds-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Bounds-operator_ne.html
   commentId: M:UnityEngine.Bounds.op_Inequality(UnityEngine.Bounds,UnityEngine.Bounds)
   isSpec: 
   fullName: UnityEngine.Bounds.operator !=(UnityEngine.Bounds, UnityEngine.Bounds)
@@ -105824,7 +105824,7 @@ references:
 - uid: UnityEngine.BoundsInt.op_Inequality(UnityEngine.BoundsInt,UnityEngine.BoundsInt)
   name: operator !=(BoundsInt, BoundsInt)
   name.vb: <>(BoundsInt, BoundsInt)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/BoundsInt-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/BoundsInt-operator_ne.html
   commentId: M:UnityEngine.BoundsInt.op_Inequality(UnityEngine.BoundsInt,UnityEngine.BoundsInt)
   isSpec: 
   fullName: UnityEngine.BoundsInt.operator !=(UnityEngine.BoundsInt, UnityEngine.BoundsInt)
@@ -106394,7 +106394,7 @@ references:
 - uid: UnityEngine.Cache.op_Inequality(UnityEngine.Cache,UnityEngine.Cache)
   name: operator !=(Cache, Cache)
   name.vb: <>(Cache, Cache)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Cache-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Cache-operator_ne.html
   commentId: M:UnityEngine.Cache.op_Inequality(UnityEngine.Cache,UnityEngine.Cache)
   isSpec: 
   fullName: UnityEngine.Cache.operator !=(UnityEngine.Cache, UnityEngine.Cache)
@@ -111624,7 +111624,7 @@ references:
 - uid: UnityEngine.Color.op_Inequality(UnityEngine.Color,UnityEngine.Color)
   name: operator !=(Color, Color)
   name.vb: <>(Color, Color)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Color-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Color-operator_ne.html
   commentId: M:UnityEngine.Color.op_Inequality(UnityEngine.Color,UnityEngine.Color)
   isSpec: 
   fullName: UnityEngine.Color.operator !=(UnityEngine.Color, UnityEngine.Color)
@@ -120004,7 +120004,7 @@ references:
 - uid: UnityEngine.Experimental.AI.PolygonId.op_Inequality(UnityEngine.Experimental.AI.PolygonId,UnityEngine.Experimental.AI.PolygonId)
   name: operator !=(PolygonId, PolygonId)
   name.vb: <>(PolygonId, PolygonId)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.AI.PolygonId-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.AI.PolygonId-operator_ne.html
   commentId: M:UnityEngine.Experimental.AI.PolygonId.op_Inequality(UnityEngine.Experimental.AI.PolygonId,UnityEngine.Experimental.AI.PolygonId)
   isSpec: 
   fullName: UnityEngine.Experimental.AI.PolygonId.operator !=(UnityEngine.Experimental.AI.PolygonId, UnityEngine.Experimental.AI.PolygonId)
@@ -120494,7 +120494,7 @@ references:
 - uid: UnityEngine.Experimental.Animations.AnimationScriptPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Animations.AnimationScriptPlayable
   name: explicit operator AnimationScriptPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Animations.AnimationScriptPlayable-operator_Explicit~Experimental.Animations.AnimationScriptPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Animations.AnimationScriptPlayable-operator_AnimationScriptPlayable.html
   commentId: M:UnityEngine.Experimental.Animations.AnimationScriptPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Animations.AnimationScriptPlayable
   isSpec: 
   fullName: UnityEngine.Experimental.Animations.AnimationScriptPlayable.explicit operator UnityEngine.Experimental.Animations.AnimationScriptPlayable(UnityEngine.Playables.Playable)
@@ -120504,7 +120504,7 @@ references:
 - uid: UnityEngine.Experimental.Animations.AnimationScriptPlayable.op_Implicit(UnityEngine.Experimental.Animations.AnimationScriptPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationScriptPlayable)
   name.vb: CType(AnimationScriptPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Animations.AnimationScriptPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Animations.AnimationScriptPlayable-operator_Playable.html
   commentId: M:UnityEngine.Experimental.Animations.AnimationScriptPlayable.op_Implicit(UnityEngine.Experimental.Animations.AnimationScriptPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Animations.AnimationScriptPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Animations.AnimationScriptPlayable)
@@ -123184,7 +123184,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.CameraPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Playables.CameraPlayable
   name: explicit operator CameraPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.CameraPlayable-operator_Explicit~Experimental.Playables.CameraPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.CameraPlayable-operator_CameraPlayable.html
   commentId: M:UnityEngine.Experimental.Playables.CameraPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Playables.CameraPlayable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.CameraPlayable.explicit operator UnityEngine.Experimental.Playables.CameraPlayable(UnityEngine.Playables.Playable)
@@ -123194,7 +123194,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.CameraPlayable.op_Implicit(UnityEngine.Experimental.Playables.CameraPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(CameraPlayable)
   name.vb: CType(CameraPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.CameraPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.CameraPlayable-operator_Playable.html
   commentId: M:UnityEngine.Experimental.Playables.CameraPlayable.op_Implicit(UnityEngine.Experimental.Playables.CameraPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.CameraPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Playables.CameraPlayable)
@@ -123284,7 +123284,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.MaterialEffectPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Playables.MaterialEffectPlayable
   name: explicit operator MaterialEffectPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.MaterialEffectPlayable-operator_Explicit~Experimental.Playables.MaterialEffectPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.MaterialEffectPlayable-operator_MaterialEffectPlayable.html
   commentId: M:UnityEngine.Experimental.Playables.MaterialEffectPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Playables.MaterialEffectPlayable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.MaterialEffectPlayable.explicit operator UnityEngine.Experimental.Playables.MaterialEffectPlayable(UnityEngine.Playables.Playable)
@@ -123294,7 +123294,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.MaterialEffectPlayable.op_Implicit(UnityEngine.Experimental.Playables.MaterialEffectPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(MaterialEffectPlayable)
   name.vb: CType(MaterialEffectPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.MaterialEffectPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.MaterialEffectPlayable-operator_Playable.html
   commentId: M:UnityEngine.Experimental.Playables.MaterialEffectPlayable.op_Implicit(UnityEngine.Experimental.Playables.MaterialEffectPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.MaterialEffectPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Playables.MaterialEffectPlayable)
@@ -123344,7 +123344,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.TextureMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Playables.TextureMixerPlayable
   name: explicit operator TextureMixerPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TextureMixerPlayable-operator_Explicit~Experimental.Playables.TextureMixerPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TextureMixerPlayable-operator_TextureMixerPlayable.html
   commentId: M:UnityEngine.Experimental.Playables.TextureMixerPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Playables.TextureMixerPlayable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.TextureMixerPlayable.explicit operator UnityEngine.Experimental.Playables.TextureMixerPlayable(UnityEngine.Playables.Playable)
@@ -123354,7 +123354,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.TextureMixerPlayable.op_Implicit(UnityEngine.Experimental.Playables.TextureMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(TextureMixerPlayable)
   name.vb: CType(TextureMixerPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TextureMixerPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TextureMixerPlayable-operator_Playable.html
   commentId: M:UnityEngine.Experimental.Playables.TextureMixerPlayable.op_Implicit(UnityEngine.Experimental.Playables.TextureMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.TextureMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Playables.TextureMixerPlayable)
@@ -123444,7 +123444,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.TexturePlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Experimental.Playables.TexturePlayableOutput
   name: explicit operator TexturePlayableOutput(PlayableOutput)
   name.vb: CType(PlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TexturePlayableOutput-operator_Explicit~Experimental.Playables.TexturePlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TexturePlayableOutput-operator_TexturePlayableOutput.html
   commentId: M:UnityEngine.Experimental.Playables.TexturePlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Experimental.Playables.TexturePlayableOutput
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.TexturePlayableOutput.explicit operator UnityEngine.Experimental.Playables.TexturePlayableOutput(UnityEngine.Playables.PlayableOutput)
@@ -123454,7 +123454,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.TexturePlayableOutput.op_Implicit(UnityEngine.Experimental.Playables.TexturePlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(TexturePlayableOutput)
   name.vb: CType(TexturePlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TexturePlayableOutput-operator_Playables.PlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Playables.TexturePlayableOutput-operator_PlayableOutput.html
   commentId: M:UnityEngine.Experimental.Playables.TexturePlayableOutput.op_Implicit(UnityEngine.Experimental.Playables.TexturePlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.TexturePlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Experimental.Playables.TexturePlayableOutput)
@@ -134314,7 +134314,7 @@ references:
 - uid: UnityEngine.Experimental.UIElements.FocusChangeDirection.op_Implicit(UnityEngine.Experimental.UIElements.FocusChangeDirection)~System.Int32
   name: implicit operator int(FocusChangeDirection)
   name.vb: CType(FocusChangeDirection)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.FocusChangeDirection-operator_System.Int32.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.FocusChangeDirection-operator_int.html
   commentId: M:UnityEngine.Experimental.UIElements.FocusChangeDirection.op_Implicit(UnityEngine.Experimental.UIElements.FocusChangeDirection)~System.Int32
   isSpec: 
   fullName: UnityEngine.Experimental.UIElements.FocusChangeDirection.implicit operator int(UnityEngine.Experimental.UIElements.FocusChangeDirection)
@@ -139834,7 +139834,7 @@ references:
 - uid: UnityEngine.Experimental.UIElements.StyleSheets.StyleValue`1.op_Implicit(UnityEngine.Experimental.UIElements.StyleSheets.StyleValue{`0})~`0
   name: implicit operator T(StyleValue<T>)
   name.vb: CType(StyleValue(Of T))
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.StyleSheets.StyleValue_1-operator__0.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.StyleSheets.StyleValue_1-operator_T.html
   commentId: M:UnityEngine.Experimental.UIElements.StyleSheets.StyleValue`1.op_Implicit(UnityEngine.Experimental.UIElements.StyleSheets.StyleValue{`0})~`0
   isSpec: 
   fullName: UnityEngine.Experimental.UIElements.StyleSheets.StyleValue<T>.implicit operator T(UnityEngine.Experimental.UIElements.StyleSheets.StyleValue<T>)
@@ -139844,7 +139844,7 @@ references:
 - uid: UnityEngine.Experimental.UIElements.StyleSheets.StyleValue`1.op_Implicit(`0)~UnityEngine.Experimental.UIElements.StyleSheets.StyleValue{`0}
   name: implicit operator StyleValue<T>(T)
   name.vb: CType(T)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.StyleSheets.StyleValue_1-operator_Experimental.UIElements.StyleSheets.StyleValue{_0}.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.StyleSheets.StyleValue_1-operator_StyleValueT.html
   commentId: M:UnityEngine.Experimental.UIElements.StyleSheets.StyleValue`1.op_Implicit(`0)~UnityEngine.Experimental.UIElements.StyleSheets.StyleValue{`0}
   isSpec: 
   fullName: UnityEngine.Experimental.UIElements.StyleSheets.StyleValue<T>.implicit operator UnityEngine.Experimental.UIElements.StyleSheets.StyleValue<T>(T)
@@ -140994,7 +140994,7 @@ references:
 - uid: UnityEngine.Experimental.UIElements.UQuery.QueryBuilder`1.op_Implicit(UnityEngine.Experimental.UIElements.UQuery.QueryBuilder{`0})~`0
   name: implicit operator T(QueryBuilder<T>)
   name.vb: CType(QueryBuilder(Of T))
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.UQuery.QueryBuilder_1-operator__0.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.UIElements.UQuery.QueryBuilder_1-operator_T.html
   commentId: M:UnityEngine.Experimental.UIElements.UQuery.QueryBuilder`1.op_Implicit(UnityEngine.Experimental.UIElements.UQuery.QueryBuilder{`0})~`0
   isSpec: 
   fullName: UnityEngine.Experimental.UIElements.UQuery.QueryBuilder<T>.implicit operator T(UnityEngine.Experimental.UIElements.UQuery.QueryBuilder<T>)
@@ -145974,7 +145974,7 @@ references:
 - uid: UnityEngine.Experimental.Video.VideoClipPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Video.VideoClipPlayable
   name: explicit operator VideoClipPlayable(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Video.VideoClipPlayable-operator_Explicit~Experimental.Video.VideoClipPlayable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Video.VideoClipPlayable-operator_VideoClipPlayable.html
   commentId: M:UnityEngine.Experimental.Video.VideoClipPlayable.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Experimental.Video.VideoClipPlayable
   isSpec: 
   fullName: UnityEngine.Experimental.Video.VideoClipPlayable.explicit operator UnityEngine.Experimental.Video.VideoClipPlayable(UnityEngine.Playables.Playable)
@@ -145984,7 +145984,7 @@ references:
 - uid: UnityEngine.Experimental.Video.VideoClipPlayable.op_Implicit(UnityEngine.Experimental.Video.VideoClipPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(VideoClipPlayable)
   name.vb: CType(VideoClipPlayable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Video.VideoClipPlayable-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.Video.VideoClipPlayable-operator_Playable.html
   commentId: M:UnityEngine.Experimental.Video.VideoClipPlayable.op_Implicit(UnityEngine.Experimental.Video.VideoClipPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Video.VideoClipPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Video.VideoClipPlayable)
@@ -146424,7 +146424,7 @@ references:
 - uid: UnityEngine.Experimental.XR.MeshGenerationResult.op_Inequality(UnityEngine.Experimental.XR.MeshGenerationResult,UnityEngine.Experimental.XR.MeshGenerationResult)
   name: operator !=(MeshGenerationResult, MeshGenerationResult)
   name.vb: <>(MeshGenerationResult, MeshGenerationResult)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.XR.MeshGenerationResult-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.XR.MeshGenerationResult-operator_ne.html
   commentId: M:UnityEngine.Experimental.XR.MeshGenerationResult.op_Inequality(UnityEngine.Experimental.XR.MeshGenerationResult,UnityEngine.Experimental.XR.MeshGenerationResult)
   isSpec: 
   fullName: UnityEngine.Experimental.XR.MeshGenerationResult.operator !=(UnityEngine.Experimental.XR.MeshGenerationResult, UnityEngine.Experimental.XR.MeshGenerationResult)
@@ -146574,7 +146574,7 @@ references:
 - uid: UnityEngine.Experimental.XR.MeshInfo.op_Inequality(UnityEngine.Experimental.XR.MeshInfo,UnityEngine.Experimental.XR.MeshInfo)
   name: operator !=(MeshInfo, MeshInfo)
   name.vb: <>(MeshInfo, MeshInfo)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.XR.MeshInfo-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.XR.MeshInfo-operator_ne.html
   commentId: M:UnityEngine.Experimental.XR.MeshInfo.op_Inequality(UnityEngine.Experimental.XR.MeshInfo,UnityEngine.Experimental.XR.MeshInfo)
   isSpec: 
   fullName: UnityEngine.Experimental.XR.MeshInfo.operator !=(UnityEngine.Experimental.XR.MeshInfo, UnityEngine.Experimental.XR.MeshInfo)
@@ -146974,7 +146974,7 @@ references:
 - uid: UnityEngine.Experimental.XR.TrackableId.op_Inequality(UnityEngine.Experimental.XR.TrackableId,UnityEngine.Experimental.XR.TrackableId)
   name: operator !=(TrackableId, TrackableId)
   name.vb: <>(TrackableId, TrackableId)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.XR.TrackableId-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Experimental.XR.TrackableId-operator_ne.html
   commentId: M:UnityEngine.Experimental.XR.TrackableId.op_Inequality(UnityEngine.Experimental.XR.TrackableId,UnityEngine.Experimental.XR.TrackableId)
   isSpec: 
   fullName: UnityEngine.Experimental.XR.TrackableId.operator !=(UnityEngine.Experimental.XR.TrackableId, UnityEngine.Experimental.XR.TrackableId)
@@ -156704,7 +156704,7 @@ references:
 - uid: UnityEngine.Hash128.op_GreaterThan(UnityEngine.Hash128,UnityEngine.Hash128)
   name: operator >(Hash128, Hash128)
   name.vb: '>(Hash128, Hash128)'
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Hash128-operator_GreaterThan.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Hash128-operator_gt.html
   commentId: M:UnityEngine.Hash128.op_GreaterThan(UnityEngine.Hash128,UnityEngine.Hash128)
   isSpec: 
   fullName: UnityEngine.Hash128.operator >(UnityEngine.Hash128, UnityEngine.Hash128)
@@ -156714,7 +156714,7 @@ references:
 - uid: UnityEngine.Hash128.op_Inequality(UnityEngine.Hash128,UnityEngine.Hash128)
   name: operator !=(Hash128, Hash128)
   name.vb: <>(Hash128, Hash128)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Hash128-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Hash128-operator_ne.html
   commentId: M:UnityEngine.Hash128.op_Inequality(UnityEngine.Hash128,UnityEngine.Hash128)
   isSpec: 
   fullName: UnityEngine.Hash128.operator !=(UnityEngine.Hash128, UnityEngine.Hash128)
@@ -156724,7 +156724,7 @@ references:
 - uid: UnityEngine.Hash128.op_LessThan(UnityEngine.Hash128,UnityEngine.Hash128)
   name: operator <(Hash128, Hash128)
   name.vb: <(Hash128, Hash128)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Hash128-operator_LessThan.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Hash128-operator_lt.html
   commentId: M:UnityEngine.Hash128.op_LessThan(UnityEngine.Hash128,UnityEngine.Hash128)
   isSpec: 
   fullName: UnityEngine.Hash128.operator <(UnityEngine.Hash128, UnityEngine.Hash128)
@@ -164334,7 +164334,7 @@ references:
 - uid: UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32
   name: implicit operator int(LayerMask)
   name.vb: CType(LayerMask)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/LayerMask-operator_System.Int32.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/LayerMask-operator_int.html
   commentId: M:UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32
   isSpec: 
   fullName: UnityEngine.LayerMask.implicit operator int(UnityEngine.LayerMask)
@@ -170094,7 +170094,7 @@ references:
 - uid: UnityEngine.Matrix4x4.op_Inequality(UnityEngine.Matrix4x4,UnityEngine.Matrix4x4)
   name: operator !=(Matrix4x4, Matrix4x4)
   name.vb: <>(Matrix4x4, Matrix4x4)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Matrix4x4-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Matrix4x4-operator_ne.html
   commentId: M:UnityEngine.Matrix4x4.op_Inequality(UnityEngine.Matrix4x4,UnityEngine.Matrix4x4)
   isSpec: 
   fullName: UnityEngine.Matrix4x4.operator !=(UnityEngine.Matrix4x4, UnityEngine.Matrix4x4)
@@ -178084,7 +178084,7 @@ references:
 - uid: UnityEngine.Object.op_Implicit(UnityEngine.Object)~System.Boolean
   name: implicit operator bool(Object)
   name.vb: CType(Object)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Object-operator_System.Boolean.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Object-operator_bool.html
   commentId: M:UnityEngine.Object.op_Implicit(UnityEngine.Object)~System.Boolean
   isSpec: 
   fullName: UnityEngine.Object.implicit operator bool(UnityEngine.Object)
@@ -178094,7 +178094,7 @@ references:
 - uid: UnityEngine.Object.op_Inequality(UnityEngine.Object,UnityEngine.Object)
   name: operator !=(Object, Object)
   name.vb: <>(Object, Object)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Object-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Object-operator_ne.html
   commentId: M:UnityEngine.Object.op_Inequality(UnityEngine.Object,UnityEngine.Object)
   isSpec: 
   fullName: UnityEngine.Object.operator !=(UnityEngine.Object, UnityEngine.Object)
@@ -180644,7 +180644,7 @@ references:
 - uid: UnityEngine.ParticleSystem.MinMaxCurve.op_Implicit(System.Single)~UnityEngine.ParticleSystem.MinMaxCurve
   name: implicit operator MinMaxCurve(float)
   name.vb: CType(Single)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ParticleSystem.MinMaxCurve-operator_ParticleSystem.MinMaxCurve.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ParticleSystem.MinMaxCurve-operator_MinMaxCurve.html
   commentId: M:UnityEngine.ParticleSystem.MinMaxCurve.op_Implicit(System.Single)~UnityEngine.ParticleSystem.MinMaxCurve
   isSpec: 
   fullName: UnityEngine.ParticleSystem.MinMaxCurve.implicit operator UnityEngine.ParticleSystem.MinMaxCurve(float)
@@ -180794,7 +180794,7 @@ references:
 - uid: UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Color)~UnityEngine.ParticleSystem.MinMaxGradient
   name: implicit operator MinMaxGradient(Color)
   name.vb: CType(Color)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_ParticleSystem.MinMaxGradient.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_MinMaxGradient.html
   commentId: M:UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Color)~UnityEngine.ParticleSystem.MinMaxGradient
   isSpec: 
   fullName: UnityEngine.ParticleSystem.MinMaxGradient.implicit operator UnityEngine.ParticleSystem.MinMaxGradient(UnityEngine.Color)
@@ -180804,7 +180804,7 @@ references:
 - uid: UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Gradient)~UnityEngine.ParticleSystem.MinMaxGradient
   name: implicit operator MinMaxGradient(Gradient)
   name.vb: CType(Gradient)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_ParticleSystem.MinMaxGradient.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_MinMaxGradient.html
   commentId: M:UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Gradient)~UnityEngine.ParticleSystem.MinMaxGradient
   isSpec: 
   fullName: UnityEngine.ParticleSystem.MinMaxGradient.implicit operator UnityEngine.ParticleSystem.MinMaxGradient(UnityEngine.Gradient)
@@ -189174,7 +189174,7 @@ references:
 - uid: UnityEngine.PhysicsScene.op_Inequality(UnityEngine.PhysicsScene,UnityEngine.PhysicsScene)
   name: operator !=(PhysicsScene, PhysicsScene)
   name.vb: <>(PhysicsScene, PhysicsScene)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/PhysicsScene-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/PhysicsScene-operator_ne.html
   commentId: M:UnityEngine.PhysicsScene.op_Inequality(UnityEngine.PhysicsScene,UnityEngine.PhysicsScene)
   isSpec: 
   fullName: UnityEngine.PhysicsScene.operator !=(UnityEngine.PhysicsScene, UnityEngine.PhysicsScene)
@@ -189714,7 +189714,7 @@ references:
 - uid: UnityEngine.PhysicsScene2D.op_Inequality(UnityEngine.PhysicsScene2D,UnityEngine.PhysicsScene2D)
   name: operator !=(PhysicsScene2D, PhysicsScene2D)
   name.vb: <>(PhysicsScene2D, PhysicsScene2D)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/PhysicsScene2D-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/PhysicsScene2D-operator_ne.html
   commentId: M:UnityEngine.PhysicsScene2D.op_Inequality(UnityEngine.PhysicsScene2D,UnityEngine.PhysicsScene2D)
   isSpec: 
   fullName: UnityEngine.PhysicsScene2D.operator !=(UnityEngine.PhysicsScene2D, UnityEngine.PhysicsScene2D)
@@ -192214,7 +192214,7 @@ references:
 - uid: UnityEngine.Playables.PlayableHandle.op_Inequality(UnityEngine.Playables.PlayableHandle,UnityEngine.Playables.PlayableHandle)
   name: operator !=(PlayableHandle, PlayableHandle)
   name.vb: <>(PlayableHandle, PlayableHandle)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.PlayableHandle-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.PlayableHandle-operator_ne.html
   commentId: M:UnityEngine.Playables.PlayableHandle.op_Inequality(UnityEngine.Playables.PlayableHandle,UnityEngine.Playables.PlayableHandle)
   isSpec: 
   fullName: UnityEngine.Playables.PlayableHandle.operator !=(UnityEngine.Playables.PlayableHandle, UnityEngine.Playables.PlayableHandle)
@@ -192544,7 +192544,7 @@ references:
 - uid: UnityEngine.Playables.PlayableOutputHandle.op_Inequality(UnityEngine.Playables.PlayableOutputHandle,UnityEngine.Playables.PlayableOutputHandle)
   name: operator !=(PlayableOutputHandle, PlayableOutputHandle)
   name.vb: <>(PlayableOutputHandle, PlayableOutputHandle)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.PlayableOutputHandle-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.PlayableOutputHandle-operator_ne.html
   commentId: M:UnityEngine.Playables.PlayableOutputHandle.op_Inequality(UnityEngine.Playables.PlayableOutputHandle,UnityEngine.Playables.PlayableOutputHandle)
   isSpec: 
   fullName: UnityEngine.Playables.PlayableOutputHandle.operator !=(UnityEngine.Playables.PlayableOutputHandle, UnityEngine.Playables.PlayableOutputHandle)
@@ -192644,7 +192644,7 @@ references:
 - uid: UnityEngine.Playables.ScriptPlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Playables.ScriptPlayableOutput
   name: explicit operator ScriptPlayableOutput(PlayableOutput)
   name.vb: CType(PlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayableOutput-operator_Explicit~Playables.ScriptPlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayableOutput-operator_ScriptPlayableOutput.html
   commentId: M:UnityEngine.Playables.ScriptPlayableOutput.op_Explicit(UnityEngine.Playables.PlayableOutput)~UnityEngine.Playables.ScriptPlayableOutput
   isSpec: 
   fullName: UnityEngine.Playables.ScriptPlayableOutput.explicit operator UnityEngine.Playables.ScriptPlayableOutput(UnityEngine.Playables.PlayableOutput)
@@ -192654,7 +192654,7 @@ references:
 - uid: UnityEngine.Playables.ScriptPlayableOutput.op_Implicit(UnityEngine.Playables.ScriptPlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(ScriptPlayableOutput)
   name.vb: CType(ScriptPlayableOutput)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayableOutput-operator_Playables.PlayableOutput.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayableOutput-operator_PlayableOutput.html
   commentId: M:UnityEngine.Playables.ScriptPlayableOutput.op_Implicit(UnityEngine.Playables.ScriptPlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Playables.ScriptPlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Playables.ScriptPlayableOutput)
@@ -192734,7 +192734,7 @@ references:
 - uid: UnityEngine.Playables.ScriptPlayable`1.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Playables.ScriptPlayable{`0}
   name: explicit operator ScriptPlayable<T>(Playable)
   name.vb: CType(Playable)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayable_1-operator_Explicit~Playables.ScriptPlayable{_0}.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayable_1-operator_ScriptPlayableT.html
   commentId: M:UnityEngine.Playables.ScriptPlayable`1.op_Explicit(UnityEngine.Playables.Playable)~UnityEngine.Playables.ScriptPlayable{`0}
   isSpec: 
   fullName: UnityEngine.Playables.ScriptPlayable<T>.explicit operator UnityEngine.Playables.ScriptPlayable<T>(UnityEngine.Playables.Playable)
@@ -192744,7 +192744,7 @@ references:
 - uid: UnityEngine.Playables.ScriptPlayable`1.op_Implicit(UnityEngine.Playables.ScriptPlayable{`0})~UnityEngine.Playables.Playable
   name: implicit operator Playable(ScriptPlayable<T>)
   name.vb: CType(ScriptPlayable(Of T))
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayable_1-operator_Playables.Playable.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Playables.ScriptPlayable_1-operator_Playable.html
   commentId: M:UnityEngine.Playables.ScriptPlayable`1.op_Implicit(UnityEngine.Playables.ScriptPlayable{`0})~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Playables.ScriptPlayable<T>.implicit operator UnityEngine.Playables.Playable(UnityEngine.Playables.ScriptPlayable<T>)
@@ -193204,7 +193204,7 @@ references:
 - uid: UnityEngine.Pose.op_Inequality(UnityEngine.Pose,UnityEngine.Pose)
   name: operator !=(Pose, Pose)
   name.vb: <>(Pose, Pose)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Pose-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Pose-operator_ne.html
   commentId: M:UnityEngine.Pose.op_Inequality(UnityEngine.Pose,UnityEngine.Pose)
   isSpec: 
   fullName: UnityEngine.Pose.operator !=(UnityEngine.Pose, UnityEngine.Pose)
@@ -195364,7 +195364,7 @@ references:
 - uid: UnityEngine.PropertyName.op_Inequality(UnityEngine.PropertyName,UnityEngine.PropertyName)
   name: operator !=(PropertyName, PropertyName)
   name.vb: <>(PropertyName, PropertyName)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/PropertyName-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/PropertyName-operator_ne.html
   commentId: M:UnityEngine.PropertyName.op_Inequality(UnityEngine.PropertyName,UnityEngine.PropertyName)
   isSpec: 
   fullName: UnityEngine.PropertyName.operator !=(UnityEngine.PropertyName, UnityEngine.PropertyName)
@@ -196354,7 +196354,7 @@ references:
 - uid: UnityEngine.Quaternion.op_Inequality(UnityEngine.Quaternion,UnityEngine.Quaternion)
   name: operator !=(Quaternion, Quaternion)
   name.vb: <>(Quaternion, Quaternion)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Quaternion-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Quaternion-operator_ne.html
   commentId: M:UnityEngine.Quaternion.op_Inequality(UnityEngine.Quaternion,UnityEngine.Quaternion)
   isSpec: 
   fullName: UnityEngine.Quaternion.operator !=(UnityEngine.Quaternion, UnityEngine.Quaternion)
@@ -197224,7 +197224,7 @@ references:
 - uid: UnityEngine.RaycastHit2D.op_Implicit(UnityEngine.RaycastHit2D)~System.Boolean
   name: implicit operator bool(RaycastHit2D)
   name.vb: CType(RaycastHit2D)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/RaycastHit2D-operator_System.Boolean.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/RaycastHit2D-operator_bool.html
   commentId: M:UnityEngine.RaycastHit2D.op_Implicit(UnityEngine.RaycastHit2D)~System.Boolean
   isSpec: 
   fullName: UnityEngine.RaycastHit2D.implicit operator bool(UnityEngine.RaycastHit2D)
@@ -197514,7 +197514,7 @@ references:
 - uid: UnityEngine.Rect.op_Inequality(UnityEngine.Rect,UnityEngine.Rect)
   name: operator !=(Rect, Rect)
   name.vb: <>(Rect, Rect)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rect-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rect-operator_ne.html
   commentId: M:UnityEngine.Rect.op_Inequality(UnityEngine.Rect,UnityEngine.Rect)
   isSpec: 
   fullName: UnityEngine.Rect.operator !=(UnityEngine.Rect, UnityEngine.Rect)
@@ -206384,7 +206384,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.Int32)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(int)
   name.vb: CType(Integer)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Rendering.RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.Int32)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(int)
@@ -206394,7 +206394,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.String)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(string)
   name.vb: CType(String)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Rendering.RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.String)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(string)
@@ -206404,7 +206404,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.RenderBuffer)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(RenderBuffer)
   name.vb: CType(RenderBuffer)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Rendering.RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.RenderBuffer)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(UnityEngine.RenderBuffer)
@@ -206414,7 +206414,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Rendering.BuiltinRenderTextureType)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(BuiltinRenderTextureType)
   name.vb: CType(BuiltinRenderTextureType)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Rendering.RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Rendering.BuiltinRenderTextureType)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(UnityEngine.Rendering.BuiltinRenderTextureType)
@@ -206424,7 +206424,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Texture)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(Texture)
   name.vb: CType(Texture)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Rendering.RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Texture)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(UnityEngine.Texture)
@@ -206434,7 +206434,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Inequality(UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Rendering.RenderTargetIdentifier)
   name: operator !=(RenderTargetIdentifier, RenderTargetIdentifier)
   name.vb: <>(RenderTargetIdentifier, RenderTargetIdentifier)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_ne.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Inequality(UnityEngine.Rendering.RenderTargetIdentifier,UnityEngine.Rendering.RenderTargetIdentifier)
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.operator !=(UnityEngine.Rendering.RenderTargetIdentifier, UnityEngine.Rendering.RenderTargetIdentifier)
@@ -207044,7 +207044,7 @@ references:
 - uid: UnityEngine.Rendering.SphericalHarmonicsL2.op_Inequality(UnityEngine.Rendering.SphericalHarmonicsL2,UnityEngine.Rendering.SphericalHarmonicsL2)
   name: operator !=(SphericalHarmonicsL2, SphericalHarmonicsL2)
   name.vb: <>(SphericalHarmonicsL2, SphericalHarmonicsL2)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.SphericalHarmonicsL2-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Rendering.SphericalHarmonicsL2-operator_ne.html
   commentId: M:UnityEngine.Rendering.SphericalHarmonicsL2.op_Inequality(UnityEngine.Rendering.SphericalHarmonicsL2,UnityEngine.Rendering.SphericalHarmonicsL2)
   isSpec: 
   fullName: UnityEngine.Rendering.SphericalHarmonicsL2.operator !=(UnityEngine.Rendering.SphericalHarmonicsL2, UnityEngine.Rendering.SphericalHarmonicsL2)
@@ -210174,7 +210174,7 @@ references:
 - uid: UnityEngine.SceneManagement.Scene.op_Inequality(UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.Scene)
   name: operator !=(Scene, Scene)
   name.vb: <>(Scene, Scene)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/SceneManagement.Scene-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/SceneManagement.Scene-operator_ne.html
   commentId: M:UnityEngine.SceneManagement.Scene.op_Inequality(UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.Scene)
   isSpec: 
   fullName: UnityEngine.SceneManagement.Scene.operator !=(UnityEngine.SceneManagement.Scene, UnityEngine.SceneManagement.Scene)
@@ -220234,7 +220234,7 @@ references:
 - uid: UnityEngine.TextCore.GlyphMetrics.op_Inequality(UnityEngine.TextCore.GlyphMetrics,UnityEngine.TextCore.GlyphMetrics)
   name: operator !=(GlyphMetrics, GlyphMetrics)
   name.vb: <>(GlyphMetrics, GlyphMetrics)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TextCore.GlyphMetrics-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TextCore.GlyphMetrics-operator_ne.html
   commentId: M:UnityEngine.TextCore.GlyphMetrics.op_Inequality(UnityEngine.TextCore.GlyphMetrics,UnityEngine.TextCore.GlyphMetrics)
   isSpec: 
   fullName: UnityEngine.TextCore.GlyphMetrics.operator !=(UnityEngine.TextCore.GlyphMetrics, UnityEngine.TextCore.GlyphMetrics)
@@ -220334,7 +220334,7 @@ references:
 - uid: UnityEngine.TextCore.GlyphRect.op_Inequality(UnityEngine.TextCore.GlyphRect,UnityEngine.TextCore.GlyphRect)
   name: operator !=(GlyphRect, GlyphRect)
   name.vb: <>(GlyphRect, GlyphRect)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TextCore.GlyphRect-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TextCore.GlyphRect-operator_ne.html
   commentId: M:UnityEngine.TextCore.GlyphRect.op_Inequality(UnityEngine.TextCore.GlyphRect,UnityEngine.TextCore.GlyphRect)
   isSpec: 
   fullName: UnityEngine.TextCore.GlyphRect.operator !=(UnityEngine.TextCore.GlyphRect, UnityEngine.TextCore.GlyphRect)
@@ -226694,7 +226694,7 @@ references:
 - uid: UnityEngine.TrackedReference.op_Implicit(UnityEngine.TrackedReference)~System.Boolean
   name: implicit operator bool(TrackedReference)
   name.vb: CType(TrackedReference)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TrackedReference-operator_System.Boolean.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TrackedReference-operator_bool.html
   commentId: M:UnityEngine.TrackedReference.op_Implicit(UnityEngine.TrackedReference)~System.Boolean
   isSpec: 
   fullName: UnityEngine.TrackedReference.implicit operator bool(UnityEngine.TrackedReference)
@@ -226704,7 +226704,7 @@ references:
 - uid: UnityEngine.TrackedReference.op_Inequality(UnityEngine.TrackedReference,UnityEngine.TrackedReference)
   name: operator !=(TrackedReference, TrackedReference)
   name.vb: <>(TrackedReference, TrackedReference)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TrackedReference-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/TrackedReference-operator_ne.html
   commentId: M:UnityEngine.TrackedReference.op_Inequality(UnityEngine.TrackedReference,UnityEngine.TrackedReference)
   isSpec: 
   fullName: UnityEngine.TrackedReference.operator !=(UnityEngine.TrackedReference, UnityEngine.TrackedReference)
@@ -229714,7 +229714,7 @@ references:
 - uid: UnityEngine.Vector2.op_Inequality(UnityEngine.Vector2,UnityEngine.Vector2)
   name: operator !=(Vector2, Vector2)
   name.vb: <>(Vector2, Vector2)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2-operator_ne.html
   commentId: M:UnityEngine.Vector2.op_Inequality(UnityEngine.Vector2,UnityEngine.Vector2)
   isSpec: 
   fullName: UnityEngine.Vector2.operator !=(UnityEngine.Vector2, UnityEngine.Vector2)
@@ -229764,7 +229764,7 @@ references:
 - uid: UnityEngine.Vector2.op_UnaryNegation(UnityEngine.Vector2)
   name: operator -(Vector2)
   name.vb: -(Vector2)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2-operator_UnaryNegation.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2-operator_subtract.html
   commentId: M:UnityEngine.Vector2.op_UnaryNegation(UnityEngine.Vector2)
   isSpec: 
   fullName: UnityEngine.Vector2.operator -(UnityEngine.Vector2)
@@ -230074,7 +230074,7 @@ references:
 - uid: UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int
   name: explicit operator Vector3Int(Vector2Int)
   name.vb: CType(Vector2Int)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2Int-operator_Explicit~Vector3Int.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2Int-operator_Vector3Int.html
   commentId: M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int
   isSpec: 
   fullName: UnityEngine.Vector2Int.explicit operator UnityEngine.Vector3Int(UnityEngine.Vector2Int)
@@ -230094,7 +230094,7 @@ references:
 - uid: UnityEngine.Vector2Int.op_Inequality(UnityEngine.Vector2Int,UnityEngine.Vector2Int)
   name: operator !=(Vector2Int, Vector2Int)
   name.vb: <>(Vector2Int, Vector2Int)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2Int-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector2Int-operator_ne.html
   commentId: M:UnityEngine.Vector2Int.op_Inequality(UnityEngine.Vector2Int,UnityEngine.Vector2Int)
   isSpec: 
   fullName: UnityEngine.Vector2Int.operator !=(UnityEngine.Vector2Int, UnityEngine.Vector2Int)
@@ -230714,7 +230714,7 @@ references:
 - uid: UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)
   name: operator !=(Vector3, Vector3)
   name.vb: <>(Vector3, Vector3)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3-operator_ne.html
   commentId: M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)
   isSpec: 
   fullName: UnityEngine.Vector3.operator !=(UnityEngine.Vector3, UnityEngine.Vector3)
@@ -230754,7 +230754,7 @@ references:
 - uid: UnityEngine.Vector3.op_UnaryNegation(UnityEngine.Vector3)
   name: operator -(Vector3)
   name.vb: -(Vector3)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3-operator_UnaryNegation.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3-operator_subtract.html
   commentId: M:UnityEngine.Vector3.op_UnaryNegation(UnityEngine.Vector3)
   isSpec: 
   fullName: UnityEngine.Vector3.operator -(UnityEngine.Vector3)
@@ -231084,7 +231084,7 @@ references:
 - uid: UnityEngine.Vector3Int.op_Explicit(UnityEngine.Vector3Int)~UnityEngine.Vector2Int
   name: explicit operator Vector2Int(Vector3Int)
   name.vb: CType(Vector3Int)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3Int-operator_Explicit~Vector2Int.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3Int-operator_Vector2Int.html
   commentId: M:UnityEngine.Vector3Int.op_Explicit(UnityEngine.Vector3Int)~UnityEngine.Vector2Int
   isSpec: 
   fullName: UnityEngine.Vector3Int.explicit operator UnityEngine.Vector2Int(UnityEngine.Vector3Int)
@@ -231104,7 +231104,7 @@ references:
 - uid: UnityEngine.Vector3Int.op_Inequality(UnityEngine.Vector3Int,UnityEngine.Vector3Int)
   name: operator !=(Vector3Int, Vector3Int)
   name.vb: <>(Vector3Int, Vector3Int)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3Int-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector3Int-operator_ne.html
   commentId: M:UnityEngine.Vector3Int.op_Inequality(UnityEngine.Vector3Int,UnityEngine.Vector3Int)
   isSpec: 
   fullName: UnityEngine.Vector3Int.operator !=(UnityEngine.Vector3Int, UnityEngine.Vector3Int)
@@ -231594,7 +231594,7 @@ references:
 - uid: UnityEngine.Vector4.op_Inequality(UnityEngine.Vector4,UnityEngine.Vector4)
   name: operator !=(Vector4, Vector4)
   name.vb: <>(Vector4, Vector4)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector4-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector4-operator_ne.html
   commentId: M:UnityEngine.Vector4.op_Inequality(UnityEngine.Vector4,UnityEngine.Vector4)
   isSpec: 
   fullName: UnityEngine.Vector4.operator !=(UnityEngine.Vector4, UnityEngine.Vector4)
@@ -231634,7 +231634,7 @@ references:
 - uid: UnityEngine.Vector4.op_UnaryNegation(UnityEngine.Vector4)
   name: operator -(Vector4)
   name.vb: -(Vector4)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector4-operator_UnaryNegation.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/Vector4-operator_subtract.html
   commentId: M:UnityEngine.Vector4.op_UnaryNegation(UnityEngine.Vector4)
   isSpec: 
   fullName: UnityEngine.Vector4.operator -(UnityEngine.Vector4)
@@ -238034,7 +238034,7 @@ references:
 - uid: UnityEngine.XR.HapticCapabilities.op_Inequality(UnityEngine.XR.HapticCapabilities,UnityEngine.XR.HapticCapabilities)
   name: operator !=(HapticCapabilities, HapticCapabilities)
   name.vb: <>(HapticCapabilities, HapticCapabilities)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/XR.HapticCapabilities-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/XR.HapticCapabilities-operator_ne.html
   commentId: M:UnityEngine.XR.HapticCapabilities.op_Inequality(UnityEngine.XR.HapticCapabilities,UnityEngine.XR.HapticCapabilities)
   isSpec: 
   fullName: UnityEngine.XR.HapticCapabilities.operator !=(UnityEngine.XR.HapticCapabilities, UnityEngine.XR.HapticCapabilities)
@@ -238164,7 +238164,7 @@ references:
 - uid: UnityEngine.XR.InputDevice.op_Inequality(UnityEngine.XR.InputDevice,UnityEngine.XR.InputDevice)
   name: operator !=(InputDevice, InputDevice)
   name.vb: <>(InputDevice, InputDevice)
-  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/XR.InputDevice-operator_Inequality.html
+  href: https://docs.unity3d.com/2018.3/Documentation/ScriptReference/XR.InputDevice-operator_ne.html
   commentId: M:UnityEngine.XR.InputDevice.op_Inequality(UnityEngine.XR.InputDevice,UnityEngine.XR.InputDevice)
   isSpec: 
   fullName: UnityEngine.XR.InputDevice.operator !=(UnityEngine.XR.InputDevice, UnityEngine.XR.InputDevice)
