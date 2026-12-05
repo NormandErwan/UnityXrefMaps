@@ -149,6 +149,34 @@ namespace UnityXrefMaps.Tests
 
         [Fact]
         [UnsupportedOSPlatform("windows")]
+        public void GetSyncRepository_ExistingCloneRemoveUntrackedFilesFails_LogsWarningAndSyncs()
+        {
+            Assert.SkipWhen(OperatingSystem.IsWindows(), "Relies on POSIX folder permissions.");
+            Assert.SkipWhen(Environment.UserName == "root", "Root ignores folder permissions.");
+
+            string branch = InitSource();
+            using (Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()))
+            {
+            }
+
+            // An untracked file in a read-only folder of the existing clone cannot be deleted.
+            string folder = Path.Combine(_clonePath, "locked");
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "untracked.txt"), "untracked");
+            File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+
+            FakeLogger logger = new();
+
+            using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, logger);
+            using var source = new Repository(_sourcePath);
+
+            Assert.Equal(source.Head.Tip.Sha, repository.Head.Tip.Sha);
+            FakeLogRecord warning = Assert.Single(logger.Collector.GetSnapshot(), record => record.Level == LogLevel.Warning);
+            Assert.NotNull(warning.Exception);
+        }
+
+        [Fact]
+        [UnsupportedOSPlatform("windows")]
         public void HardReset_RemoveUntrackedFilesFails_LogsWarningWithException()
         {
             Assert.SkipWhen(OperatingSystem.IsWindows(), "Relies on POSIX folder permissions.");

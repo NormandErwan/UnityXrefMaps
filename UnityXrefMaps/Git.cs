@@ -50,13 +50,8 @@ internal static class Git
                 throw;
             }
 
-            if (logger.IsEnabled(LogLevel.Information))
-            {
-                logger.LogInformation("Hard reset '{Path}' to HEAD", path);
-            }
-
-            repository.Reset(ResetMode.Hard);
-            repository.RemoveUntrackedFiles();
+            // An untracked file that cannot be deleted is logged as a warning, as for each tag's reset.
+            repository.HardReset("HEAD", logger);
 
             if (logger.IsEnabled(LogLevel.Information))
             {
