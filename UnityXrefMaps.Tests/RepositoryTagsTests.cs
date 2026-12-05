@@ -35,5 +35,39 @@ namespace UnityXrefMaps.Tests
 
             Assert.Equal(["inner", "nested", "annotated", "lightweight"], repository.GetTags());
         }
+
+        [Fact]
+        public void GetLatestVersions_PackageTags_ReturnsNewestPatchOfEachMajorMinor()
+        {
+            using Repository repository = InitTagged("1.10.0", "1.10.1", "1.11.0-preview.1", "1.11.0");
+
+            Assert.Equal([("1.11", "1.11.0"), ("1.10", "1.10.1")], repository.GetLatestVersions());
+        }
+
+        [Fact]
+        public void GetLatestVersions_EditorTags_ReturnsNewestPatchOfEachMajorMinor()
+        {
+            using Repository repository = InitTagged("2022.3.0f1", "2022.3.1f1", "6000.0.0f1", "6000.0.1f1", "6000.1.0b2");
+
+            Assert.Equal([("6000.1", "6000.1.0b2"), ("6000.0", "6000.0.1f1"), ("2022.3", "2022.3.1f1")], repository.GetLatestVersions());
+        }
+
+        /// <summary>
+        /// Creates a repository with one commit per tag, a day apart: the last tag is the newest.
+        /// </summary>
+        private Repository InitTagged(params string[] tags)
+        {
+            Repository.Init(_path);
+            var repository = new Repository(_path);
+            DateTimeOffset when = new(2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+
+            foreach (string tag in tags)
+            {
+                when = when.AddDays(1);
+                repository.ApplyTag(tag, TestRepository.Commit(repository, tag, when).Sha);
+            }
+
+            return repository;
+        }
     }
 }

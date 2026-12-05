@@ -64,16 +64,25 @@ internal static partial class RepositoryExtensions
         }
     }
 
+    /// <summary>
+    /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="unityRepository"/>, newest first.
+    /// </summary>
+    /// <remarks>
+    /// Works for Unity editor tags (<c>6000.0.1f1</c> gives <c>6000.0</c>) and package tags (<c>1.11.2</c> gives
+    /// <c>1.11</c>). Tags without a <c>major.minor</c> version share the group named by an empty string.
+    /// </remarks>
+    /// <param name="unityRepository">The <see cref="Repository"/> whose tags are read.</param>
+    /// <returns>The <c>major.minor</c> version and the tag of its newest release, by <see cref="GetTags"/> order.</returns>
     public static IEnumerable<(string name, string release)> GetLatestVersions(this Repository unityRepository)
     {
         return unityRepository
             .GetTags()
-            .Select(release => (name: UnityVersionRegex().Match(release).Value, release))
+            .Select(release => (name: MajorMinorVersionRegex().Match(release).Value, release))
             .GroupBy(version => version.name)
             .Select(version => version.First())
             .ToArray();
     }
 
-    [GeneratedRegex("\\d{4}\\.\\d")]
-    private static partial Regex UnityVersionRegex();
+    [GeneratedRegex(@"\d+\.\d+")]
+    private static partial Regex MajorMinorVersionRegex();
 }
