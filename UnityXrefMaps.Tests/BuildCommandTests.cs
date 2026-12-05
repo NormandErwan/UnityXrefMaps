@@ -86,5 +86,67 @@ namespace UnityXrefMaps.Tests
             Assert.Contains(logRecords, l => l.Level == LogLevel.Error && l.Message.Contains(invalidTag, StringComparison.Ordinal));
             Assert.DoesNotContain(logRecords, l => l.Message.Contains("Running DocFX", StringComparison.Ordinal));
         }
+
+        [Fact]
+        public async Task RepositoryTag_AfterSkippedTag_StillGeneratesXrefMap()
+        {
+            const string branch = "main";
+            const string invalidTag = "latest";
+            const string validTag = "1.0.0";
+
+            // A one-file C# project: DocFX builds it in seconds.
+            string sourceRepositoryPath = Path.Combine(_rootPath, "source");
+            Repository.Init(sourceRepositoryPath);
+            await File.WriteAllTextAsync(
+                Path.Combine(sourceRepositoryPath, "Greeter.cs"),
+                "namespace Sample { public class Greeter { public string Hello() => \"hello\"; } }",
+                TestContext.Current.CancellationToken);
+
+            using (Repository sourceRepository = new(sourceRepositoryPath))
+            {
+                LibGit2Sharp.Commands.Stage(sourceRepository, "Greeter.cs");
+                Signature signature = new("test", "test@example.com", DateTimeOffset.Now);
+                Commit commit = sourceRepository.Commit("init", signature, signature);
+                sourceRepository.Refs.UpdateTarget("HEAD", $"refs/heads/{branch}");
+                sourceRepository.Branches.Add(branch, commit, allowOverwrite: true);
+                sourceRepository.ApplyTag(invalidTag);
+                sourceRepository.ApplyTag(validTag);
+            }
+
+            string docFxFilePath = Path.Combine(_rootPath, "docfx.json");
+            await File.WriteAllTextAsync(
+                docFxFilePath,
+                """
+                {
+                  "metadata": [ { "src": [ { "files": [ "clone/*.cs" ] } ], "dest": "clone/_api", "disableGitFeatures": true } ],
+                  "build": { "content": [ { "src": "clone/_api", "files": [ "*.yml" ], "dest": "api" } ], "dest": "_site" }
+                }
+                """,
+                TestContext.Current.CancellationToken);
+
+            string xrefMapsPath = Path.Combine(_rootPath, "maps", "{0}", "xrefmap.yml");
+
+            BuildCommand buildCommand = new(new LoggerFactory());
+
+            int exitCode = await buildCommand
+                .Parse([
+                    "--repositoryUrl", sourceRepositoryPath,
+                    "--repositoryBranch", branch,
+                    "--repositoryPath", Path.Combine(_rootPath, "clone"),
+                    "--repositoryTags", invalidTag,
+                    "--repositoryTags", validTag,
+                    "--apiUrl", "https://docs.unity3d.com/Packages/com.example@{0}/api/",
+                    "--docFxConfigurationFilePath", docFxFilePath,
+                    "--xrefMapsPath", xrefMapsPath,
+                ])
+                .InvokeAsync(cancellationToken: TestContext.Current.CancellationToken);
+
+            Assert.Equal(1, exitCode);
+
+            string validXrefMap = await File.ReadAllTextAsync(string.Format(xrefMapsPath, validTag), TestContext.Current.CancellationToken);
+
+            Assert.Contains("href: https://docs.unity3d.com/Packages/com.example@1.0/api/Sample.Greeter.html", validXrefMap);
+            Assert.False(File.Exists(string.Format(xrefMapsPath, invalidTag)));
+        }
     }
 }
