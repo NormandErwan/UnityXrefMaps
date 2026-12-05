@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
@@ -9,7 +8,7 @@ using YamlDotNet.Serialization;
 
 namespace UnityXrefMaps
 {
-    internal sealed partial class XrefMapService(ILogger<XrefMapService> logger)
+    internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     {
         private readonly Deserializer _deserializer = new();
         private readonly Serializer _serializer = new();
@@ -22,9 +21,6 @@ namespace UnityXrefMaps
         public async Task<XrefMap> Load(string filePath, CancellationToken cancellationToken = default)
         {
             string xrefMapText = await File.ReadAllTextAsync(filePath, cancellationToken);
-
-            // Remove `0:` strings on the xrefmap that make crash Deserializer
-            xrefMapText = ZeroStringsRegex().Replace(xrefMapText, "$1");
 
             return _deserializer.Deserialize<XrefMap>(xrefMapText);
         }
@@ -69,8 +65,5 @@ namespace UnityXrefMaps
 
             await File.WriteAllTextAsync(filePath, xrefMapText, cancellationToken);
         }
-
-        [GeneratedRegex(@"(\d):")]
-        private static partial Regex ZeroStringsRegex();
     }
 }

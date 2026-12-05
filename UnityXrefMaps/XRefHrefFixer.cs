@@ -8,7 +8,8 @@ namespace UnityXrefMaps
     {
         public static string Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
         {
-            string[] parts = xrefMapReference.CommentId!.Split(':');
+            // A comment id is `<type>:<uid>`; the uid can hold colons, e.g. multidimensional array bounds `[0:,0:]`.
+            string[] parts = xrefMapReference.CommentId!.Split(':', 2);
             string type = parts[0];
             string uid = parts[1];
 
