@@ -40,6 +40,16 @@ internal static class Git
         // Otherwise fetch changes and checkout to the specified branch
         if (!clone)
         {
+            try
+            {
+                EnsureOriginIs(repository, sourceUrl, path);
+            }
+            catch
+            {
+                repository.Dispose();
+                throw;
+            }
+
             if (logger.IsEnabled(LogLevel.Information))
             {
                 logger.LogInformation("Hard reset '{Path}' to HEAD", path);
@@ -66,6 +76,43 @@ internal static class Git
         }
 
         return repository;
+    }
+
+    /// <summary>
+    /// Checks that an existing repository is a clone of <paramref name="sourceUrl"/> before it is reset, so that a
+    /// mistyped path never erases the work in progress of another repository.
+    /// </summary>
+    /// <param name="repository">The repository found at <paramref name="path"/>.</param>
+    /// <param name="sourceUrl">The url of the repository to sync.</param>
+    /// <param name="path">The directory path of <paramref name="repository"/>, for the error message.</param>
+    /// <exception cref="InvalidOperationException">
+    /// <paramref name="repository"/> has no <c>origin</c> remote, or its url is not <paramref name="sourceUrl"/>.
+    /// </exception>
+    private static void EnsureOriginIs(Repository repository, string sourceUrl, string path)
+    {
+        string? originUrl = repository.Network.Remotes["origin"]?.Url;
+
+        if (originUrl is null)
+        {
+            throw new InvalidOperationException(
+                $"'{path}' is a Git repository without an 'origin' remote, not a clone of '{sourceUrl}'. Choose another repository path.");
+        }
+
+        if (!string.Equals(NormalizeUrl(originUrl), NormalizeUrl(sourceUrl), StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(
+                $"'{path}' is a clone of '{originUrl}', not of '{sourceUrl}'. Choose another repository path.");
+        }
+    }
+
+    /// <summary>
+    /// Removes what two urls of the same repository may differ by: trailing slashes and a <c>.git</c> suffix.
+    /// </summary>
+    private static string NormalizeUrl(string url)
+    {
+        string normalized = url.TrimEnd('/', '\\');
+
+        return normalized.EndsWith(".git", StringComparison.OrdinalIgnoreCase) ? normalized[..^4] : normalized;
     }
 
     /// <summary>

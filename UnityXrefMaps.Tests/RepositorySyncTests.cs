@@ -12,6 +12,7 @@ namespace UnityXrefMaps.Tests
     {
         private readonly string _sourcePath = TestRepository.NewTempPath();
         private readonly string _clonePath = TestRepository.NewTempPath();
+        private readonly string _otherOriginPath = TestRepository.NewTempPath();
 
         public void Dispose()
         {
@@ -70,6 +71,80 @@ namespace UnityXrefMaps.Tests
             Assert.True(Repository.IsValid(_clonePath));
             Assert.False(File.Exists(stale));
             Assert.Equal(branch, repository.Head.FriendlyName);
+        }
+
+        [Fact]
+        public void GetSyncRepository_ExistingClone_FetchesAndChecksOutBranch()
+        {
+            string branch = InitSource();
+            using (Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()))
+            {
+            }
+
+            using (var source = new Repository(_sourcePath))
+            {
+                TestRepository.Commit(source, "second", DateTimeOffset.UtcNow);
+            }
+
+            using Repository repository = Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger());
+
+            Assert.Equal("second", repository.Head.Tip.MessageShort);
+        }
+
+        [Fact]
+        public void GetSyncRepository_OriginWithTrailingSlashAndGitSuffix_ReusesClone()
+        {
+            string branch = InitSource();
+            using (Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()))
+            {
+            }
+
+            using Repository repository = Git.GetSyncRepository(_sourcePath + ".git/", _clonePath, branch, new FakeLogger());
+            using var source = new Repository(_sourcePath);
+
+            Assert.Equal(source.Head.Tip.Sha, repository.Head.Tip.Sha);
+        }
+
+        [Fact]
+        public void GetSyncRepository_OriginDiffers_ThrowsAndKeepsChanges()
+        {
+            string branch = InitSource();
+
+            // A mistyped path pointing at another repository, with work in progress.
+            Repository.Init(_clonePath);
+            using (var other = new Repository(_clonePath))
+            {
+                TestRepository.Commit(other, "other", DateTimeOffset.UtcNow);
+                other.Network.Remotes.Add("origin", _otherOriginPath);
+            }
+
+            string uncommitted = Path.Combine(_clonePath, "uncommitted.txt");
+            File.WriteAllText(uncommitted, "keep me");
+
+            InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+                () => Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()));
+
+            Assert.Contains(_sourcePath, exception.Message);
+            Assert.Contains(_otherOriginPath, exception.Message);
+            Assert.True(File.Exists(uncommitted));
+        }
+
+        [Fact]
+        public void GetSyncRepository_NoOrigin_ThrowsAndKeepsChanges()
+        {
+            string branch = InitSource();
+
+            Repository.Init(_clonePath);
+            using (var other = new Repository(_clonePath))
+            {
+                TestRepository.Commit(other, "other", DateTimeOffset.UtcNow);
+            }
+
+            string uncommitted = Path.Combine(_clonePath, "uncommitted.txt");
+            File.WriteAllText(uncommitted, "keep me");
+
+            Assert.Throws<InvalidOperationException>(() => Git.GetSyncRepository(_sourcePath, _clonePath, branch, new FakeLogger()));
+            Assert.True(File.Exists(uncommitted));
         }
 
         [Fact]
