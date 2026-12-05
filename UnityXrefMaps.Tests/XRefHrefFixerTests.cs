@@ -31,6 +31,46 @@ namespace UnityXrefMaps.Tests
             Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], false));
         }
 
+        // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05.
+        [Theory]
+        [InlineData("M:UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_add")]
+        [InlineData("M:UnityEngine.Vector3.op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_subtract")]
+        [InlineData("M:UnityEngine.Vector3.op_UnaryNegation(UnityEngine.Vector3)", "Vector3-operator_subtract")]
+        [InlineData("M:UnityEngine.Vector3.op_Multiply(UnityEngine.Vector3,System.Single)", "Vector3-operator_multiply")]
+        [InlineData("M:UnityEngine.Vector3.op_Division(UnityEngine.Vector3,System.Single)", "Vector3-operator_divide")]
+        [InlineData("M:UnityEngine.Vector3.op_Equality(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_eq")]
+        [InlineData("M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_ne")]
+        [InlineData("M:UnityEngine.EntityId.op_LessThan(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_lt")]
+        [InlineData("M:UnityEngine.EntityId.op_GreaterThan(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_gt")]
+        [InlineData("M:UnityEngine.EntityId.op_LessThanOrEqual(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_lte")]
+        [InlineData("M:UnityEngine.EntityId.op_GreaterThanOrEqual(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_gte")]
+        [InlineData("M:Unity.IntegerTime.DiscreteTime.op_Modulus(Unity.IntegerTime.DiscreteTime,Unity.IntegerTime.DiscreteTime)", "Unity.IntegerTime.DiscreteTime-operator_Modulus")]
+        [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_BitwiseAnd(Unity.U2D.Physics.PhysicsMask,Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_BitwiseAnd")]
+        [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_LeftShift(Unity.U2D.Physics.PhysicsMask,System.Int32)", "Unity.U2D.Physics.PhysicsMask-operator_LeftShift")]
+        [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_OnesComplement(Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_OnesComplement")]
+        [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4", "Color-operator_Vector4")]
+        [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color", "Color-operator_Color")]
+        [InlineData("M:UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32", "LayerMask-operator_int")]
+        [InlineData("M:UnityEngine.RenderingLayerMask.op_Implicit(UnityEngine.RenderingLayerMask)~System.UInt32", "RenderingLayerMask-operator_uint")]
+        [InlineData("M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
+        [InlineData("M:UnityEngine.Rendering.ShaderTagId.op_Explicit(UnityEngine.Rendering.ShaderTagId)~System.String", "Rendering.ShaderTagId-operator_string")]
+        [InlineData("M:UnityEditor.Media.MediaTime.op_Explicit(UnityEditor.Media.MediaTime)~System.Double", "Media.MediaTime-operator_double")]
+        [InlineData("M:Unity.U2D.Physics.PhysicsFixedJoint.op_Implicit(Unity.U2D.Physics.PhysicsFixedJoint)~Unity.U2D.Physics.PhysicsJoint", "Unity.U2D.Physics.PhysicsFixedJoint-operator_PhysicsJoint")]
+        [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0})~`0", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_T")]
+        [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(`0)~Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0}", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_SerializableEnumT")]
+        public void Unity_Fix_Operator(string commentId, string expectedPage)
+        {
+            const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
+
+            XrefMapReference xrefMapReference = new()
+            {
+                Name = "operator",
+                CommentId = commentId,
+            };
+
+            Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
+        }
+
         [Theory]
         [InlineData(
             "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
