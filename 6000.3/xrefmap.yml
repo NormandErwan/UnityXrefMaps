@@ -162761,6 +162761,626 @@ references:
   fullName.vb: 
   nameWithType: OffMeshLinkType.LinkTypeManual
   nameWithType.vb: 
+- uid: UnityEngine.AMD
+  name: UnityEngine.AMD
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/index.html
+  commentId: N:UnityEngine.AMD
+  isSpec: 
+  fullName: UnityEngine.AMD
+  fullName.vb: 
+  nameWithType: UnityEngine.AMD
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.AMDUnityPlugin
+  name: AMDUnityPlugin
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.AMDUnityPlugin.html
+  commentId: T:UnityEngine.AMD.AMDUnityPlugin
+  isSpec: 
+  fullName: UnityEngine.AMD.AMDUnityPlugin
+  fullName.vb: 
+  nameWithType: AMDUnityPlugin
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.AMDUnityPlugin.IsLoaded
+  name: IsLoaded()
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.AMDUnityPlugin.IsLoaded.html
+  commentId: M:UnityEngine.AMD.AMDUnityPlugin.IsLoaded
+  isSpec: 
+  fullName: UnityEngine.AMD.AMDUnityPlugin.IsLoaded()
+  fullName.vb: 
+  nameWithType: AMDUnityPlugin.IsLoaded()
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.AMDUnityPlugin.Load
+  name: Load()
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.AMDUnityPlugin.Load.html
+  commentId: M:UnityEngine.AMD.AMDUnityPlugin.Load
+  isSpec: 
+  fullName: UnityEngine.AMD.AMDUnityPlugin.Load()
+  fullName.vb: 
+  nameWithType: AMDUnityPlugin.Load()
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData
+  name: FSR2CommandExecutionData
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData.html
+  commentId: T:UnityEngine.AMD.FSR2CommandExecutionData
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.MVScaleX
+  name: MVScaleX
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData.MVScaleX.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.MVScaleX
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.MVScaleX
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.MVScaleX
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.MVScaleY
+  name: MVScaleY
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData.MVScaleY.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.MVScaleY
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.MVScaleY
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.MVScaleY
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.cameraFar
+  name: cameraFar
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-cameraFar.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.cameraFar
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.cameraFar
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.cameraFar
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.cameraFovAngleVertical
+  name: cameraFovAngleVertical
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-cameraFovAngleVertical.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.cameraFovAngleVertical
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.cameraFovAngleVertical
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.cameraFovAngleVertical
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.cameraNear
+  name: cameraNear
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-cameraNear.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.cameraNear
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.cameraNear
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.cameraNear
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.enableSharpening
+  name: enableSharpening
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-enableSharpening.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.enableSharpening
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.enableSharpening
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.enableSharpening
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.frameTimeDelta
+  name: frameTimeDelta
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-frameTimeDelta.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.frameTimeDelta
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.frameTimeDelta
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.frameTimeDelta
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.jitterOffsetX
+  name: jitterOffsetX
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-jitterOffsetX.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.jitterOffsetX
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.jitterOffsetX
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.jitterOffsetX
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.jitterOffsetY
+  name: jitterOffsetY
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-jitterOffsetY.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.jitterOffsetY
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.jitterOffsetY
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.jitterOffsetY
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.preExposure
+  name: preExposure
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-preExposure.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.preExposure
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.preExposure
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.preExposure
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.renderSizeHeight
+  name: renderSizeHeight
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-renderSizeHeight.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.renderSizeHeight
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.renderSizeHeight
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.renderSizeHeight
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.renderSizeWidth
+  name: renderSizeWidth
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-renderSizeWidth.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.renderSizeWidth
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.renderSizeWidth
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.renderSizeWidth
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.reset
+  name: reset
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-reset.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.reset
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.reset
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.reset
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandExecutionData.sharpness
+  name: sharpness
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandExecutionData-sharpness.html
+  commentId: F:UnityEngine.AMD.FSR2CommandExecutionData.sharpness
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandExecutionData.sharpness
+  fullName.vb: 
+  nameWithType: FSR2CommandExecutionData.sharpness
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData
+  name: FSR2CommandInitializationData
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData.html
+  commentId: T:UnityEngine.AMD.FSR2CommandInitializationData
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.GetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags)
+  name: GetFlag(FfxFsr2InitializationFlags)
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData.GetFlag.html
+  commentId: M:UnityEngine.AMD.FSR2CommandInitializationData.GetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags)
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.GetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags)
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData.GetFlag(FfxFsr2InitializationFlags)
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.SetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags,System.Boolean)
+  name: SetFlag(FfxFsr2InitializationFlags, bool)
+  name.vb: SetFlag(FfxFsr2InitializationFlags, Boolean)
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData.SetFlag.html
+  commentId: M:UnityEngine.AMD.FSR2CommandInitializationData.SetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags,System.Boolean)
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.SetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags, bool)
+  fullName.vb: UnityEngine.AMD.FSR2CommandInitializationData.SetFlag(UnityEngine.AMD.FfxFsr2InitializationFlags, Boolean)
+  nameWithType: FSR2CommandInitializationData.SetFlag(FfxFsr2InitializationFlags, bool)
+  nameWithType.vb: FSR2CommandInitializationData.SetFlag(FfxFsr2InitializationFlags, Boolean)
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.displaySizeHeight
+  name: displaySizeHeight
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData-displaySizeHeight.html
+  commentId: F:UnityEngine.AMD.FSR2CommandInitializationData.displaySizeHeight
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.displaySizeHeight
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData.displaySizeHeight
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.displaySizeWidth
+  name: displaySizeWidth
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData-displaySizeWidth.html
+  commentId: F:UnityEngine.AMD.FSR2CommandInitializationData.displaySizeWidth
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.displaySizeWidth
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData.displaySizeWidth
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.ffxFsrFlags
+  name: ffxFsrFlags
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData-ffxFsrFlags.html
+  commentId: F:UnityEngine.AMD.FSR2CommandInitializationData.ffxFsrFlags
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.ffxFsrFlags
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData.ffxFsrFlags
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.maxRenderSizeHeight
+  name: maxRenderSizeHeight
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData-maxRenderSizeHeight.html
+  commentId: F:UnityEngine.AMD.FSR2CommandInitializationData.maxRenderSizeHeight
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.maxRenderSizeHeight
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData.maxRenderSizeHeight
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2CommandInitializationData.maxRenderSizeWidth
+  name: maxRenderSizeWidth
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2CommandInitializationData-maxRenderSizeWidth.html
+  commentId: F:UnityEngine.AMD.FSR2CommandInitializationData.maxRenderSizeWidth
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2CommandInitializationData.maxRenderSizeWidth
+  fullName.vb: 
+  nameWithType: FSR2CommandInitializationData.maxRenderSizeWidth
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Context
+  name: FSR2Context
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Context.html
+  commentId: T:UnityEngine.AMD.FSR2Context
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Context
+  fullName.vb: 
+  nameWithType: FSR2Context
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Context.executeData
+  name: executeData
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Context-executeData.html
+  commentId: P:UnityEngine.AMD.FSR2Context.executeData
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Context.executeData
+  fullName.vb: 
+  nameWithType: FSR2Context.executeData
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Context.initData
+  name: initData
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Context-initData.html
+  commentId: P:UnityEngine.AMD.FSR2Context.initData
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Context.initData
+  fullName.vb: 
+  nameWithType: FSR2Context.initData
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Quality
+  name: FSR2Quality
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Quality.html
+  commentId: T:UnityEngine.AMD.FSR2Quality
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Quality
+  fullName.vb: 
+  nameWithType: FSR2Quality
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Quality.Balanced
+  name: Balanced
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Quality.Balanced.html
+  commentId: F:UnityEngine.AMD.FSR2Quality.Balanced
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Quality.Balanced
+  fullName.vb: 
+  nameWithType: FSR2Quality.Balanced
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Quality.Performance
+  name: Performance
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Quality.Performance.html
+  commentId: F:UnityEngine.AMD.FSR2Quality.Performance
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Quality.Performance
+  fullName.vb: 
+  nameWithType: FSR2Quality.Performance
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Quality.Quality
+  name: Quality
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Quality.Quality.html
+  commentId: F:UnityEngine.AMD.FSR2Quality.Quality
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Quality.Quality
+  fullName.vb: 
+  nameWithType: FSR2Quality.Quality
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2Quality.UltraPerformance
+  name: UltraPerformance
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2Quality.UltraPerformance.html
+  commentId: F:UnityEngine.AMD.FSR2Quality.UltraPerformance
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2Quality.UltraPerformance
+  fullName.vb: 
+  nameWithType: FSR2Quality.UltraPerformance
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable
+  name: FSR2TextureTable
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable.html
+  commentId: T:UnityEngine.AMD.FSR2TextureTable
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable
+  fullName.vb: 
+  nameWithType: FSR2TextureTable
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.biasColorMask
+  name: biasColorMask
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-biasColorMask.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.biasColorMask
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.biasColorMask
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.biasColorMask
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.colorInput
+  name: colorInput
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-colorInput.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.colorInput
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.colorInput
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.colorInput
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.colorOutput
+  name: colorOutput
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-colorOutput.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.colorOutput
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.colorOutput
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.colorOutput
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.depth
+  name: depth
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-depth.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.depth
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.depth
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.depth
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.exposureTexture
+  name: exposureTexture
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-exposureTexture.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.exposureTexture
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.exposureTexture
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.exposureTexture
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.motionVectors
+  name: motionVectors
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-motionVectors.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.motionVectors
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.motionVectors
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.motionVectors
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.reactiveMask
+  name: reactiveMask
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-reactiveMask.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.reactiveMask
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.reactiveMask
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.reactiveMask
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FSR2TextureTable.transparencyMask
+  name: transparencyMask
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FSR2TextureTable-transparencyMask.html
+  commentId: P:UnityEngine.AMD.FSR2TextureTable.transparencyMask
+  isSpec: 
+  fullName: UnityEngine.AMD.FSR2TextureTable.transparencyMask
+  fullName.vb: 
+  nameWithType: FSR2TextureTable.transparencyMask
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags
+  name: FfxFsr2InitializationFlags
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.html
+  commentId: T:UnityEngine.AMD.FfxFsr2InitializationFlags
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.DepthInverted
+  name: DepthInverted
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.DepthInverted.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.DepthInverted
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.DepthInverted
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.DepthInverted
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableAutoExposure
+  name: EnableAutoExposure
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableAutoExposure.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableAutoExposure
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableAutoExposure
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableAutoExposure
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDepthInfinite
+  name: EnableDepthInfinite
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableDepthInfinite.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDepthInfinite
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDepthInfinite
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableDepthInfinite
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDisplayResolutionMotionVectors
+  name: EnableDisplayResolutionMotionVectors
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableDisplayResolutionMotionVectors.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDisplayResolutionMotionVectors
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDisplayResolutionMotionVectors
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableDisplayResolutionMotionVectors
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDynamicResolution
+  name: EnableDynamicResolution
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableDynamicResolution.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDynamicResolution
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableDynamicResolution
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableDynamicResolution
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableHighDynamicRange
+  name: EnableHighDynamicRange
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableHighDynamicRange.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableHighDynamicRange
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableHighDynamicRange
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableHighDynamicRange
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableMotionVectorsJitterCancellation
+  name: EnableMotionVectorsJitterCancellation
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableMotionVectorsJitterCancellation.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableMotionVectorsJitterCancellation
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableMotionVectorsJitterCancellation
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableMotionVectorsJitterCancellation
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableTexture1DUsage
+  name: EnableTexture1DUsage
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.FfxFsr2InitializationFlags.EnableTexture1DUsage.html
+  commentId: F:UnityEngine.AMD.FfxFsr2InitializationFlags.EnableTexture1DUsage
+  isSpec: 
+  fullName: UnityEngine.AMD.FfxFsr2InitializationFlags.EnableTexture1DUsage
+  fullName.vb: 
+  nameWithType: FfxFsr2InitializationFlags.EnableTexture1DUsage
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.GraphicsDevice
+  name: GraphicsDevice
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.html
+  commentId: T:UnityEngine.AMD.GraphicsDevice
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice
+  fullName.vb: 
+  nameWithType: GraphicsDevice
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.GraphicsDevice.CreateFeature(UnityEngine.Rendering.CommandBuffer,UnityEngine.AMD.FSR2CommandInitializationData@)
+  name: CreateFeature(CommandBuffer, in FSR2CommandInitializationData)
+  name.vb: CreateFeature(CommandBuffer, FSR2CommandInitializationData)
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.CreateFeature.html
+  commentId: M:UnityEngine.AMD.GraphicsDevice.CreateFeature(UnityEngine.Rendering.CommandBuffer,UnityEngine.AMD.FSR2CommandInitializationData@)
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.CreateFeature(UnityEngine.Rendering.CommandBuffer, in UnityEngine.AMD.FSR2CommandInitializationData)
+  fullName.vb: UnityEngine.AMD.GraphicsDevice.CreateFeature(UnityEngine.Rendering.CommandBuffer, UnityEngine.AMD.FSR2CommandInitializationData)
+  nameWithType: GraphicsDevice.CreateFeature(CommandBuffer, in FSR2CommandInitializationData)
+  nameWithType.vb: GraphicsDevice.CreateFeature(CommandBuffer, FSR2CommandInitializationData)
+- uid: UnityEngine.AMD.GraphicsDevice.CreateGraphicsDevice
+  name: CreateGraphicsDevice()
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.CreateGraphicsDevice.html
+  commentId: M:UnityEngine.AMD.GraphicsDevice.CreateGraphicsDevice
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.CreateGraphicsDevice()
+  fullName.vb: 
+  nameWithType: GraphicsDevice.CreateGraphicsDevice()
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.GraphicsDevice.DestroyFeature(UnityEngine.Rendering.CommandBuffer,UnityEngine.AMD.FSR2Context)
+  name: DestroyFeature(CommandBuffer, FSR2Context)
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.DestroyFeature.html
+  commentId: M:UnityEngine.AMD.GraphicsDevice.DestroyFeature(UnityEngine.Rendering.CommandBuffer,UnityEngine.AMD.FSR2Context)
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.DestroyFeature(UnityEngine.Rendering.CommandBuffer, UnityEngine.AMD.FSR2Context)
+  fullName.vb: 
+  nameWithType: GraphicsDevice.DestroyFeature(CommandBuffer, FSR2Context)
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.GraphicsDevice.ExecuteFSR2(UnityEngine.Rendering.CommandBuffer,UnityEngine.AMD.FSR2Context,UnityEngine.AMD.FSR2TextureTable@)
+  name: ExecuteFSR2(CommandBuffer, FSR2Context, in FSR2TextureTable)
+  name.vb: ExecuteFSR2(CommandBuffer, FSR2Context, FSR2TextureTable)
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.ExecuteFSR2.html
+  commentId: M:UnityEngine.AMD.GraphicsDevice.ExecuteFSR2(UnityEngine.Rendering.CommandBuffer,UnityEngine.AMD.FSR2Context,UnityEngine.AMD.FSR2TextureTable@)
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.ExecuteFSR2(UnityEngine.Rendering.CommandBuffer, UnityEngine.AMD.FSR2Context, in UnityEngine.AMD.FSR2TextureTable)
+  fullName.vb: UnityEngine.AMD.GraphicsDevice.ExecuteFSR2(UnityEngine.Rendering.CommandBuffer, UnityEngine.AMD.FSR2Context, UnityEngine.AMD.FSR2TextureTable)
+  nameWithType: GraphicsDevice.ExecuteFSR2(CommandBuffer, FSR2Context, in FSR2TextureTable)
+  nameWithType.vb: GraphicsDevice.ExecuteFSR2(CommandBuffer, FSR2Context, FSR2TextureTable)
+- uid: UnityEngine.AMD.GraphicsDevice.GetRenderResolutionFromQualityMode(UnityEngine.AMD.FSR2Quality,System.UInt32,System.UInt32,System.UInt32@,System.UInt32@)
+  name: GetRenderResolutionFromQualityMode(FSR2Quality, uint, uint, out uint, out uint)
+  name.vb: GetRenderResolutionFromQualityMode(FSR2Quality, UInteger, UInteger, UInteger, UInteger)
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.GetRenderResolutionFromQualityMode.html
+  commentId: M:UnityEngine.AMD.GraphicsDevice.GetRenderResolutionFromQualityMode(UnityEngine.AMD.FSR2Quality,System.UInt32,System.UInt32,System.UInt32@,System.UInt32@)
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.GetRenderResolutionFromQualityMode(UnityEngine.AMD.FSR2Quality, uint, uint, out uint, out uint)
+  fullName.vb: UnityEngine.AMD.GraphicsDevice.GetRenderResolutionFromQualityMode(UnityEngine.AMD.FSR2Quality, UInteger, UInteger, UInteger, UInteger)
+  nameWithType: GraphicsDevice.GetRenderResolutionFromQualityMode(FSR2Quality, uint, uint, out uint, out uint)
+  nameWithType.vb: GraphicsDevice.GetRenderResolutionFromQualityMode(FSR2Quality, UInteger, UInteger, UInteger, UInteger)
+- uid: UnityEngine.AMD.GraphicsDevice.GetUpscaleRatioFromQualityMode(UnityEngine.AMD.FSR2Quality)
+  name: GetUpscaleRatioFromQualityMode(FSR2Quality)
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice.GetUpscaleRatioFromQualityMode.html
+  commentId: M:UnityEngine.AMD.GraphicsDevice.GetUpscaleRatioFromQualityMode(UnityEngine.AMD.FSR2Quality)
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.GetUpscaleRatioFromQualityMode(UnityEngine.AMD.FSR2Quality)
+  fullName.vb: 
+  nameWithType: GraphicsDevice.GetUpscaleRatioFromQualityMode(FSR2Quality)
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.GraphicsDevice.device
+  name: device
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice-device.html
+  commentId: P:UnityEngine.AMD.GraphicsDevice.device
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.device
+  fullName.vb: 
+  nameWithType: GraphicsDevice.device
+  nameWithType.vb: 
+- uid: UnityEngine.AMD.GraphicsDevice.version
+  name: version
+  name.vb: 
+  href: https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AMD.GraphicsDevice-version.html
+  commentId: P:UnityEngine.AMD.GraphicsDevice.version
+  isSpec: 
+  fullName: UnityEngine.AMD.GraphicsDevice.version
+  fullName.vb: 
+  nameWithType: GraphicsDevice.version
+  nameWithType.vb: 
 - uid: UnityEngine.AccelerationEvent
   name: AccelerationEvent
   name.vb: 
