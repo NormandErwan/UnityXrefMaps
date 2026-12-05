@@ -430,3 +430,4 @@ FodyWeavers.xsd
 # Claude Code: regenerated each session by .claude/hooks/session-start.sh
 .claude/CLAUDE.md
 .claude/skills/
+.claude/references/
