@@ -360531,11 +360531,11 @@ references:
   fullName.vb: UnityEngine.TerrainData.GetInterpolatedHeights(Single, Single, Integer, Integer, Single, Single)
   nameWithType: TerrainData.GetInterpolatedHeights(float, float, int, int, float, float)
   nameWithType.vb: TerrainData.GetInterpolatedHeights(Single, Single, Integer, Integer, Single, Single)
-- uid: UnityEngine.TerrainData.GetInterpolatedHeights(System.Single[0,0],System.Int32,System.Int32,System.Single,System.Single,System.Int32,System.Int32,System.Single,System.Single)
+- uid: UnityEngine.TerrainData.GetInterpolatedHeights(System.Single[0:,0:],System.Int32,System.Int32,System.Single,System.Single,System.Int32,System.Int32,System.Single,System.Single)
   name: GetInterpolatedHeights(float[,], int, int, float, float, int, int, float, float)
   name.vb: GetInterpolatedHeights(Single(,), Integer, Integer, Single, Single, Integer, Integer, Single, Single)
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.GetInterpolatedHeights.html
-  commentId: M:UnityEngine.TerrainData.GetInterpolatedHeights(System.Single[0,0],System.Int32,System.Int32,System.Single,System.Single,System.Int32,System.Int32,System.Single,System.Single)
+  commentId: M:UnityEngine.TerrainData.GetInterpolatedHeights(System.Single[0:,0:],System.Int32,System.Int32,System.Single,System.Single,System.Int32,System.Int32,System.Single,System.Single)
   isSpec: 
   fullName: UnityEngine.TerrainData.GetInterpolatedHeights(float[,], int, int, float, float, int, int, float, float)
   fullName.vb: UnityEngine.TerrainData.GetInterpolatedHeights(Single(,), Integer, Integer, Single, Single, Integer, Integer, Single, Single)
@@ -360671,11 +360671,11 @@ references:
   fullName.vb: UnityEngine.TerrainData.RemoveDetailPrototype(Integer)
   nameWithType: TerrainData.RemoveDetailPrototype(int)
   nameWithType.vb: TerrainData.RemoveDetailPrototype(Integer)
-- uid: UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0,0,0])
+- uid: UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0:,0:,0:])
   name: SetAlphamaps(int, int, float[,,])
   name.vb: SetAlphamaps(Integer, Integer, Single(,,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetAlphamaps.html
-  commentId: M:UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0,0,0])
+  commentId: M:UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0:,0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetAlphamaps(int, int, float[,,])
   fullName.vb: UnityEngine.TerrainData.SetAlphamaps(Integer, Integer, Single(,,))
@@ -360691,21 +360691,21 @@ references:
   fullName.vb: 
   nameWithType: TerrainData.SetBaseMapDirty()
   nameWithType.vb: 
-- uid: UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0,0])
+- uid: UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0:,0:])
   name: SetDetailLayer(int, int, int, int[,])
   name.vb: SetDetailLayer(Integer, Integer, Integer, Integer(,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetDetailLayer.html
-  commentId: M:UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0,0])
+  commentId: M:UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetDetailLayer(int, int, int, int[,])
   fullName.vb: UnityEngine.TerrainData.SetDetailLayer(Integer, Integer, Integer, Integer(,))
   nameWithType: TerrainData.SetDetailLayer(int, int, int, int[,])
   nameWithType.vb: TerrainData.SetDetailLayer(Integer, Integer, Integer, Integer(,))
-- uid: UnityEngine.TerrainData.SetDetailLayer(UnityEngine.Vector2Int,System.Int32,System.Int32[0,0])
+- uid: UnityEngine.TerrainData.SetDetailLayer(UnityEngine.Vector2Int,System.Int32,System.Int32[0:,0:])
   name: SetDetailLayer(Vector2Int, int, int[,])
   name.vb: SetDetailLayer(Vector2Int, Integer, Integer(,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetDetailLayer.html
-  commentId: M:UnityEngine.TerrainData.SetDetailLayer(UnityEngine.Vector2Int,System.Int32,System.Int32[0,0])
+  commentId: M:UnityEngine.TerrainData.SetDetailLayer(UnityEngine.Vector2Int,System.Int32,System.Int32[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetDetailLayer(UnityEngine.Vector2Int, int, int[,])
   fullName.vb: UnityEngine.TerrainData.SetDetailLayer(UnityEngine.Vector2Int, Integer, Integer(,))
@@ -360731,41 +360731,41 @@ references:
   fullName.vb: 
   nameWithType: TerrainData.SetDetailScatterMode(DetailScatterMode)
   nameWithType.vb: 
-- uid: UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0,0])
+- uid: UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0:,0:])
   name: SetHeights(int, int, float[,])
   name.vb: SetHeights(Integer, Integer, Single(,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetHeights.html
-  commentId: M:UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0,0])
+  commentId: M:UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetHeights(int, int, float[,])
   fullName.vb: UnityEngine.TerrainData.SetHeights(Integer, Integer, Single(,))
   nameWithType: TerrainData.SetHeights(int, int, float[,])
   nameWithType.vb: TerrainData.SetHeights(Integer, Integer, Single(,))
-- uid: UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0,0])
+- uid: UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0:,0:])
   name: SetHeightsDelayLOD(int, int, float[,])
   name.vb: SetHeightsDelayLOD(Integer, Integer, Single(,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetHeightsDelayLOD.html
-  commentId: M:UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0,0])
+  commentId: M:UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetHeightsDelayLOD(int, int, float[,])
   fullName.vb: UnityEngine.TerrainData.SetHeightsDelayLOD(Integer, Integer, Single(,))
   nameWithType: TerrainData.SetHeightsDelayLOD(int, int, float[,])
   nameWithType.vb: TerrainData.SetHeightsDelayLOD(Integer, Integer, Single(,))
-- uid: UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0,0])
+- uid: UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])
   name: SetHoles(int, int, bool[,])
   name.vb: SetHoles(Integer, Integer, Boolean(,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetHoles.html
-  commentId: M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0,0])
+  commentId: M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetHoles(int, int, bool[,])
   fullName.vb: UnityEngine.TerrainData.SetHoles(Integer, Integer, Boolean(,))
   nameWithType: TerrainData.SetHoles(int, int, bool[,])
   nameWithType.vb: TerrainData.SetHoles(Integer, Integer, Boolean(,))
-- uid: UnityEngine.TerrainData.SetHolesDelayLOD(System.Int32,System.Int32,System.Boolean[0,0])
+- uid: UnityEngine.TerrainData.SetHolesDelayLOD(System.Int32,System.Int32,System.Boolean[0:,0:])
   name: SetHolesDelayLOD(int, int, bool[,])
   name.vb: SetHolesDelayLOD(Integer, Integer, Boolean(,))
   href: https://docs.unity3d.com/6000.4/Documentation/ScriptReference/TerrainData.SetHolesDelayLOD.html
-  commentId: M:UnityEngine.TerrainData.SetHolesDelayLOD(System.Int32,System.Int32,System.Boolean[0,0])
+  commentId: M:UnityEngine.TerrainData.SetHolesDelayLOD(System.Int32,System.Int32,System.Boolean[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetHolesDelayLOD(int, int, bool[,])
   fullName.vb: UnityEngine.TerrainData.SetHolesDelayLOD(Integer, Integer, Boolean(,))

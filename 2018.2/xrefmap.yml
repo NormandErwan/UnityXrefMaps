@@ -201941,21 +201941,21 @@ references:
   fullName.vb: 
   nameWithType: TerrainData.RefreshPrototypes()
   nameWithType.vb: 
-- uid: UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0,0,0])
+- uid: UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0:,0:,0:])
   name: SetAlphamaps(int, int, float[,,])
   name.vb: SetAlphamaps(Integer, Integer, Single(,,))
   href: https://docs.unity3d.com/2018.2/Documentation/ScriptReference/TerrainData.SetAlphamaps.html
-  commentId: M:UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0,0,0])
+  commentId: M:UnityEngine.TerrainData.SetAlphamaps(System.Int32,System.Int32,System.Single[0:,0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetAlphamaps(int, int, float[,,])
   fullName.vb: UnityEngine.TerrainData.SetAlphamaps(Integer, Integer, Single(,,))
   nameWithType: TerrainData.SetAlphamaps(int, int, float[,,])
   nameWithType.vb: TerrainData.SetAlphamaps(Integer, Integer, Single(,,))
-- uid: UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0,0])
+- uid: UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0:,0:])
   name: SetDetailLayer(int, int, int, int[,])
   name.vb: SetDetailLayer(Integer, Integer, Integer, Integer(,))
   href: https://docs.unity3d.com/2018.2/Documentation/ScriptReference/TerrainData.SetDetailLayer.html
-  commentId: M:UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0,0])
+  commentId: M:UnityEngine.TerrainData.SetDetailLayer(System.Int32,System.Int32,System.Int32,System.Int32[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetDetailLayer(int, int, int, int[,])
   fullName.vb: UnityEngine.TerrainData.SetDetailLayer(Integer, Integer, Integer, Integer(,))
@@ -201971,21 +201971,21 @@ references:
   fullName.vb: UnityEngine.TerrainData.SetDetailResolution(Integer, Integer)
   nameWithType: TerrainData.SetDetailResolution(int, int)
   nameWithType.vb: TerrainData.SetDetailResolution(Integer, Integer)
-- uid: UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0,0])
+- uid: UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0:,0:])
   name: SetHeights(int, int, float[,])
   name.vb: SetHeights(Integer, Integer, Single(,))
   href: https://docs.unity3d.com/2018.2/Documentation/ScriptReference/TerrainData.SetHeights.html
-  commentId: M:UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0,0])
+  commentId: M:UnityEngine.TerrainData.SetHeights(System.Int32,System.Int32,System.Single[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetHeights(int, int, float[,])
   fullName.vb: UnityEngine.TerrainData.SetHeights(Integer, Integer, Single(,))
   nameWithType: TerrainData.SetHeights(int, int, float[,])
   nameWithType.vb: TerrainData.SetHeights(Integer, Integer, Single(,))
-- uid: UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0,0])
+- uid: UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0:,0:])
   name: SetHeightsDelayLOD(int, int, float[,])
   name.vb: SetHeightsDelayLOD(Integer, Integer, Single(,))
   href: https://docs.unity3d.com/2018.2/Documentation/ScriptReference/TerrainData.SetHeightsDelayLOD.html
-  commentId: M:UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0,0])
+  commentId: M:UnityEngine.TerrainData.SetHeightsDelayLOD(System.Int32,System.Int32,System.Single[0:,0:])
   isSpec: 
   fullName: UnityEngine.TerrainData.SetHeightsDelayLOD(int, int, float[,])
   fullName.vb: UnityEngine.TerrainData.SetHeightsDelayLOD(Integer, Integer, Single(,))
