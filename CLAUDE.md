@@ -11,10 +11,24 @@ BEFORE any response, plan or action:
 1. Read and follow `.claude/CLAUDE.md`.
    If the file cannot be read, stop and report the error before proceeding.
 
-## Repository conventions
+## Project
 
-- Prerequisites, build and test command: `README.md` "Contribute". CI runs the same command
-  (`.github/workflows/ci.yml`).
+UnityXrefMaps is a .NET console tool that generates DocFX xref maps for the Unity API and Unity packages.
+Prerequisites, build and test command: `README.md` "Contribute". CI runs the same command
+(`.github/workflows/ci.yml`).
+
+### Layout
+
+- `UnityXrefMaps/`: the tool. `Commands/` holds the `build` and `test` commands, `DocFX/` the DocFX configuration
+  model; `docfx.json` and `filterConfig.yml` are the DocFX files copied to its output.
+- `UnityXrefMaps.Tests/`: the tests; `CommandTests` runs the tool end to end.
+- `Directory.Packages.props`: every package version.
+- `.github/workflows/`: `ci.yml` (tests), `tool.yml` (NuGet package, published on a version tag),
+  `unity-xref-maps.yml` (weekly map generation, deployed to GitHub Pages); `resources/` holds that workflow's DocFX
+  files.
+
+### Conventions
+
 - Packages: Central Package Management. Versions live only in `Directory.Packages.props`; a
   `PackageReference` in a `.csproj` carries no `Version`.
 - Renovate's open issue "Dependency Dashboard" is not a backlog task. Its automerge rules:
