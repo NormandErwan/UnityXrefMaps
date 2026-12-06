@@ -12,6 +12,9 @@
     ]
   },
   "permissions": {
+    "deny": [
+      "mcp__claude-artifacts"
+    ],
     "allow": [
       "Bash(git add *)",
       "Bash(git switch -c *)",
