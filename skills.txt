@@ -2,3 +2,4 @@
 # The hook also installs every skill listed in NormandErwan/Claude's own skills.txt:
 # https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
 aaronontheweb/dotnet-skills modern-csharp-coding-standards aot-trimming package-management
+addyosmani/agent-skills ci-cd-and-automation
