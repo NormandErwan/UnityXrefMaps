@@ -10,7 +10,7 @@ using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps.Commands;
 
-internal sealed partial class BuildCommand : RootCommand
+internal sealed class BuildCommand : RootCommand
 {
     public BuildCommand(ILoggerFactory loggerFactory)
     {
@@ -131,7 +131,7 @@ internal sealed partial class BuildCommand : RootCommand
 
             foreach (string repositoryTag in repositoryTags)
             {
-                if (!TryGetShortVersion(repositoryTag, out string shortVersion))
+                if (!RepositoryExtensions.TryGetShortVersion(repositoryTag, out string shortVersion))
                 {
                     result = false;
 
@@ -223,24 +223,4 @@ internal sealed partial class BuildCommand : RootCommand
             return result ? 0 : 1;
         });
     }
-
-    /// <summary>
-    /// Reads the <c>major.minor</c> version from a repository tag.
-    /// </summary>
-    /// <param name="repositoryTag">The tag, e.g. <c>6000.0.1f1</c> for the Unity editor or <c>1.11.2</c> for a package.</param>
-    /// <param name="shortVersion">The <c>major.minor</c> version, e.g. <c>6000.0</c>, or empty when the tag has none.</param>
-    /// <returns><c>true</c> when the tag contains a <c>major.minor.patch</c> version.</returns>
-    private static bool TryGetShortVersion(string repositoryTag, out string shortVersion)
-    {
-        Match versionMatch = VersionRegex().Match(repositoryTag);
-
-        shortVersion = versionMatch.Success
-            ? $"{versionMatch.Groups["majorVersion"].Value}.{versionMatch.Groups["minorVersion"].Value}"
-            : string.Empty;
-
-        return versionMatch.Success;
-    }
-
-    [GeneratedRegex(@"(?<majorVersion>\d+)\.(?<minorVersion>\d+)\.(?<patchVersion>\d+)")]
-    private static partial Regex VersionRegex();
 }

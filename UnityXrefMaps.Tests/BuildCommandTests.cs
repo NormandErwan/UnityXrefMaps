@@ -108,6 +108,24 @@ namespace UnityXrefMaps.Tests
             Assert.False(File.Exists(string.Format(xrefMapsPath, invalidTag)));
         }
 
+        [Fact]
+        public async Task RepositoryTags_NotSet_IgnoresTagsWithoutMajorMinorPatch()
+        {
+            const string validTag = "1.0.0";
+
+            string sourceRepositoryPath = await CreateSampleRepositoryAsync("latest", "1.2", validTag);
+            string docFxFilePath = await WriteSampleDocFxConfigurationAsync();
+            string xrefMapsPath = Path.Combine(_rootPath, "maps", "{0}", "xrefmap.yml");
+
+            int exitCode = await InvokeBuildAsync(sourceRepositoryPath, docFxFilePath, xrefMapsPath);
+
+            Assert.Equal(0, exitCode);
+
+            string validXrefMap = await File.ReadAllTextAsync(string.Format(xrefMapsPath, validTag), TestContext.Current.CancellationToken);
+
+            Assert.Contains(SampleGreeterHref, validXrefMap);
+        }
+
         private const string SampleBranch = "main";
 
         private const string SampleGreeterHref = "href: https://docs.unity3d.com/Packages/com.example@1.0/api/Sample.Greeter.html";
@@ -156,7 +174,7 @@ namespace UnityXrefMaps.Tests
         }
 
         /// <summary>
-        /// Runs the build command on the sample repository with <paramref name="repositoryTags"/>.
+        /// Runs the build command on the sample repository; no <paramref name="repositoryTags"/> lets it pick the tags.
         /// </summary>
         private async Task<int> InvokeBuildAsync(string sourceRepositoryPath, string docFxFilePath, string xrefMapsPath, params string[] repositoryTags)
         {
