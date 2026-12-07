@@ -32,6 +32,11 @@ internal static class Utils
     private const double RetryBackoffFactor = 2;
 
     /// <summary>
+    /// Time waited for a killed process tree to exit before it is reported as still running.
+    /// </summary>
+    private static readonly TimeSpan s_killExitTimeout = TimeSpan.FromSeconds(10);
+
+    /// <summary>
     /// Copy a source file to a destination file. Intermediate folders will be automatically created.
     /// </summary>
     /// <param name="sourcePath">The path of the source file to copy.</param>
@@ -80,7 +85,7 @@ internal static class Utils
         }
         catch (OperationCanceledException)
         {
-            KillProcessTree(process, logger, p => p.Kill(entireProcessTree: true));
+            KillProcessTree(process, logger, p => p.Kill(entireProcessTree: true), s_killExitTimeout);
 
             throw;
         }
@@ -93,14 +98,15 @@ internal static class Utils
     /// </summary>
     /// <remarks>
     /// <see cref="Process.Kill(bool)"/> returns before the process is gone, so this waits for it, bounded in case it
-    /// cannot be stopped. A <see cref="Win32Exception"/> or an <see cref="AggregateException"/> means some processes
-    /// of the tree could not be killed: they are logged as a warning, not thrown, so the caller's cancellation still
-    /// propagates.
+    /// cannot be stopped, and logs a warning when it is still running. A <see cref="Win32Exception"/> or an
+    /// <see cref="AggregateException"/> means some processes of the tree could not be killed: they are logged as a
+    /// warning, not thrown, so the caller's cancellation still propagates.
     /// </remarks>
     /// <param name="process">The process to kill, started by <see cref="RunCommand"/>.</param>
     /// <param name="logger">The logger warned when part of the tree could not be killed.</param>
     /// <param name="kill">Kills the process tree; tests pass a failing one.</param>
-    internal static void KillProcessTree(Process process, ILogger logger, Action<Process> kill)
+    /// <param name="exitTimeout">How long to wait for the process to exit after <paramref name="kill"/>.</param>
+    internal static void KillProcessTree(Process process, ILogger logger, Action<Process> kill, TimeSpan exitTimeout)
     {
         if (process.HasExited)
         {
@@ -111,7 +117,10 @@ internal static class Utils
         {
             kill(process);
 
-            process.WaitForExit(TimeSpan.FromSeconds(10));
+            if (!process.WaitForExit(exitTimeout))
+            {
+                logger.LogWarning("'{Command}' (process {ProcessId}) is still running {ExitTimeout} after it was killed", process.StartInfo.FileName, process.Id, exitTimeout);
+            }
         }
         catch (Exception e) when (e is Win32Exception or AggregateException)
         {

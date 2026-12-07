@@ -73,11 +73,35 @@ namespace UnityXrefMaps.Tests
 
             try
             {
-                Utils.KillProcessTree(process, logger, _ => throw killException);
+                Utils.KillProcessTree(process, logger, _ => throw killException, TimeSpan.FromSeconds(10));
 
                 FakeLogRecord record = Assert.Single(logger.Collector.GetSnapshot());
                 Assert.Equal(LogLevel.Warning, record.Level);
                 Assert.Same(killException, record.Exception);
+                Assert.Contains("sleep", record.Message, StringComparison.Ordinal);
+                Assert.Contains(process.Id.ToString(CultureInfo.InvariantCulture), record.Message, StringComparison.Ordinal);
+            }
+            finally
+            {
+                process.Kill();
+            }
+        }
+
+        [Fact]
+        public void KillProcessTree_ProcessStillRunningAfterTimeout_LogsWarningWithProcess()
+        {
+            Assert.SkipUnless(OperatingSystem.IsLinux(), "Relies on sleep.");
+
+            using Process process = Process.Start(new ProcessStartInfo("sleep", "30") { UseShellExecute = false })!;
+            var logger = new FakeLogger();
+
+            try
+            {
+                // A kill that does nothing: the process outlives the wait.
+                Utils.KillProcessTree(process, logger, _ => { }, TimeSpan.FromMilliseconds(100));
+
+                FakeLogRecord record = Assert.Single(logger.Collector.GetSnapshot());
+                Assert.Equal(LogLevel.Warning, record.Level);
                 Assert.Contains("sleep", record.Message, StringComparison.Ordinal);
                 Assert.Contains(process.Id.ToString(CultureInfo.InvariantCulture), record.Message, StringComparison.Ordinal);
             }
