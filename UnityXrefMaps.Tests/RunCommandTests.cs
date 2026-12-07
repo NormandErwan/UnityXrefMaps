@@ -1,8 +1,13 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Testing;
 
 namespace UnityXrefMaps.Tests
 {
@@ -24,6 +29,7 @@ namespace UnityXrefMaps.Tests
                     $"-c \"sleep 30 & echo $! > {pidFilePath}; wait\"",
                     _ => { },
                     _ => { },
+                    NullLogger.Instance,
                     cts.Token);
 
                 int childPid = await ReadPid(pidFilePath);
@@ -53,6 +59,31 @@ namespace UnityXrefMaps.Tests
                 }
 
                 File.Delete(pidFilePath);
+            }
+        }
+
+        [Fact]
+        public void KillProcessTree_KillFails_LogsWarningWithProcessAndException()
+        {
+            Assert.SkipUnless(OperatingSystem.IsLinux(), "Relies on sleep.");
+
+            using Process process = Process.Start(new ProcessStartInfo("sleep", "30") { UseShellExecute = false })!;
+            var logger = new FakeLogger();
+            var killException = new Win32Exception(1, "Operation not permitted");
+
+            try
+            {
+                Utils.KillProcessTree(process, logger, _ => throw killException);
+
+                FakeLogRecord record = Assert.Single(logger.Collector.GetSnapshot());
+                Assert.Equal(LogLevel.Warning, record.Level);
+                Assert.Same(killException, record.Exception);
+                Assert.Contains("sleep", record.Message, StringComparison.Ordinal);
+                Assert.Contains(process.Id.ToString(CultureInfo.InvariantCulture), record.Message, StringComparison.Ordinal);
+            }
+            finally
+            {
+                process.Kill();
             }
         }
 

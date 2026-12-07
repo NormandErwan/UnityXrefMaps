@@ -55,7 +55,8 @@ internal static class Utils
     /// <param name="arguments">The arguments of the command.</param>
     /// <param name="output">The function to call with the output data of the command.</param>
     /// <param name="error">The function to call with the error data of the command.</param>
-    public static async Task<int> RunCommand(string command, string arguments, Action<string?> output, Action<string?> error, CancellationToken cancellationToken = default)
+    /// <param name="logger">The logger warned when the command's process tree cannot be killed on cancellation.</param>
+    public static async Task<int> RunCommand(string command, string arguments, Action<string?> output, Action<string?> error, ILogger logger, CancellationToken cancellationToken = default)
     {
         using var process = new Process();
         process.StartInfo = new ProcessStartInfo(command, arguments)
@@ -79,7 +80,7 @@ internal static class Utils
         }
         catch (OperationCanceledException)
         {
-            KillProcessTree(process);
+            KillProcessTree(process, logger, p => p.Kill(entireProcessTree: true));
 
             throw;
         }
@@ -93,9 +94,13 @@ internal static class Utils
     /// <remarks>
     /// <see cref="Process.Kill(bool)"/> returns before the process is gone, so this waits for it, bounded in case it
     /// cannot be stopped. A <see cref="Win32Exception"/> or an <see cref="AggregateException"/> means some processes
-    /// of the tree could not be killed: they are swallowed so the caller's cancellation still propagates.
+    /// of the tree could not be killed: they are logged as a warning, not thrown, so the caller's cancellation still
+    /// propagates.
     /// </remarks>
-    private static void KillProcessTree(Process process)
+    /// <param name="process">The process to kill, started by <see cref="RunCommand"/>.</param>
+    /// <param name="logger">The logger warned when part of the tree could not be killed.</param>
+    /// <param name="kill">Kills the process tree; tests pass a failing one.</param>
+    internal static void KillProcessTree(Process process, ILogger logger, Action<Process> kill)
     {
         if (process.HasExited)
         {
@@ -104,13 +109,13 @@ internal static class Utils
 
         try
         {
-            process.Kill(entireProcessTree: true);
+            kill(process);
 
             process.WaitForExit(TimeSpan.FromSeconds(10));
         }
         catch (Exception e) when (e is Win32Exception or AggregateException)
         {
-            // Some processes of the tree could not be killed.
+            logger.LogWarning(e, "Could not kill every process of the tree of '{Command}' (process {ProcessId})", process.StartInfo.FileName, process.Id);
         }
     }
 

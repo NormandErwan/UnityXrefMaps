@@ -179,6 +179,7 @@ internal sealed partial class BuildCommand : RootCommand
                             }
                         }
                     },
+                    logger,
                     cancellationToken);
 
                 if (exitCode != 0)
