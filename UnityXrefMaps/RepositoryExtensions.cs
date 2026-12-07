@@ -69,7 +69,7 @@ internal static partial class RepositoryExtensions
     /// </summary>
     /// <remarks>
     /// Works for Unity editor tags (<c>6000.0.1f1</c> gives <c>6000.0</c>) and package tags (<c>1.11.2</c> gives
-    /// <c>1.11</c>). Tags without a <c>major.minor</c> version share the group named by an empty string.
+    /// <c>1.11</c>). Tags without a <c>major.minor.patch</c> version (<c>latest</c>, <c>1.2</c>) are ignored.
     /// </remarks>
     /// <param name="unityRepository">The <see cref="Repository"/> whose tags are read.</param>
     /// <returns>The <c>major.minor</c> version and the tag of its newest release, by <see cref="GetTags"/> order.</returns>
@@ -77,12 +77,30 @@ internal static partial class RepositoryExtensions
     {
         return unityRepository
             .GetTags()
-            .Select(release => (name: MajorMinorVersionRegex().Match(release).Value, release))
+            .Select(release => (isVersion: TryGetShortVersion(release, out string name), name, release))
+            .Where(version => version.isVersion)
             .GroupBy(version => version.name)
-            .Select(version => version.First())
+            .Select(version => (version.Key, version.First().release))
             .ToArray();
     }
 
-    [GeneratedRegex(@"\d+\.\d+")]
-    private static partial Regex MajorMinorVersionRegex();
+    /// <summary>
+    /// Reads the <c>major.minor</c> version from a repository tag.
+    /// </summary>
+    /// <param name="repositoryTag">The tag, e.g. <c>6000.0.1f1</c> for the Unity editor or <c>1.11.2</c> for a package.</param>
+    /// <param name="shortVersion">The <c>major.minor</c> version, e.g. <c>6000.0</c>, or empty when the tag has none.</param>
+    /// <returns><c>true</c> when the tag contains a <c>major.minor.patch</c> version.</returns>
+    public static bool TryGetShortVersion(string repositoryTag, out string shortVersion)
+    {
+        Match versionMatch = VersionRegex().Match(repositoryTag);
+
+        shortVersion = versionMatch.Success
+            ? $"{versionMatch.Groups["majorVersion"].Value}.{versionMatch.Groups["minorVersion"].Value}"
+            : string.Empty;
+
+        return versionMatch.Success;
+    }
+
+    [GeneratedRegex(@"(?<majorVersion>\d+)\.(?<minorVersion>\d+)\.(?<patchVersion>\d+)")]
+    private static partial Regex VersionRegex();
 }

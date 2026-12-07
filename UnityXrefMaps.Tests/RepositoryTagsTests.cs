@@ -52,6 +52,14 @@ namespace UnityXrefMaps.Tests
             Assert.Equal([("6000.1", "6000.1.0b2"), ("6000.0", "6000.0.1f1"), ("2022.3", "2022.3.1f1")], repository.GetLatestVersions());
         }
 
+        [Fact]
+        public void GetLatestVersions_TagsWithoutMajorMinorPatch_AreIgnored()
+        {
+            using Repository repository = InitTagged("1.0.0", "latest", "1.1.0", "1.2");
+
+            Assert.Equal([("1.1", "1.1.0"), ("1.0", "1.0.0")], repository.GetLatestVersions());
+        }
+
         /// <summary>
         /// Creates a repository with one commit per tag, a day apart: the last tag is the newest.
         /// </summary>
