@@ -33,13 +33,12 @@ Prerequisites, build and test command: `README.md` "Contribute". CI runs the sam
 ### Layout
 
 - `UnityXrefMaps/`: the tool. `Commands/` holds the `build` and `test` commands, `DocFX/` the DocFX configuration
-  model; `docfx.json` and `filterConfig.yml` are the DocFX files copied to its output.
+  model; `docfx.json` and `filterConfig.yml` are the only DocFX files, also used by `unity-xref-maps.yml`.
 - `UnityXrefMaps.Tests/`: the tests; `CommandTests` runs the tool end to end. A test needing a git
   repository builds a throwaway one with `TestRepository`.
 - `Directory.Packages.props`: every package version.
 - `.github/workflows/`: `ci.yml` (tests), `tool.yml` (NuGet package, published on a version tag),
-  `unity-xref-maps.yml` (weekly map generation, deployed to GitHub Pages); `resources/` holds that workflow's DocFX
-  files.
+  `unity-xref-maps.yml` (weekly map generation, deployed to GitHub Pages).
 
 ### Conventions
 
