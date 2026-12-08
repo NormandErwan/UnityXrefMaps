@@ -92,7 +92,7 @@ unityXrefMaps \
 
 Providing an `xrefmap.yml` file will check each `href` element to see if it is a valid URL.
 
-Links answering 429 (Too Many Requests) or 503 (Service Unavailable) are retried, waiting as asked by the `Retry-After` header or with an exponential backoff. `--maxAttempts` sets the maximum number of requests per link (default: 5).
+Links answering 429 (Too Many Requests) or 503 (Service Unavailable) are retried, waiting as asked by the `Retry-After` header or with an exponential backoff. `--maxAttempts` sets the maximum number of requests per link (default: see `unityXrefMaps test --help`).
 
 Example:
 
@@ -105,8 +105,7 @@ unityXrefMaps test \
 
 - To run this program:
 
-    1. Install the [.NET SDK](https://dotnet.microsoft.com/download/dotnet) matching the projects' `TargetFramework`
-       (.NET 10).
+    1. Install the [.NET SDK](https://dotnet.microsoft.com/download/dotnet) matching the projects' `TargetFramework`.
     2. Install [DocFX](https://www.nuget.org/packages/docfx) as a global tool: `dotnet tool install --global docfx`.
     3. Clone this repository on your computer.
     4. Open a terminal on the cloned repository and run:
