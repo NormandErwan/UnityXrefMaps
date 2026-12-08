@@ -126,6 +126,81 @@ namespace UnityXrefMaps.Tests
             Assert.Contains(SampleGreeterHref, validXrefMap);
         }
 
+        [Fact]
+        public async Task DocFxConfiguration_SourcesDeclaredOnlyForDebug_GeneratesXrefMap()
+        {
+            // UnityCsReference 2019.1 and 2019.2 declare every <Compile> item for Debug|AnyCPU only (#97).
+            const string tag = "2019.1.15f1";
+
+            string sourceRepositoryPath = Path.Combine(_rootPath, "source");
+            Repository.Init(sourceRepositoryPath);
+            string projectDirectoryPath = Path.Combine(sourceRepositoryPath, "Projects", "CSharp");
+            Directory.CreateDirectory(projectDirectoryPath);
+            await File.WriteAllTextAsync(
+                Path.Combine(sourceRepositoryPath, "Greeter.cs"),
+                "namespace Sample { public class Greeter { public string Hello() => \"hello\"; } }",
+                TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(
+                Path.Combine(projectDirectoryPath, "Sample.csproj"),
+                """
+                <?xml version="1.0" encoding="utf-8"?>
+                <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+                  <PropertyGroup>
+                    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+                    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+                    <OutputType>Library</OutputType>
+                    <AssemblyName>Sample</AssemblyName>
+                    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+                  </PropertyGroup>
+                  <ItemGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+                    <Compile Include="..\..\Greeter.cs" />
+                  </ItemGroup>
+                  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+                </Project>
+                """,
+                TestContext.Current.CancellationToken);
+
+            using (Repository sourceRepository = new(sourceRepositoryPath))
+            {
+                LibGit2Sharp.Commands.Stage(sourceRepository, "*");
+                Signature signature = new("test", "test@example.com", DateTimeOffset.Now);
+                Commit commit = sourceRepository.Commit("init", signature, signature);
+                sourceRepository.Refs.UpdateTarget("HEAD", $"refs/heads/{SampleBranch}");
+                sourceRepository.Branches.Add(SampleBranch, commit, allowOverwrite: true);
+                sourceRepository.ApplyTag(tag);
+            }
+
+            // The tool's own docfx.json, which reads UnityCsReference/Projects/CSharp/*.csproj next to it.
+            string docFxFilePath = Path.Combine(_rootPath, "docfx.json");
+            File.Copy("docfx.json", docFxFilePath);
+            await File.WriteAllTextAsync(
+                Path.Combine(_rootPath, "filterConfig.yml"),
+                "### YamlMime:ManagedReference\n---\napiRules: []\n",
+                TestContext.Current.CancellationToken);
+
+            string xrefMapsPath = Path.Combine(_rootPath, "maps", "{0}", "xrefmap.yml");
+
+            BuildCommand buildCommand = new(new LoggerFactory());
+
+            int exitCode = await buildCommand
+                .Parse([
+                    "--repositoryUrl", sourceRepositoryPath,
+                    "--repositoryBranch", SampleBranch,
+                    "--repositoryPath", Path.Combine(_rootPath, "UnityCsReference"),
+                    "--repositoryTags", tag,
+                    "--docFxConfigurationFilePath", docFxFilePath,
+                    "--xrefMapsPath", xrefMapsPath,
+                ])
+                .InvokeAsync(cancellationToken: TestContext.Current.CancellationToken);
+
+            Assert.Equal(0, exitCode);
+
+            string xrefMap = await File.ReadAllTextAsync(string.Format(xrefMapsPath, tag), TestContext.Current.CancellationToken);
+
+            Assert.Contains("uid: Sample.Greeter", xrefMap);
+        }
+
         private const string SampleBranch = "main";
 
         private const string SampleGreeterHref = "href: https://docs.unity3d.com/Packages/com.example@1.0/api/Sample.Greeter.html";
