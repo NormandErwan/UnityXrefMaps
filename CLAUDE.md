@@ -4,7 +4,9 @@
 
 `.claude/CLAUDE.md` and `.claude/skills/` are regenerated automatically at every session start by
 `.claude/hooks/session-start.sh`, which pulls them fresh from https://github.com/NormandErwan/Claude.
-They are never committed here (see `.gitignore`) - no manual sync step needed.
+They are never committed here (see `.gitignore`) - no manual sync step needed. A change to them goes
+upstream to that repository: an edit here is lost at the next session start. Skills this repository adds
+to the roster: `skills.txt`.
 
 BEFORE any response, plan or action:
 
@@ -17,11 +19,23 @@ UnityXrefMaps is a .NET console tool that generates DocFX xref maps for the Unit
 Prerequisites, build and test command: `README.md` "Contribute". CI runs the same command
 (`.github/workflows/ci.yml`).
 
+### Stack
+
+- C# console app, `TargetFramework` in each `.csproj`. Libraries: System.CommandLine (commands),
+  LibGit2Sharp (Unity repositories), YamlDotNet (xref map files), versions in `Directory.Packages.props`.
+- Tests: xUnit v3 on Microsoft.Testing.Platform (`global.json`).
+
+### Commands
+
+- Full suite: README, slow (`CommandTests`). While iterating, run one test class:
+  `dotnet test --project UnityXrefMaps.Tests -- --filter-class "UnityXrefMaps.Tests.<Class>"`.
+
 ### Layout
 
 - `UnityXrefMaps/`: the tool. `Commands/` holds the `build` and `test` commands, `DocFX/` the DocFX configuration
   model; `docfx.json` and `filterConfig.yml` are the DocFX files copied to its output.
-- `UnityXrefMaps.Tests/`: the tests; `CommandTests` runs the tool end to end.
+- `UnityXrefMaps.Tests/`: the tests; `CommandTests` runs the tool end to end. A test needing a git
+  repository builds a throwaway one with `TestRepository`.
 - `Directory.Packages.props`: every package version.
 - `.github/workflows/`: `ci.yml` (tests), `tool.yml` (NuGet package, published on a version tag),
   `unity-xref-maps.yml` (weekly map generation, deployed to GitHub Pages); `resources/` holds that workflow's DocFX
