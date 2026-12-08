@@ -27,8 +27,7 @@ Prerequisites, build and test command: `README.md` "Contribute". CI runs the sam
 
 ### Commands
 
-- Full suite (README): minutes, needs DocFX and network. Run it before claiming done.
-- Fast loop, one test class without network:
+- Full suite: README, slow (`CommandTests`). While iterating, run one test class:
   `dotnet test --project UnityXrefMaps.Tests -- --filter-class "UnityXrefMaps.Tests.<Class>"`.
 
 ### Layout
