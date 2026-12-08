@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
-      unityReleasesShortVersions: ${{ steps.set-unity-releases-versions.outputs.shortVersions }}
+      unityResolvedShortVersions: ${{ steps.resolve-versions.outputs.shortVersions }}
       unityResolvedVersions: ${{ steps.resolve-versions.outputs.versions }}
 
     steps:
@@ -164,6 +164,12 @@ jobs:
           {
             $repositoryVersion = $repositoryVersions | Where-Object { $_.ShortVersion -eq $version.ShortVersion } | Select-Object -First 1
 
+            if ($null -eq $repositoryVersion)
+            {
+              Write-Host "Version $($version.Raw) (Unity Releases API) has no tag in the UnityCsReference repository: skipped."
+              continue
+            }
+
             Write-Host "Version $($version.Raw) (Unity Releases API) has been resolved with $($repositoryVersion.Raw) (UnityCsReference repository)."
 
             $resolvedVersions += $repositoryVersion
@@ -171,7 +177,11 @@ jobs:
 
           Write-Host "The git tags in the UnityCsReference repository are not synchronized and always lag behind the releases."
 
-          Write-Output "versions=$($resolvedVersions | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
+          # -InputObject keeps a one-item list a JSON array, which the matrix requires.
+          $shortVersions = @($resolvedVersions | ForEach-Object { $_.ShortVersion })
+
+          Write-Output "shortVersions=$(ConvertTo-Json -InputObject $shortVersions -Compress)" >> $env:GITHUB_OUTPUT
+          Write-Output "versions=$(ConvertTo-Json -InputObject $resolvedVersions -Compress)" >> $env:GITHUB_OUTPUT
 
   generate-xref-maps:
     name: Generate Unity Xref Maps
@@ -186,7 +196,7 @@ jobs:
       fail-fast: false
 
       matrix:
-        shortVersion: ${{ fromJson(needs.get-unity-versions.outputs.unityReleasesShortVersions) }}
+        shortVersion: ${{ fromJson(needs.get-unity-versions.outputs.unityResolvedShortVersions) }}
 
     steps:
       - name: Checkout
