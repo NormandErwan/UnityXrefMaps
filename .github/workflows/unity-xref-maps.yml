@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
-      unityResolvedShortVersions: ${{ steps.resolve-versions.outputs.shortVersions }}
-      unityResolvedVersions: ${{ steps.resolve-versions.outputs.versions }}
+      unityShortVersions: ${{ steps.set-unity-repository-versions.outputs.shortVersions }}
+      unityVersions: ${{ steps.set-unity-repository-versions.outputs.versions }}
 
     steps:
       - name: Clone UnityCsReference repository
@@ -89,99 +89,11 @@ jobs:
               }
             }
 
-          Write-Output "shortVersions=$($repositoryVersions | Select-Object -ExpandProperty ShortVersion | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
-          Write-Output "versions=$($repositoryVersions | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
-
-      - name: Get Unity releases versions and filter
-        shell: pwsh
-        id: set-unity-releases-versions
-        run: |
-          $baseUrl = 'https://services.api.unity.com/unity/editor/release/v1/releases?' + `
-            'architecture=X86_64&' + `
-            'platform=WINDOWS&' + `
-            'limit=25&' + `
-            'stream=LTS&' + `
-            'stream=SUPPORTED&' + `
-            'stream=TECH'
-
-          $allResults = @()
-          $offset = 0
-
-          do
-          {
-            $response = Invoke-RestMethod "$baseUrl&offset=$offset"
-            $allResults += $response.results
-            $offset += 25
-          } while ($response.results.Count -gt 0)
-
-          $versions = $allResults
-            | Select-Object -ExpandProperty version
-            | ForEach-Object {
-              $match = [regex]::Match($_, '(?<Version>(?<ShortVersion>(\d+)\.(\d+))\.(\d+))')
-
-              @{
-                RawString = $_
-                VersionString = $match.Groups['Version'].Value
-                ShortVersionString = $match.Groups['ShortVersion'].Value
-                Version = New-Object System.Version ($match.Groups['Version'].Value)
-              }
-            }
-            | Group-Object -Property ShortVersionString
-            | ForEach-Object {
-              [array] $sortedVersions = $_.Group | Sort-Object -Property Version -Descending
-
-              @{
-                ShortVersion = New-Object System.Version ($_.Name)
-                RawString = $sortedVersions[0].RawString
-                VersionString = $sortedVersions[0].VersionString
-                ShortVersionString = $sortedVersions[0].ShortVersionString
-              }
-            }
-            | Sort-Object -Property ShortVersion -Descending
-            | ForEach-Object {
-              @{
-                Raw = $_.RawString
-                ShortVersion = $_.ShortVersionString
-              }
-            }
-
-          Write-Output "shortVersions=$($versions | Select-Object -ExpandProperty ShortVersion | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
-          Write-Output "versions=$($versions | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
-
-      - name: Resolve versions
-        shell: pwsh
-        id: resolve-versions
-        env:
-          REPOSITORY_VERSIONS: ${{ steps.set-unity-repository-versions.outputs.versions }}
-          RELEASES_VERSIONS: ${{ steps.set-unity-releases-versions.outputs.versions }}
-        run: |
-          $repositoryVersions = $env:REPOSITORY_VERSIONS | ConvertFrom-Json
-          $versions = $env:RELEASES_VERSIONS | ConvertFrom-Json
-
-          $resolvedVersions = @()
-
-          foreach ($version in $versions)
-          {
-            $repositoryVersion = $repositoryVersions | Where-Object { $_.ShortVersion -eq $version.ShortVersion } | Select-Object -First 1
-
-            if ($null -eq $repositoryVersion)
-            {
-              Write-Host "Version $($version.Raw) (Unity Releases API) has no tag in the UnityCsReference repository: skipped."
-              continue
-            }
-
-            Write-Host "Version $($version.Raw) (Unity Releases API) has been resolved with $($repositoryVersion.Raw) (UnityCsReference repository)."
-
-            $resolvedVersions += $repositoryVersion
-          }
-
-          Write-Host "The git tags in the UnityCsReference repository are not synchronized and always lag behind the releases."
-
           # -InputObject keeps a one-item list a JSON array, which the matrix requires.
-          $shortVersions = @($resolvedVersions | ForEach-Object { $_.ShortVersion })
+          $shortVersions = @($repositoryVersions | ForEach-Object { $_.ShortVersion })
 
           Write-Output "shortVersions=$(ConvertTo-Json -InputObject $shortVersions -Compress)" >> $env:GITHUB_OUTPUT
-          Write-Output "versions=$(ConvertTo-Json -InputObject $resolvedVersions -Compress)" >> $env:GITHUB_OUTPUT
+          Write-Output "versions=$(ConvertTo-Json -InputObject @($repositoryVersions) -Compress)" >> $env:GITHUB_OUTPUT
 
   generate-xref-maps:
     name: Generate Unity Xref Maps
@@ -196,7 +108,7 @@ jobs:
       fail-fast: false
 
       matrix:
-        shortVersion: ${{ fromJson(needs.get-unity-versions.outputs.unityResolvedShortVersions) }}
+        shortVersion: ${{ fromJson(needs.get-unity-versions.outputs.unityShortVersions) }}
 
     steps:
       - name: Checkout
@@ -216,10 +128,10 @@ jobs:
       - name: Generate Xref map
         shell: pwsh
         env:
-          RESOLVED_VERSIONS: ${{ needs.get-unity-versions.outputs.unityResolvedVersions }}
+          UNITY_VERSIONS: ${{ needs.get-unity-versions.outputs.unityVersions }}
           SHORT_VERSION: ${{ matrix.shortVersion }}
         run: |
-          $versions = $env:RESOLVED_VERSIONS | ConvertFrom-Json
+          $versions = $env:UNITY_VERSIONS | ConvertFrom-Json
 
           $version = $versions | Where-Object { $_.ShortVersion -eq $env:SHORT_VERSION } | Select-Object -First 1
 
