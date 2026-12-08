@@ -11,7 +11,8 @@
       "disableGitFeatures": true,
       "allowCompilationErrors": true,
       "properties": {
-        "AllowUnsafeBlocks": "true"
+        "AllowUnsafeBlocks": "true",
+        "Configuration": "Debug"
       }
     }
   ],
