@@ -11,45 +11,45 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Testing;
 using UnityXrefMaps.Commands;
 
-namespace UnityXrefMaps.Tests
+namespace UnityXrefMaps.Tests;
+
+public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisposable
 {
-    public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisposable
+    /// <summary>
+    /// docs.unity3d.com rate-limits GitHub runners longer than the default attempts cover (1+2+4+8 s of
+    /// backoff); 8 attempts wait up to 1+2+4+8+16+32+60 s per link.
+    /// </summary>
+    private const int TestMaxAttempts = 8;
+
+    private string? _repositoryDirectoryPath;
+    private string? _xrefDirectoryPath;
+    private string? _docFxFilePath;
+    private string? _docFxFilterFilePath;
+
+    private class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
     {
-        /// <summary>
-        /// docs.unity3d.com rate-limits GitHub runners longer than the default attempts cover (1+2+4+8 s of
-        /// backoff); 8 attempts wait up to 1+2+4+8+16+32+60 s per link.
-        /// </summary>
-        private const int TestMaxAttempts = 8;
-
-        private string? _repositoryDirectoryPath;
-        private string? _xrefDirectoryPath;
-        private string? _docFxFilePath;
-        private string? _docFxFilterFilePath;
-
-        private class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
+        public override void Write(string? value)
         {
-            public override void Write(string? value)
-            {
-                base.Write(value);
+            base.Write(value);
 
-                if (logger.IsEnabled(logLevel))
-                {
-                    logger.Log(logLevel, "{Message}", value);
-                }
+            if (logger.IsEnabled(logLevel))
+            {
+                logger.Log(logLevel, "{Message}", value);
             }
         }
+    }
 
-        [Fact]
-        public async Task UnityEditor_BuildTest_Success()
-        {
-            string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
+    [Fact]
+    public async Task UnityEditor_BuildTest_Success()
+    {
+        string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
 
-            docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
-            docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
+        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
 
-            await File.WriteAllTextAsync(_docFxFilePath!, docFxFileContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(_docFxFilePath!, docFxFileContent, TestContext.Current.CancellationToken);
 
-            string docFxFilterConfigContent = """
+        string docFxFilterConfigContent = """
 ### YamlMime:ManagedReference
 ---
 apiRules:
@@ -61,126 +61,126 @@ apiRules:
       uidRegex: .*
 """;
 
-            await File.WriteAllTextAsync(_docFxFilterFilePath!, docFxFilterConfigContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(_docFxFilterFilePath!, docFxFilterConfigContent, TestContext.Current.CancellationToken);
 
-            var serviceCollection = new ServiceCollection();
+        var serviceCollection = new ServiceCollection();
 
-            serviceCollection.AddLogging(builder =>
+        serviceCollection.AddLogging(builder =>
+        {
+            builder.SetMinimumLevel(LogLevel.Trace);
+            builder.AddFakeLogging();
+            builder.Services.AddSingleton<ILoggerProvider>(new XUnitLoggerProvider(output, appendScope: false));
+        });
+
+        await using ServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
+
+        FakeLogCollector fakeLogCollector = serviceProvider.GetFakeLogCollector();
+
+        ILoggerFactory loggerFactory = serviceProvider.GetRequiredService<ILoggerFactory>();
+
+        XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
+
+        ILogger logger = loggerFactory.CreateLogger<CommandTests>();
+
+        InvocationConfiguration invocationConfiguration = new()
+        {
+            Error = new CustomStringWriter(logger, LogLevel.Error),
+            Output = new CustomStringWriter(logger, LogLevel.Information),
+        };
+
+        string[] testedVersions = ["6000.0.1f1", "6000.1.1f1"];
+
+        BuildCommand buildCommand = new(loggerFactory);
+
+        string xrefDirectoryName = "test";
+        string xrefFileName = "test2.yml";
+
+        string[] buildArgs = [
+            "--repositoryPath",
+            _repositoryDirectoryPath!,
+            "--docFxConfigurationFilePath",
+            _docFxFilePath!,
+            "--xrefMapsPath",
+            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}",
+            "--trimNamespaces",
+            "UnityEngine"
+        ];
+
+        buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
+
+        Assert.Equal(
+            0,
+            await buildCommand
+                .Parse(buildArgs)
+                .InvokeAsync(
+                    invocationConfiguration,
+                    TestContext.Current.CancellationToken));
+
+        IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
+
+        Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
+
+        foreach (string testedVersion in testedVersions)
+        {
+            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+
+            Assert.True(File.Exists(xrefFilePath));
+
+            string xrefFileContent = await File.ReadAllTextAsync(xrefFilePath, TestContext.Current.CancellationToken);
+
+            if (logger.IsEnabled(LogLevel.Information))
             {
-                builder.SetMinimumLevel(LogLevel.Trace);
-                builder.AddFakeLogging();
-                builder.Services.AddSingleton<ILoggerProvider>(new XUnitLoggerProvider(output, appendScope: false));
-            });
+                logger.LogInformation("{FilePath}:\n\n{FileContent}", xrefFilePath, xrefFileContent);
+            }
+        }
 
-            await using ServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
+        TestCommand testCommand = new(loggerFactory);
 
-            FakeLogCollector fakeLogCollector = serviceProvider.GetFakeLogCollector();
+        foreach (string testedVersion in testedVersions)
+        {
+            fakeLogCollector.Clear();
 
-            ILoggerFactory loggerFactory = serviceProvider.GetRequiredService<ILoggerFactory>();
+            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
-            XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
+            XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
-            ILogger logger = loggerFactory.CreateLogger<CommandTests>();
+            Assert.Equal(3, xrefMap.References!.Length);
 
-            InvocationConfiguration invocationConfiguration = new()
-            {
-                Error = new CustomStringWriter(logger, LogLevel.Error),
-                Output = new CustomStringWriter(logger, LogLevel.Information),
-            };
+            Assert.Equal("UnityEngine", xrefMap.References[0].Uid);
+            Assert.Equal("UnityEngine.Vector2", xrefMap.References[1].Uid);
+            Assert.Equal("UnityEngine.Vector3", xrefMap.References[2].Uid);
 
-            string[] testedVersions = ["6000.0.1f1", "6000.1.1f1"];
-
-            BuildCommand buildCommand = new(loggerFactory);
-
-            string xrefDirectoryName = "test";
-            string xrefFileName = "test2.yml";
-
-            string[] buildArgs = [
-                "--repositoryPath",
-                _repositoryDirectoryPath!,
-                "--docFxConfigurationFilePath",
-                _docFxFilePath!,
-                "--xrefMapsPath",
-                $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}",
-                "--trimNamespaces",
-                "UnityEngine"
+            string[] testArgs = [
+                "--xrefPath",
+                xrefFilePath,
+                "--maxAttempts",
+                TestMaxAttempts.ToString(CultureInfo.InvariantCulture)
             ];
-
-            buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
 
             Assert.Equal(
                 0,
-                await buildCommand
-                    .Parse(buildArgs)
+                await testCommand
+                    .Parse(testArgs)
                     .InvokeAsync(
                         invocationConfiguration,
                         TestContext.Current.CancellationToken));
 
-            IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
-
-            Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
-
-            foreach (string testedVersion in testedVersions)
-            {
-                string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
-
-                Assert.True(File.Exists(xrefFilePath));
-
-                string xrefFileContent = await File.ReadAllTextAsync(xrefFilePath, TestContext.Current.CancellationToken);
-
-                if (logger.IsEnabled(LogLevel.Information))
-                {
-                    logger.LogInformation("{FilePath}:\n\n{FileContent}", xrefFilePath, xrefFileContent);
-                }
-            }
-
-            TestCommand testCommand = new(loggerFactory);
-
-            foreach (string testedVersion in testedVersions)
-            {
-                fakeLogCollector.Clear();
-
-                string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
-
-                XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
-
-                Assert.Equal(3, xrefMap.References!.Length);
-
-                Assert.Equal("UnityEngine", xrefMap.References[0].Uid);
-                Assert.Equal("UnityEngine.Vector2", xrefMap.References[1].Uid);
-                Assert.Equal("UnityEngine.Vector3", xrefMap.References[2].Uid);
-
-                string[] testArgs = [
-                    "--xrefPath",
-                    xrefFilePath,
-                    "--maxAttempts",
-                    TestMaxAttempts.ToString(CultureInfo.InvariantCulture)
-                ];
-
-                Assert.Equal(
-                    0,
-                    await testCommand
-                        .Parse(testArgs)
-                        .InvokeAsync(
-                            invocationConfiguration,
-                            TestContext.Current.CancellationToken));
-
-                Assert.Equal(0, fakeLogCollector.Count);
-            }
+            Assert.Equal(0, fakeLogCollector.Count);
         }
+    }
 
-        [Fact]
-        public async Task UnityPackage_BuildTest_Success()
-        {
-            string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
+    [Fact]
+    public async Task UnityPackage_BuildTest_Success()
+    {
+        string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
 
-            docFxFileContent = docFxFileContent.Replace("UnityCsReference/Projects/CSharp/*.csproj", "UnityCsReference/InputSystem/**/*.cs");
-            docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
-            docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/Projects/CSharp/*.csproj", "UnityCsReference/InputSystem/**/*.cs");
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
+        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
 
-            await File.WriteAllTextAsync(_docFxFilePath!, docFxFileContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(_docFxFilePath!, docFxFileContent, TestContext.Current.CancellationToken);
 
-            string docFxFilterConfigContent = """
+        string docFxFilterConfigContent = """
 ### YamlMime:ManagedReference
 ---
 apiRules:
@@ -194,195 +194,194 @@ apiRules:
       uidRegex: .*
 """;
 
-            await File.WriteAllTextAsync(_docFxFilterFilePath!, docFxFilterConfigContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(_docFxFilterFilePath!, docFxFilterConfigContent, TestContext.Current.CancellationToken);
 
-            var serviceCollection = new ServiceCollection();
+        var serviceCollection = new ServiceCollection();
 
-            serviceCollection.AddLogging(builder =>
+        serviceCollection.AddLogging(builder =>
+        {
+            builder.SetMinimumLevel(LogLevel.Trace);
+            builder.AddFakeLogging();
+            builder.Services.AddSingleton<ILoggerProvider>(new XUnitLoggerProvider(output, appendScope: false));
+        });
+
+        await using ServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
+
+        FakeLogCollector fakeLogCollector = serviceProvider.GetFakeLogCollector();
+
+        ILoggerFactory loggerFactory = serviceProvider.GetRequiredService<ILoggerFactory>();
+
+        XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
+
+        ILogger logger = loggerFactory.CreateLogger<CommandTests>();
+
+        InvocationConfiguration invocationConfiguration = new()
+        {
+            Error = new CustomStringWriter(logger, LogLevel.Error),
+            Output = new CustomStringWriter(logger, LogLevel.Information),
+        };
+
+        string[] testedVersions = ["1.14.0", "1.14.2"];
+
+        BuildCommand buildCommand = new(loggerFactory);
+
+        string xrefDirectoryName = "test";
+        string xrefFileName = "test2.yml";
+
+        string[] buildArgs = [
+            "--repositoryUrl",
+            "https://github.com/needle-mirror/com.unity.inputsystem.git",
+            "--repositoryPath",
+            _repositoryDirectoryPath!,
+            "--apiUrl",
+            "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/",
+            "--docFxConfigurationFilePath",
+            _docFxFilePath!,
+            "--xrefMapsPath",
+            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
+        ];
+
+        buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
+
+        Assert.Equal(
+            0,
+            await buildCommand
+                .Parse(buildArgs)
+                .InvokeAsync(
+                    invocationConfiguration,
+                    TestContext.Current.CancellationToken));
+
+        IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
+
+        Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
+
+        foreach (string testedVersion in testedVersions)
+        {
+            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+
+            Assert.True(File.Exists(xrefFilePath));
+
+            string xrefFileContent = await File.ReadAllTextAsync(xrefFilePath, TestContext.Current.CancellationToken);
+
+            if (logger.IsEnabled(LogLevel.Information))
             {
-                builder.SetMinimumLevel(LogLevel.Trace);
-                builder.AddFakeLogging();
-                builder.Services.AddSingleton<ILoggerProvider>(new XUnitLoggerProvider(output, appendScope: false));
-            });
+                logger.LogInformation("{FilePath}:\n\n{FileContent}", xrefFilePath, xrefFileContent);
+            }
+        }
 
-            await using ServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
+        TestCommand testCommand = new(loggerFactory);
 
-            FakeLogCollector fakeLogCollector = serviceProvider.GetFakeLogCollector();
+        foreach (string testedVersion in testedVersions)
+        {
+            fakeLogCollector.Clear();
 
-            ILoggerFactory loggerFactory = serviceProvider.GetRequiredService<ILoggerFactory>();
+            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
-            XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
+            XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
-            ILogger logger = loggerFactory.CreateLogger<CommandTests>();
+            Assert.NotEmpty(xrefMap.References!);
 
-            InvocationConfiguration invocationConfiguration = new()
-            {
-                Error = new CustomStringWriter(logger, LogLevel.Error),
-                Output = new CustomStringWriter(logger, LogLevel.Information),
-            };
-
-            string[] testedVersions = ["1.14.0", "1.14.2"];
-
-            BuildCommand buildCommand = new(loggerFactory);
-
-            string xrefDirectoryName = "test";
-            string xrefFileName = "test2.yml";
-
-            string[] buildArgs = [
-                "--repositoryUrl",
-                "https://github.com/needle-mirror/com.unity.inputsystem.git",
-                "--repositoryPath",
-                _repositoryDirectoryPath!,
-                "--apiUrl",
-                "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/",
-                "--docFxConfigurationFilePath",
-                _docFxFilePath!,
-                "--xrefMapsPath",
-                $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
+            string[] testArgs = [
+                "--xrefPath",
+                xrefFilePath,
+                "--maxAttempts",
+                TestMaxAttempts.ToString(CultureInfo.InvariantCulture)
             ];
-
-            buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
 
             Assert.Equal(
                 0,
-                await buildCommand
-                    .Parse(buildArgs)
+                await testCommand
+                    .Parse(testArgs)
                     .InvokeAsync(
                         invocationConfiguration,
                         TestContext.Current.CancellationToken));
 
-            IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
+            Assert.Equal(0, fakeLogCollector.Count);
+        }
+    }
 
-            Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
+    // https://stackoverflow.com/a/1702920
+    private static void DeleteDirectory(string targetDir)
+    {
+        File.SetAttributes(targetDir, FileAttributes.Normal);
 
-            foreach (string testedVersion in testedVersions)
+        string[] files = Directory.GetFiles(targetDir);
+        string[] dirs = Directory.GetDirectories(targetDir);
+
+        foreach (string file in files)
+        {
+            File.SetAttributes(file, FileAttributes.Normal);
+            File.Delete(file);
+        }
+
+        foreach (string dir in dirs)
+        {
+            DeleteDirectory(dir);
+        }
+
+        Directory.Delete(targetDir, false);
+    }
+
+    public ValueTask InitializeAsync()
+    {
+        _repositoryDirectoryPath = Guid.NewGuid().ToString();
+        _xrefDirectoryPath = Guid.NewGuid().ToString();
+        _docFxFilePath = Guid.NewGuid().ToString() + "_config.json";
+        _docFxFilterFilePath = Guid.NewGuid().ToString() + "_filter_config.yml";
+
+        return ValueTask.CompletedTask;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await DisposeAsyncCore().ConfigureAwait(false);
+
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual async ValueTask DisposeAsyncCore()
+    {
+        File.Delete(_docFxFilePath!);
+        File.Delete(_docFxFilterFilePath!);
+
+        const int maxRetries = 3;
+        const int delay = 500;
+
+        await DeleteDirectoryWithRetries(_repositoryDirectoryPath!, maxRetries, delay);
+        await DeleteDirectoryWithRetries(_xrefDirectoryPath!, maxRetries, delay);
+    }
+
+    private async Task DeleteDirectoryWithRetries(string directoryPath, int maxRetries, int delay)
+    {
+        int retries = 0;
+
+        while (retries < maxRetries)
+        {
+            try
             {
-                string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+                output.WriteLine($"Trying to delete directory: {directoryPath}");
 
-                Assert.True(File.Exists(xrefFilePath));
+                DeleteDirectory(directoryPath);
 
-                string xrefFileContent = await File.ReadAllTextAsync(xrefFilePath, TestContext.Current.CancellationToken);
+                output.WriteLine($"Directory deleted: {directoryPath}");
 
-                if (logger.IsEnabled(LogLevel.Information))
+                break;
+            }
+            catch (Exception e)
+            {
+                output.WriteLine($"Error deleting directory: {directoryPath}. Error: {e}");
+
+                retries++;
+
+                if (retries < maxRetries)
                 {
-                    logger.LogInformation("{FilePath}:\n\n{FileContent}", xrefFilePath, xrefFileContent);
+                    output.WriteLine($"Retrying in {delay}ms...");
+
+                    await Task.Delay(delay);
                 }
-            }
-
-            TestCommand testCommand = new(loggerFactory);
-
-            foreach (string testedVersion in testedVersions)
-            {
-                fakeLogCollector.Clear();
-
-                string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
-
-                XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
-
-                Assert.NotEmpty(xrefMap.References!);
-
-                string[] testArgs = [
-                    "--xrefPath",
-                    xrefFilePath,
-                    "--maxAttempts",
-                    TestMaxAttempts.ToString(CultureInfo.InvariantCulture)
-                ];
-
-                Assert.Equal(
-                    0,
-                    await testCommand
-                        .Parse(testArgs)
-                        .InvokeAsync(
-                            invocationConfiguration,
-                            TestContext.Current.CancellationToken));
-
-                Assert.Equal(0, fakeLogCollector.Count);
-            }
-        }
-
-        // https://stackoverflow.com/a/1702920
-        private static void DeleteDirectory(string targetDir)
-        {
-            File.SetAttributes(targetDir, FileAttributes.Normal);
-
-            string[] files = Directory.GetFiles(targetDir);
-            string[] dirs = Directory.GetDirectories(targetDir);
-
-            foreach (string file in files)
-            {
-                File.SetAttributes(file, FileAttributes.Normal);
-                File.Delete(file);
-            }
-
-            foreach (string dir in dirs)
-            {
-                DeleteDirectory(dir);
-            }
-
-            Directory.Delete(targetDir, false);
-        }
-
-        public ValueTask InitializeAsync()
-        {
-            _repositoryDirectoryPath = Guid.NewGuid().ToString();
-            _xrefDirectoryPath = Guid.NewGuid().ToString();
-            _docFxFilePath = Guid.NewGuid().ToString() + "_config.json";
-            _docFxFilterFilePath = Guid.NewGuid().ToString() + "_filter_config.yml";
-
-            return ValueTask.CompletedTask;
-        }
-
-        public async ValueTask DisposeAsync()
-        {
-            await DisposeAsyncCore().ConfigureAwait(false);
-
-            GC.SuppressFinalize(this);
-        }
-
-        protected virtual async ValueTask DisposeAsyncCore()
-        {
-            File.Delete(_docFxFilePath!);
-            File.Delete(_docFxFilterFilePath!);
-
-            const int maxRetries = 3;
-            const int delay = 500;
-
-            await DeleteDirectoryWithRetries(_repositoryDirectoryPath!, maxRetries, delay);
-            await DeleteDirectoryWithRetries(_xrefDirectoryPath!, maxRetries, delay);
-        }
-
-        private async Task DeleteDirectoryWithRetries(string directoryPath, int maxRetries, int delay)
-        {
-            int retries = 0;
-
-            while (retries < maxRetries)
-            {
-                try
+                else
                 {
-                    output.WriteLine($"Trying to delete directory: {directoryPath}");
-
-                    DeleteDirectory(directoryPath);
-
-                    output.WriteLine($"Directory deleted: {directoryPath}");
-
-                    break;
-                }
-                catch (Exception e)
-                {
-                    output.WriteLine($"Error deleting directory: {directoryPath}. Error: {e}");
-
-                    retries++;
-
-                    if (retries < maxRetries)
-                    {
-                        output.WriteLine($"Retrying in {delay}ms...");
-
-                        await Task.Delay(delay);
-                    }
-                    else
-                    {
-                        output.WriteLine("Retry limit reached.");
-                    }
+                    output.WriteLine("Retry limit reached.");
                 }
             }
         }

@@ -2,43 +2,42 @@ using System;
 using System.IO;
 using LibGit2Sharp;
 
-namespace UnityXrefMaps.Tests
+namespace UnityXrefMaps.Tests;
+
+/// <summary>
+/// Helpers to build throwaway local repositories in tests.
+/// </summary>
+internal static class TestRepository
 {
-    /// <summary>
-    /// Helpers to build throwaway local repositories in tests.
-    /// </summary>
-    internal static class TestRepository
+    public static string NewTempPath() => Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+
+    public static Commit Commit(Repository repository, string message, DateTimeOffset when)
     {
-        public static string NewTempPath() => Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+        Signature author = new("Author", "author@example.com", when);
 
-        public static Commit Commit(Repository repository, string message, DateTimeOffset when)
+        return repository.Commit(message, author, author, new CommitOptions { AllowEmptyCommit = true });
+    }
+
+    public static void Delete(string path)
+    {
+        if (!Directory.Exists(path))
         {
-            Signature author = new("Author", "author@example.com", when);
-
-            return repository.Commit(message, author, author, new CommitOptions { AllowEmptyCommit = true });
+            return;
         }
 
-        public static void Delete(string path)
+        // Make everything writable first: object files are read-only on some platforms and a test may chmod folders.
+        foreach (string entry in Directory.EnumerateFileSystemEntries(path, "*", SearchOption.AllDirectories))
         {
-            if (!Directory.Exists(path))
+            if (!OperatingSystem.IsWindows() && Directory.Exists(entry))
             {
-                return;
+                File.SetUnixFileMode(entry, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
             }
-
-            // Make everything writable first: object files are read-only on some platforms and a test may chmod folders.
-            foreach (string entry in Directory.EnumerateFileSystemEntries(path, "*", SearchOption.AllDirectories))
+            else if (File.Exists(entry))
             {
-                if (!OperatingSystem.IsWindows() && Directory.Exists(entry))
-                {
-                    File.SetUnixFileMode(entry, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-                }
-                else if (File.Exists(entry))
-                {
-                    File.SetAttributes(entry, FileAttributes.Normal);
-                }
+                File.SetAttributes(entry, FileAttributes.Normal);
             }
-
-            Directory.Delete(path, recursive: true);
         }
+
+        Directory.Delete(path, recursive: true);
     }
 }

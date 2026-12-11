@@ -1,9 +1,8 @@
 using System.Text.Json.Serialization;
 
-namespace UnityXrefMaps.DocFX
+namespace UnityXrefMaps.DocFX;
+
+[JsonSerializable(typeof(DocFxConfiguration))]
+internal partial class DocFxJsonSerializerContext : JsonSerializerContext
 {
-    [JsonSerializable(typeof(DocFxConfiguration))]
-    internal partial class DocFxJsonSerializerContext : JsonSerializerContext
-    {
-    }
 }

@@ -2,15 +2,15 @@ using System.IO;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace UnityXrefMaps.Tests
+namespace UnityXrefMaps.Tests;
+
+public class XrefMapServiceTests
 {
-    public class XrefMapServiceTests
-    {
-        /// <summary>
-        /// A raw DocFX xref map entry for a method taking a multidimensional array: DocFX writes the array's
-        /// bounds as <c>[0:,0:]</c> in the uid and comment id (UnityCsReference 6000.0, <c>TerrainData.SetHoles</c>).
-        /// </summary>
-        private const string MultidimensionalArrayXrefMap = """
+    /// <summary>
+    /// A raw DocFX xref map entry for a method taking a multidimensional array: DocFX writes the array's
+    /// bounds as <c>[0:,0:]</c> in the uid and comment id (UnityCsReference 6000.0, <c>TerrainData.SetHoles</c>).
+    /// </summary>
+    private const string MultidimensionalArrayXrefMap = """
 ### YamlMime:XRefMap
 sorted: true
 references:
@@ -25,44 +25,44 @@ references:
   nameWithType.vb: TerrainData.SetHoles(Integer, Integer, Boolean(,))
 """;
 
-        [Fact]
-        public async Task Load_MultidimensionalArrayUid_KeepsItsBounds()
-        {
-            XrefMap xrefMap = await LoadAsync(MultidimensionalArrayXrefMap);
+    [Fact]
+    public async Task Load_MultidimensionalArrayUid_KeepsItsBounds()
+    {
+        XrefMap xrefMap = await LoadAsync(MultidimensionalArrayXrefMap);
 
-            XrefMapReference reference = Assert.Single(xrefMap.References!);
+        XrefMapReference reference = Assert.Single(xrefMap.References!);
+        Assert.Equal("UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.Uid);
+        Assert.Equal("M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.CommentId);
+    }
+
+    [Fact]
+    public async Task Save_MultidimensionalArrayUid_LoadsBackUnchanged()
+    {
+        XrefMapService xrefMapService = new(NullLogger<XrefMapService>.Instance);
+        XrefMap xrefMap = await LoadAsync(MultidimensionalArrayXrefMap);
+        string filePath = Path.GetTempFileName();
+
+        try
+        {
+            await xrefMapService.Save(filePath, xrefMap, TestContext.Current.CancellationToken);
+            XrefMap savedXrefMap = await xrefMapService.Load(filePath, TestContext.Current.CancellationToken);
+
+            XrefMapReference reference = Assert.Single(savedXrefMap.References!);
             Assert.Equal("UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.Uid);
             Assert.Equal("M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.CommentId);
         }
-
-        [Fact]
-        public async Task Save_MultidimensionalArrayUid_LoadsBackUnchanged()
+        finally
         {
-            XrefMapService xrefMapService = new(NullLogger<XrefMapService>.Instance);
-            XrefMap xrefMap = await LoadAsync(MultidimensionalArrayXrefMap);
-            string filePath = Path.GetTempFileName();
-
-            try
-            {
-                await xrefMapService.Save(filePath, xrefMap, TestContext.Current.CancellationToken);
-                XrefMap savedXrefMap = await xrefMapService.Load(filePath, TestContext.Current.CancellationToken);
-
-                XrefMapReference reference = Assert.Single(savedXrefMap.References!);
-                Assert.Equal("UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.Uid);
-                Assert.Equal("M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.CommentId);
-            }
-            finally
-            {
-                File.Delete(filePath);
-            }
+            File.Delete(filePath);
         }
+    }
 
-        [Theory]
-        [InlineData("http://127.0.0.1:5000/")]
-        [InlineData("Clock.12:30")]
-        public async Task Load_DigitFollowedByColon_IsKeptAsIs(string href)
-        {
-            string xrefMapText = $"""
+    [Theory]
+    [InlineData("http://127.0.0.1:5000/")]
+    [InlineData("Clock.12:30")]
+    public async Task Load_DigitFollowedByColon_IsKeptAsIs(string href)
+    {
+        string xrefMapText = $"""
 ### YamlMime:XRefMap
 sorted: true
 references:
@@ -72,25 +72,24 @@ references:
   commentId: T:Sample.Clock
 """;
 
-            XrefMap xrefMap = await LoadAsync(xrefMapText);
+        XrefMap xrefMap = await LoadAsync(xrefMapText);
 
-            Assert.Equal(href, Assert.Single(xrefMap.References!).Href);
-        }
+        Assert.Equal(href, Assert.Single(xrefMap.References!).Href);
+    }
 
-        private static async Task<XrefMap> LoadAsync(string xrefMapText)
+    private static async Task<XrefMap> LoadAsync(string xrefMapText)
+    {
+        string filePath = Path.GetTempFileName();
+
+        try
         {
-            string filePath = Path.GetTempFileName();
+            await File.WriteAllTextAsync(filePath, xrefMapText, TestContext.Current.CancellationToken);
 
-            try
-            {
-                await File.WriteAllTextAsync(filePath, xrefMapText, TestContext.Current.CancellationToken);
-
-                return await new XrefMapService(NullLogger<XrefMapService>.Instance).Load(filePath, TestContext.Current.CancellationToken);
-            }
-            finally
-            {
-                File.Delete(filePath);
-            }
+            return await new XrefMapService(NullLogger<XrefMapService>.Instance).Load(filePath, TestContext.Current.CancellationToken);
+        }
+        finally
+        {
+            File.Delete(filePath);
         }
     }
 }

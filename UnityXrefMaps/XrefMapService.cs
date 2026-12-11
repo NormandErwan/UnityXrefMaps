@@ -6,64 +6,63 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using YamlDotNet.Serialization;
 
-namespace UnityXrefMaps
+namespace UnityXrefMaps;
+
+internal sealed class XrefMapService(ILogger<XrefMapService> logger)
 {
-    internal sealed class XrefMapService(ILogger<XrefMapService> logger)
+    private readonly Deserializer _deserializer = new();
+    private readonly Serializer _serializer = new();
+
+    /// <summary>
+    /// Loads a <see cref="XrefMap"/> from a file.
+    /// </summary>
+    /// <param name="filePath">The path of the file.</param>
+    /// <returns>The loaded <see cref="XrefMap"/> from <paramref name="filePath"/>.</returns>
+    public async Task<XrefMap> Load(string filePath, CancellationToken cancellationToken = default)
     {
-        private readonly Deserializer _deserializer = new();
-        private readonly Serializer _serializer = new();
+        string xrefMapText = await File.ReadAllTextAsync(filePath, cancellationToken);
 
-        /// <summary>
-        /// Loads a <see cref="XrefMap"/> from a file.
-        /// </summary>
-        /// <param name="filePath">The path of the file.</param>
-        /// <returns>The loaded <see cref="XrefMap"/> from <paramref name="filePath"/>.</returns>
-        public async Task<XrefMap> Load(string filePath, CancellationToken cancellationToken = default)
+        return _deserializer.Deserialize<XrefMap>(xrefMapText);
+    }
+
+    /// <summary>
+    /// Fix the <see cref="XrefMapReference.Href"/> of <see cref="References"/> of this <see cref="XrefMap"/>.
+    /// </summary>
+    /// <param name="apiUrl">The URL of the online API documentation of Unity.</param>
+    public IEnumerable<XrefMapReference> Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
+    {
+        List<XrefMapReference> fixedReferences = [];
+
+        foreach (XrefMapReference reference in references)
         {
-            string xrefMapText = await File.ReadAllTextAsync(filePath, cancellationToken);
-
-            return _deserializer.Deserialize<XrefMap>(xrefMapText);
-        }
-
-        /// <summary>
-        /// Fix the <see cref="XrefMapReference.Href"/> of <see cref="References"/> of this <see cref="XrefMap"/>.
-        /// </summary>
-        /// <param name="apiUrl">The URL of the online API documentation of Unity.</param>
-        public IEnumerable<XrefMapReference> Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
-        {
-            List<XrefMapReference> fixedReferences = [];
-
-            foreach (XrefMapReference reference in references)
+            if (!reference.IsValid)
             {
-                if (!reference.IsValid)
-                {
-                    continue;
-                }
-
-                try
-                {
-                    reference.Href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, isPackage);
-
-                    fixedReferences.Add(reference);
-                }
-                catch (Exception e)
-                {
-                    logger.LogWarning(e, "Error fixing href: {Uid}", reference.Uid);
-                }
+                continue;
             }
 
-            return fixedReferences;
+            try
+            {
+                reference.Href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, isPackage);
+
+                fixedReferences.Add(reference);
+            }
+            catch (Exception e)
+            {
+                logger.LogWarning(e, "Error fixing href: {Uid}", reference.Uid);
+            }
         }
 
-        /// <summary>
-        /// Saves this <see cref="XrefMap"/> to a file.
-        /// </summary>
-        /// <param name="filePath">The path of the file.</param>
-        public async Task Save(string filePath, XrefMap xrefMap, CancellationToken cancellationToken = default)
-        {
-            string xrefMapText = "### YamlMime:XRefMap\n" + _serializer.Serialize(xrefMap);
+        return fixedReferences;
+    }
 
-            await File.WriteAllTextAsync(filePath, xrefMapText, cancellationToken);
-        }
+    /// <summary>
+    /// Saves this <see cref="XrefMap"/> to a file.
+    /// </summary>
+    /// <param name="filePath">The path of the file.</param>
+    public async Task Save(string filePath, XrefMap xrefMap, CancellationToken cancellationToken = default)
+    {
+        string xrefMapText = "### YamlMime:XRefMap\n" + _serializer.Serialize(xrefMap);
+
+        await File.WriteAllTextAsync(filePath, xrefMapText, cancellationToken);
     }
 }

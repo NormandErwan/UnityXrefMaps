@@ -1,186 +1,185 @@
 using System;
 
-namespace UnityXrefMaps.Tests
+namespace UnityXrefMaps.Tests;
+
+public class XRefHrefFixerTests
 {
-    public class XRefHrefFixerTests
+    [Theory]
+    [InlineData(
+        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
+        "UnityEngine",
+        "N:UnityEngine",
+        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/index.html")]
+    [InlineData(
+        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
+        "GameObject",
+        "T:UnityEngine.GameObject",
+        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/GameObject.html")]
+    [InlineData(
+        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
+        "SetHoles(int, int, bool[,])",
+        "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
+        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/TerrainData.SetHoles.html")]
+    public void Unity_Fix(string apiUrl, string name, string commentId, string expected)
     {
-        [Theory]
-        [InlineData(
-            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
-            "UnityEngine",
-            "N:UnityEngine",
-            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/index.html")]
-        [InlineData(
-            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
-            "GameObject",
-            "T:UnityEngine.GameObject",
-            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/GameObject.html")]
-        [InlineData(
-            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/",
-            "SetHoles(int, int, bool[,])",
-            "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
-            "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/TerrainData.SetHoles.html")]
-        public void Unity_Fix(string apiUrl, string name, string commentId, string expected)
+        XrefMapReference xrefMapReference = new()
         {
-            XrefMapReference xrefMapReference = new()
-            {
-                Name = name,
-                CommentId = commentId,
-            };
+            Name = name,
+            CommentId = commentId,
+        };
 
-            Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], false));
-        }
+        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], false));
+    }
 
-        // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05.
-        [Theory]
-        [InlineData("M:UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_add")]
-        [InlineData("M:UnityEngine.Vector3.op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_subtract")]
-        [InlineData("M:UnityEngine.Vector3.op_UnaryNegation(UnityEngine.Vector3)", "Vector3-operator_subtract")]
-        [InlineData("M:UnityEngine.Vector3.op_Multiply(UnityEngine.Vector3,System.Single)", "Vector3-operator_multiply")]
-        [InlineData("M:UnityEngine.Vector3.op_Division(UnityEngine.Vector3,System.Single)", "Vector3-operator_divide")]
-        [InlineData("M:UnityEngine.Vector3.op_Equality(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_eq")]
-        [InlineData("M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_ne")]
-        [InlineData("M:UnityEngine.EntityId.op_LessThan(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_lt")]
-        [InlineData("M:UnityEngine.EntityId.op_GreaterThan(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_gt")]
-        [InlineData("M:UnityEngine.EntityId.op_LessThanOrEqual(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_lte")]
-        [InlineData("M:UnityEngine.EntityId.op_GreaterThanOrEqual(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_gte")]
-        [InlineData("M:Unity.IntegerTime.DiscreteTime.op_Modulus(Unity.IntegerTime.DiscreteTime,Unity.IntegerTime.DiscreteTime)", "Unity.IntegerTime.DiscreteTime-operator_Modulus")]
-        [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_BitwiseAnd(Unity.U2D.Physics.PhysicsMask,Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_BitwiseAnd")]
-        [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_LeftShift(Unity.U2D.Physics.PhysicsMask,System.Int32)", "Unity.U2D.Physics.PhysicsMask-operator_LeftShift")]
-        [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_OnesComplement(Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_OnesComplement")]
-        [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4", "Color-operator_Vector4")]
-        [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color", "Color-operator_Color")]
-        [InlineData("M:UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32", "LayerMask-operator_int")]
-        [InlineData("M:UnityEngine.RenderingLayerMask.op_Implicit(UnityEngine.RenderingLayerMask)~System.UInt32", "RenderingLayerMask-operator_uint")]
-        [InlineData("M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
-        [InlineData("M:UnityEngine.Rendering.ShaderTagId.op_Explicit(UnityEngine.Rendering.ShaderTagId)~System.String", "Rendering.ShaderTagId-operator_string")]
-        [InlineData("M:UnityEditor.Media.MediaTime.op_Explicit(UnityEditor.Media.MediaTime)~System.Double", "Media.MediaTime-operator_double")]
-        [InlineData("M:Unity.U2D.Physics.PhysicsFixedJoint.op_Implicit(Unity.U2D.Physics.PhysicsFixedJoint)~Unity.U2D.Physics.PhysicsJoint", "Unity.U2D.Physics.PhysicsFixedJoint-operator_PhysicsJoint")]
-        [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0})~`0", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_T")]
-        [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(`0)~Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0}", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_SerializableEnumT")]
-        public void Unity_Fix_Operator(string commentId, string expectedPage)
+    // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05.
+    [Theory]
+    [InlineData("M:UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_add")]
+    [InlineData("M:UnityEngine.Vector3.op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_subtract")]
+    [InlineData("M:UnityEngine.Vector3.op_UnaryNegation(UnityEngine.Vector3)", "Vector3-operator_subtract")]
+    [InlineData("M:UnityEngine.Vector3.op_Multiply(UnityEngine.Vector3,System.Single)", "Vector3-operator_multiply")]
+    [InlineData("M:UnityEngine.Vector3.op_Division(UnityEngine.Vector3,System.Single)", "Vector3-operator_divide")]
+    [InlineData("M:UnityEngine.Vector3.op_Equality(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_eq")]
+    [InlineData("M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_ne")]
+    [InlineData("M:UnityEngine.EntityId.op_LessThan(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_lt")]
+    [InlineData("M:UnityEngine.EntityId.op_GreaterThan(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_gt")]
+    [InlineData("M:UnityEngine.EntityId.op_LessThanOrEqual(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_lte")]
+    [InlineData("M:UnityEngine.EntityId.op_GreaterThanOrEqual(UnityEngine.EntityId,UnityEngine.EntityId)", "EntityId-operator_gte")]
+    [InlineData("M:Unity.IntegerTime.DiscreteTime.op_Modulus(Unity.IntegerTime.DiscreteTime,Unity.IntegerTime.DiscreteTime)", "Unity.IntegerTime.DiscreteTime-operator_Modulus")]
+    [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_BitwiseAnd(Unity.U2D.Physics.PhysicsMask,Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_BitwiseAnd")]
+    [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_LeftShift(Unity.U2D.Physics.PhysicsMask,System.Int32)", "Unity.U2D.Physics.PhysicsMask-operator_LeftShift")]
+    [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_OnesComplement(Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_OnesComplement")]
+    [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4", "Color-operator_Vector4")]
+    [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color", "Color-operator_Color")]
+    [InlineData("M:UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32", "LayerMask-operator_int")]
+    [InlineData("M:UnityEngine.RenderingLayerMask.op_Implicit(UnityEngine.RenderingLayerMask)~System.UInt32", "RenderingLayerMask-operator_uint")]
+    [InlineData("M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
+    [InlineData("M:UnityEngine.Rendering.ShaderTagId.op_Explicit(UnityEngine.Rendering.ShaderTagId)~System.String", "Rendering.ShaderTagId-operator_string")]
+    [InlineData("M:UnityEditor.Media.MediaTime.op_Explicit(UnityEditor.Media.MediaTime)~System.Double", "Media.MediaTime-operator_double")]
+    [InlineData("M:Unity.U2D.Physics.PhysicsFixedJoint.op_Implicit(Unity.U2D.Physics.PhysicsFixedJoint)~Unity.U2D.Physics.PhysicsJoint", "Unity.U2D.Physics.PhysicsFixedJoint-operator_PhysicsJoint")]
+    [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0})~`0", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_T")]
+    [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(`0)~Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0}", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_SerializableEnumT")]
+    public void Unity_Fix_Operator(string commentId, string expectedPage)
+    {
+        const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
+
+        XrefMapReference xrefMapReference = new()
         {
-            const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
+            Name = "operator",
+            CommentId = commentId,
+        };
 
-            XrefMapReference xrefMapReference = new()
-            {
-                Name = "operator",
-                CommentId = commentId,
-            };
+        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
+    }
 
-            Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
-        }
+    // Conversion targets whose generic arguments must be removed from the page name, nested ones included.
+    [Theory]
+    [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~System.Span{System.Collections.Generic.List{System.Int32}}", "Namespace.Type-operator_SpanT")]
+    [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~Namespace.Outer{System.Int32}.Inner", "Namespace.Type-operator_Inner")]
+    public void Unity_Fix_ConversionToGenericType_RemovesGenericArguments(string commentId, string expectedPage)
+    {
+        const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
 
-        // Conversion targets whose generic arguments must be removed from the page name, nested ones included.
-        [Theory]
-        [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~System.Span{System.Collections.Generic.List{System.Int32}}", "Namespace.Type-operator_SpanT")]
-        [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~Namespace.Outer{System.Int32}.Inner", "Namespace.Type-operator_Inner")]
-        public void Unity_Fix_ConversionToGenericType_RemovesGenericArguments(string commentId, string expectedPage)
+        XrefMapReference xrefMapReference = new()
         {
-            const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
+            Name = "operator",
+            CommentId = commentId,
+        };
 
-            XrefMapReference xrefMapReference = new()
-            {
-                Name = "operator",
-                CommentId = commentId,
-            };
+        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false));
+    }
 
-            Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false));
-        }
-
-        [Theory]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "UnityEngine.InputSystem",
-            "N:UnityEngine.InputSystem",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.html")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "InputSystem",
-            "T:UnityEngine.InputSystem.InputSystem",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "Enable()",
-            "M:UnityEngine.InputSystem.InputActionAsset.Enable",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Enable")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "Contains(InputAction)",
-            "M:UnityEngine.InputSystem.InputActionAsset.Contains(UnityEngine.InputSystem.InputAction)",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Contains_UnityEngine_InputSystem_InputAction_")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "FindBinding(InputBinding, out InputAction)",
-            "M:UnityEngine.InputSystem.InputActionAsset.FindBinding(UnityEngine.InputSystem.InputBinding,UnityEngine.InputSystem.InputAction@)",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_FindBinding_UnityEngine_InputSystem_InputBinding_UnityEngine_InputSystem_InputAction__")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "AddDevice<TDevice>(string)",
-            "M:UnityEngine.InputSystem.InputSystem.AddDevice``1(System.String)",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_AddDevice__1_System_String_")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "remoting",
-            "P:UnityEngine.InputSystem.InputSystem.remoting",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_remoting")]
-        [InlineData(
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
-            "SetHoles(int, int, bool[,])",
-            "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
-            "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.TerrainData.html#UnityEngine_TerrainData_SetHoles_System_Int32_System_Int32_System_Boolean_0__0___")]
-        public void Package_Fix(string apiUrl, string name, string commentId, string expected)
+    [Theory]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "UnityEngine.InputSystem",
+        "N:UnityEngine.InputSystem",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.html")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "InputSystem",
+        "T:UnityEngine.InputSystem.InputSystem",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "Enable()",
+        "M:UnityEngine.InputSystem.InputActionAsset.Enable",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Enable")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "Contains(InputAction)",
+        "M:UnityEngine.InputSystem.InputActionAsset.Contains(UnityEngine.InputSystem.InputAction)",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Contains_UnityEngine_InputSystem_InputAction_")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "FindBinding(InputBinding, out InputAction)",
+        "M:UnityEngine.InputSystem.InputActionAsset.FindBinding(UnityEngine.InputSystem.InputBinding,UnityEngine.InputSystem.InputAction@)",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_FindBinding_UnityEngine_InputSystem_InputBinding_UnityEngine_InputSystem_InputAction__")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "AddDevice<TDevice>(string)",
+        "M:UnityEngine.InputSystem.InputSystem.AddDevice``1(System.String)",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_AddDevice__1_System_String_")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "remoting",
+        "P:UnityEngine.InputSystem.InputSystem.remoting",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_remoting")]
+    [InlineData(
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",
+        "SetHoles(int, int, bool[,])",
+        "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
+        "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.TerrainData.html#UnityEngine_TerrainData_SetHoles_System_Int32_System_Int32_System_Boolean_0__0___")]
+    public void Package_Fix(string apiUrl, string name, string commentId, string expected)
+    {
+        XrefMapReference xrefMapReference = new()
         {
-            XrefMapReference xrefMapReference = new()
-            {
-                Name = name,
-                CommentId = commentId,
-            };
+            Name = name,
+            CommentId = commentId,
+        };
 
-            Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
-        }
+        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
+    }
 
-        [Theory]
-        [InlineData("Enable", "M:UnityEngine.InputSystem.InputActionAsset.Enable", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Enable")]
-        [InlineData("Enable()", "M:UnityEngine.InputSystem.InputActionAsset.Disable", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Disable")]
-        [InlineData("Contains(InputAction)", "M:UnityEngine.InputSystem.InputActionAsset.Find(UnityEngine.InputSystem.InputAction)", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Find_UnityEngine_InputSystem_InputAction_")]
-        [InlineData("remoting", "P:UnityEngine.InputSystem.InputSystem.settings", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_settings")]
-        [InlineData("remoting", "F:UnityEngine.InputSystem.InputSystem.settings", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_settings")]
-        public void Package_Fix_NameNotInUid_FallsBackToDeclaringType(string name, string commentId, string expected)
+    [Theory]
+    [InlineData("Enable", "M:UnityEngine.InputSystem.InputActionAsset.Enable", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Enable")]
+    [InlineData("Enable()", "M:UnityEngine.InputSystem.InputActionAsset.Disable", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Disable")]
+    [InlineData("Contains(InputAction)", "M:UnityEngine.InputSystem.InputActionAsset.Find(UnityEngine.InputSystem.InputAction)", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Find_UnityEngine_InputSystem_InputAction_")]
+    [InlineData("remoting", "P:UnityEngine.InputSystem.InputSystem.settings", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_settings")]
+    [InlineData("remoting", "F:UnityEngine.InputSystem.InputSystem.settings", "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/UnityEngine.InputSystem.InputSystem.html#UnityEngine_InputSystem_InputSystem_settings")]
+    public void Package_Fix_NameNotInUid_FallsBackToDeclaringType(string name, string commentId, string expected)
+    {
+        XrefMapReference xrefMapReference = new()
         {
-            XrefMapReference xrefMapReference = new()
-            {
-                Name = name,
-                CommentId = commentId,
-            };
+            Name = name,
+            CommentId = commentId,
+        };
 
-            string href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, Array.Empty<string>(), true);
+        string href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, Array.Empty<string>(), true);
 
-            Assert.Equal(expected, href);
-        }
+        Assert.Equal(expected, href);
+    }
 
-        // Real references from a DocFX xref map of com.unity.inputsystem whose name differs from their uid (constructors,
-        // indexers, operators, finalizers). The expected hrefs are the ones DocFX generated for them.
-        [Theory]
-        [InlineData("InputAction()", "M:UnityEngine.InputSystem.InputAction.#ctor", "UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction__ctor")]
-        [InlineData("InputActionMap(string)", "M:UnityEngine.InputSystem.InputActionMap.#ctor(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap__ctor_System_String_")]
-        [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionAsset.Item(System.String)", "UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Item_System_String_")]
-        [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionMap.Item(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap_Item_System_String_")]
-        [InlineData("operator ==(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Equality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Equality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
-        [InlineData("operator !=(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Inequality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Inequality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
-        [InlineData("~RebindingOperation()", "M:UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation.Finalize", "UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation.html#UnityEngine_InputSystem_InputActionRebindingExtensions_RebindingOperation_Finalize")]
-        [InlineData("implicit operator InputAction(InputActionReference)", "M:UnityEngine.InputSystem.InputActionReference.op_Implicit(UnityEngine.InputSystem.InputActionReference)~UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputActionReference.html#UnityEngine_InputSystem_InputActionReference_op_Implicit_UnityEngine_InputSystem_InputActionReference__UnityEngine_InputSystem_InputAction")]
-        public void Package_Fix_RealNameNotInUid_MatchesDocFxHref(string name, string commentId, string expectedPage)
+    // Real references from a DocFX xref map of com.unity.inputsystem whose name differs from their uid (constructors,
+    // indexers, operators, finalizers). The expected hrefs are the ones DocFX generated for them.
+    [Theory]
+    [InlineData("InputAction()", "M:UnityEngine.InputSystem.InputAction.#ctor", "UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction__ctor")]
+    [InlineData("InputActionMap(string)", "M:UnityEngine.InputSystem.InputActionMap.#ctor(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap__ctor_System_String_")]
+    [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionAsset.Item(System.String)", "UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_Item_System_String_")]
+    [InlineData("this[string]", "P:UnityEngine.InputSystem.InputActionMap.Item(System.String)", "UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap_Item_System_String_")]
+    [InlineData("operator ==(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Equality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Equality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
+    [InlineData("operator !=(InputActionProperty, InputActionProperty)", "M:UnityEngine.InputSystem.InputActionProperty.op_Inequality(UnityEngine.InputSystem.InputActionProperty,UnityEngine.InputSystem.InputActionProperty)", "UnityEngine.InputSystem.InputActionProperty.html#UnityEngine_InputSystem_InputActionProperty_op_Inequality_UnityEngine_InputSystem_InputActionProperty_UnityEngine_InputSystem_InputActionProperty_")]
+    [InlineData("~RebindingOperation()", "M:UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation.Finalize", "UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation.html#UnityEngine_InputSystem_InputActionRebindingExtensions_RebindingOperation_Finalize")]
+    [InlineData("implicit operator InputAction(InputActionReference)", "M:UnityEngine.InputSystem.InputActionReference.op_Implicit(UnityEngine.InputSystem.InputActionReference)~UnityEngine.InputSystem.InputAction", "UnityEngine.InputSystem.InputActionReference.html#UnityEngine_InputSystem_InputActionReference_op_Implicit_UnityEngine_InputSystem_InputActionReference__UnityEngine_InputSystem_InputAction")]
+    public void Package_Fix_RealNameNotInUid_MatchesDocFxHref(string name, string commentId, string expectedPage)
+    {
+        const string apiUrl = "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/";
+
+        XrefMapReference xrefMapReference = new()
         {
-            const string apiUrl = "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/";
+            Name = name,
+            CommentId = commentId,
+        };
 
-            XrefMapReference xrefMapReference = new()
-            {
-                Name = name,
-                CommentId = commentId,
-            };
-
-            Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
-        }
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
     }
 }
