@@ -1,5 +1,3 @@
-using System;
-
 namespace UnityXrefMaps.Tests;
 
 public class XRefHrefFixerTests
