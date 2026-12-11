@@ -75,13 +75,12 @@ internal static partial class RepositoryExtensions
     /// <returns>The <c>major.minor</c> version and the tag of its newest release, by <see cref="GetTags"/> order.</returns>
     public static IEnumerable<(string name, string release)> GetLatestVersions(this Repository unityRepository)
     {
-        return unityRepository
+        return [.. unityRepository
             .GetTags()
             .Select(release => (isVersion: TryGetShortVersion(release, out string name), name, release))
             .Where(version => version.isVersion)
             .GroupBy(version => version.name)
-            .Select(version => (version.Key, version.First().release))
-            .ToArray();
+            .Select(version => (version.Key, version.First().release))];
     }
 
     /// <summary>
