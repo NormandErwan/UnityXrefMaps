@@ -21,7 +21,7 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
     private readonly string _docFxFilePath = Guid.NewGuid().ToString() + "_config.json";
     private readonly string _docFxFilterFilePath = Guid.NewGuid().ToString() + "_filter_config.yml";
 
-    private class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
+    private sealed class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
     {
         public override void Write(string? value)
         {

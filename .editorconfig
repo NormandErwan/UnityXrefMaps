@@ -161,6 +161,14 @@ dotnet_diagnostic.IDE0083.severity = error
 dotnet_diagnostic.IDE0170.severity = error
 dotnet_diagnostic.IDE0260.severity = error
 
+# Code analysis: AnalysisLevel and CodeAnalysisTreatWarningsAsErrors in each .csproj, so every CA rule of
+# the level fails the build. Turned off:
+# CA1707: test names follow `Method_Condition_Result`.
+dotnet_diagnostic.CA1707.severity = none
+# CA1848, CA1863: performance rules, negligible next to git, DocFX and network time.
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1863.severity = none
+
 # Space preferences
 csharp_space_after_cast = false
 csharp_space_after_colon_in_inheritance_clause = true

@@ -1,4 +1,5 @@
 using System.CommandLine;
+using System.Globalization;
 using LibGit2Sharp;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -98,10 +99,10 @@ public sealed class BuildCommandTests : IDisposable
 
         Assert.Equal(1, exitCode);
 
-        string validXrefMap = await File.ReadAllTextAsync(string.Format(xrefMapsPath, validTag), TestContext.Current.CancellationToken);
+        string validXrefMap = await File.ReadAllTextAsync(string.Format(CultureInfo.InvariantCulture, xrefMapsPath, validTag), TestContext.Current.CancellationToken);
 
         Assert.Contains(SampleGreeterHref, validXrefMap);
-        Assert.False(File.Exists(string.Format(xrefMapsPath, invalidTag)));
+        Assert.False(File.Exists(string.Format(CultureInfo.InvariantCulture, xrefMapsPath, invalidTag)));
     }
 
     [Fact]
@@ -117,7 +118,7 @@ public sealed class BuildCommandTests : IDisposable
 
         Assert.Equal(0, exitCode);
 
-        string validXrefMap = await File.ReadAllTextAsync(string.Format(xrefMapsPath, validTag), TestContext.Current.CancellationToken);
+        string validXrefMap = await File.ReadAllTextAsync(string.Format(CultureInfo.InvariantCulture, xrefMapsPath, validTag), TestContext.Current.CancellationToken);
 
         Assert.Contains(SampleGreeterHref, validXrefMap);
     }
@@ -192,7 +193,7 @@ public sealed class BuildCommandTests : IDisposable
 
         Assert.Equal(0, exitCode);
 
-        string xrefMap = await File.ReadAllTextAsync(string.Format(xrefMapsPath, tag), TestContext.Current.CancellationToken);
+        string xrefMap = await File.ReadAllTextAsync(string.Format(CultureInfo.InvariantCulture, xrefMapsPath, tag), TestContext.Current.CancellationToken);
 
         Assert.Contains("uid: Sample.Greeter", xrefMap);
     }

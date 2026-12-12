@@ -93,8 +93,8 @@ public class UtilsTests
             "http://127.0.0.1/",
             1,
             NullLogger.Instance,
-            TestContext.Current.CancellationToken,
-            httpClient);
+            httpClient,
+            TestContext.Current.CancellationToken);
 
         Assert.False(exists);
     }
@@ -110,8 +110,8 @@ public class UtilsTests
             "http://127.0.0.1/",
             1,
             NullLogger.Instance,
-            cts.Token,
-            httpClient));
+            httpClient,
+            cts.Token));
     }
 
     /// <summary>

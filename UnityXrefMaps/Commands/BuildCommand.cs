@@ -1,4 +1,5 @@
 using System.CommandLine;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LibGit2Sharp;
@@ -53,8 +54,8 @@ internal sealed class BuildCommand : RootCommand
         Option<string> xrefMapsPathOption = new("--xrefMapsPath")
         {
             Description = $"The path where the final {Constants.DefaultXrefMapFileName} files will be generated. " +
-                $"{{0}} is replaced with the Unity editor version (example: {string.Format(Constants.DefaultXrefMapsPath, "6000.0.1f1")}) or " +
-                $"the Unity package version (example: {string.Format(Constants.DefaultXrefMapsPath, "1.0.0")}) in the case of a package.",
+                $"{{0}} is replaced with the Unity editor version (example: {string.Format(CultureInfo.InvariantCulture, Constants.DefaultXrefMapsPath, "6000.0.1f1")}) or " +
+                $"the Unity package version (example: {string.Format(CultureInfo.InvariantCulture, Constants.DefaultXrefMapsPath, "1.0.0")}) in the case of a package.",
             DefaultValueFactory = _ => Constants.DefaultXrefMapsPath
         };
         Option<string[]> trimNamespacesOption = new("--trimNamespaces")
@@ -148,7 +149,7 @@ internal sealed class BuildCommand : RootCommand
 
                 repository.HardReset(repositoryTag, logger);
 
-                string xrefMapPath = string.Format(xrefMapsPath, repositoryTag); // ./<version>/xrefmap.yml
+                string xrefMapPath = string.Format(CultureInfo.InvariantCulture, xrefMapsPath, repositoryTag); // ./<version>/xrefmap.yml
 
                 if (logger.IsEnabled(LogLevel.Information))
                 {
@@ -213,7 +214,7 @@ internal sealed class BuildCommand : RootCommand
 
                 XrefMap xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
 
-                xrefMap.References = [.. xrefMapService.Process(string.Format(apiUrl, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
+                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
 
                 await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
             }
