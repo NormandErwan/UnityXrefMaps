@@ -1,4 +1,6 @@
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Testing;
 
 namespace UnityXrefMaps.Tests;
 
@@ -76,6 +78,46 @@ references:
 
         Assert.NotNull(xrefMap.References);
         Assert.Equal(href, Assert.Single(xrefMap.References).Href);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("### YamlMime:XRefMap\n")]
+    [InlineData("### YamlMime:XRefMap\nsorted: true\n")]
+    [InlineData("### YamlMime:XRefMap\nsorted: true\nreferences: []\n")]
+    public async Task Load_NoReferences_ThrowsNamingTheFile(string xrefMapText)
+    {
+        string filePath = Path.GetTempFileName();
+
+        try
+        {
+            await File.WriteAllTextAsync(filePath, xrefMapText, TestContext.Current.CancellationToken);
+
+            InvalidDataException exception = await Assert.ThrowsAsync<InvalidDataException>(
+                () => new XrefMapService(NullLogger<XrefMapService>.Instance).Load(filePath, TestContext.Current.CancellationToken));
+
+            Assert.Contains(filePath, exception.Message, StringComparison.Ordinal);
+        }
+        finally
+        {
+            File.Delete(filePath);
+        }
+    }
+
+    [Fact]
+    public void Process_ReferenceWithoutCommentId_IsSkippedWithWarning()
+    {
+        FakeLogger<XrefMapService> logger = new();
+        XrefMapReference[] references =
+        [
+            new() { Uid = "Sample.NoCommentId", Href = "a.html" },
+            new() { Uid = "Sample.Clock", Href = "b.html", CommentId = "T:Sample.Clock" },
+        ];
+
+        XrefMapReference[] processed = [.. new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false)];
+
+        Assert.Equal("Sample.Clock", Assert.Single(processed).Uid);
+        Assert.Contains(logger.Collector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Sample.NoCommentId", StringComparison.Ordinal));
     }
 
     private static async Task<XrefMap> LoadAsync(string xrefMapText)

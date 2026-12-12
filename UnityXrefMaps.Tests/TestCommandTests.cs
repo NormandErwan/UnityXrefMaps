@@ -90,6 +90,35 @@ public class TestCommandTests
         }
     }
 
+    [Fact]
+    public async Task Test_XrefMapWithoutReferences_FailsWithError()
+    {
+        string xrefPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".yml");
+
+        try
+        {
+            await File.WriteAllTextAsync(xrefPath, "### YamlMime:XRefMap\nsorted: true\n", TestContext.Current.CancellationToken);
+
+            var serviceCollection = new ServiceCollection();
+            serviceCollection.AddLogging(builder => builder.AddFakeLogging());
+
+            await using ServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
+
+            FakeLogCollector fakeLogCollector = serviceProvider.GetFakeLogCollector();
+
+            int exitCode = await new RootCommand { new TestCommand(serviceProvider.GetRequiredService<ILoggerFactory>()) }
+                .Parse(["test", "--xrefPath", xrefPath])
+                .InvokeAsync(new InvocationConfiguration { EnableDefaultExceptionHandler = false }, TestContext.Current.CancellationToken);
+
+            Assert.Equal(1, exitCode);
+            Assert.Contains(fakeLogCollector.GetSnapshot(), r => r.Level == LogLevel.Error && r.Message.Contains(xrefPath, StringComparison.Ordinal));
+        }
+        finally
+        {
+            File.Delete(xrefPath);
+        }
+    }
+
     private static int GetFreePort()
     {
         using var tcpListener = new TcpListener(IPAddress.Loopback, 0);

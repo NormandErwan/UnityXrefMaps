@@ -38,6 +38,38 @@ public sealed class BuildCommandTests : IDisposable
         Assert.Empty(trimNamespaces);
     }
 
+    [Theory]
+    [InlineData("null")]
+    [InlineData("{}")]
+    [InlineData("""{ "build": {} }""")]
+    public async Task DocFxConfiguration_WithoutBuildDestination_FailsWithError(string docFxConfiguration)
+    {
+        Directory.CreateDirectory(_rootPath);
+        string docFxFilePath = Path.Combine(_rootPath, "docfx.json");
+        await File.WriteAllTextAsync(docFxFilePath, docFxConfiguration, TestContext.Current.CancellationToken);
+
+        var serviceCollection = new ServiceCollection();
+        serviceCollection.AddLogging(builder => builder.AddFakeLogging());
+        await using ServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
+        FakeLogCollector fakeLogCollector = serviceProvider.GetFakeLogCollector();
+
+        BuildCommand buildCommand = new(serviceProvider.GetRequiredService<ILoggerFactory>());
+
+        int exitCode = await buildCommand
+            .Parse([
+                "--repositoryPath", Path.Combine(_rootPath, "clone"),
+                "--docFxConfigurationFilePath", docFxFilePath,
+            ])
+            .InvokeAsync(new InvocationConfiguration { EnableDefaultExceptionHandler = false }, TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, exitCode);
+
+        FakeLogRecord[] logRecords = [.. fakeLogCollector.GetSnapshot()];
+
+        Assert.Contains(logRecords, l => l.Level == LogLevel.Error && l.Message.Contains(docFxFilePath, StringComparison.Ordinal) && l.Message.Contains("build.dest", StringComparison.Ordinal));
+        Assert.DoesNotContain(logRecords, l => l.Message.Contains("Sync the Unity repository", StringComparison.Ordinal));
+    }
+
     [Fact]
     public async Task RepositoryTag_NotMatchingVersion_IsSkippedWithError()
     {

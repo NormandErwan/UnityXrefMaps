@@ -41,9 +41,20 @@ internal sealed class TestCommand : Command
             string xrefPath = parseResult.GetRequiredValue(xrefPathOption);
             int maxAttempts = parseResult.GetValue(maxAttemptsOption);
 
-            XrefMap xrefMap = await xrefMapService.Load(xrefPath, cancellationToken);
+            XrefMap xrefMap;
 
-            foreach (XrefMapReference reference in xrefMap.References!)
+            try
+            {
+                xrefMap = await xrefMapService.Load(xrefPath, cancellationToken);
+            }
+            catch (InvalidDataException e)
+            {
+                logger.LogError("Error: {Reason}", e.Message);
+
+                return 1;
+            }
+
+            foreach (XrefMapReference reference in xrefMap.References)
             {
                 if (!await Utils.TestUriExists(reference.Href, maxAttempts, logger, cancellationToken))
                 {

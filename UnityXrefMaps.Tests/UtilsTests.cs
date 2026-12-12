@@ -6,6 +6,28 @@ namespace UnityXrefMaps.Tests;
 
 public class UtilsTests
 {
+    [Fact]
+    public async Task CopyFile_DestinationWithoutDirectory_CopiesIntoCurrentDirectory()
+    {
+        // `--xrefMapsPath xrefmap.yml` gives a destination without a directory: Path.GetDirectoryName returns "".
+        string sourcePath = Path.GetTempFileName();
+        string destPath = Guid.NewGuid() + ".yml";
+
+        try
+        {
+            await File.WriteAllTextAsync(sourcePath, "content", TestContext.Current.CancellationToken);
+
+            await Utils.CopyFile(sourcePath, destPath, TestContext.Current.CancellationToken);
+
+            Assert.Equal("content", await File.ReadAllTextAsync(destPath, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            File.Delete(sourcePath);
+            File.Delete(destPath);
+        }
+    }
+
     private const int RateLimitedRequestCount = 2;
 
     [Theory]

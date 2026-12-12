@@ -102,12 +102,20 @@ internal sealed class BuildCommand : RootCommand
 
             DocFxConfiguration? docFxConfiguration = await JsonSerializer.DeserializeAsync(docFxStream, DocFxJsonSerializerContext.Default.DocFxConfiguration, cancellationToken: cancellationToken);
 
-            string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath)!;
-
-            string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxConfiguration!.Build!.Destination!);
-            string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
-
             ILogger logger = loggerFactory.CreateLogger<BuildCommand>();
+
+            if (docFxConfiguration?.Build?.Destination is not string docFxDestination)
+            {
+                logger.LogError("Error: '{DocFxFilePath}' has no build.dest, the folder where DocFX writes the xref map", docFxFilePath);
+
+                return 1;
+            }
+
+            // Null only for a root path, which File.OpenRead above rejects.
+            string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath) ?? string.Empty;
+
+            string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxDestination);
+            string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
 
             if (logger.IsEnabled(LogLevel.Information))
             {
@@ -210,11 +218,28 @@ internal sealed class BuildCommand : RootCommand
                     logger.LogInformation("Fixing hrefs in '{XrefMapFilePath}'", Path.GetFullPath(xrefMapPath));
                 }
 
+                XrefMap xrefMap;
+
+                // Loaded before the copy: a map without references must not reach the published folder.
+                try
+                {
+                    xrefMap = await xrefMapService.Load(generatedXrefMapPath, cancellationToken);
+                }
+                catch (InvalidDataException e)
+                {
+                    result = false;
+
+                    if (logger.IsEnabled(LogLevel.Error))
+                    {
+                        logger.LogError("Error: {Reason} (Unity '{RepositoryTag}')", e.Message, repositoryTag);
+                    }
+
+                    continue;
+                }
+
                 await Utils.CopyFile(generatedXrefMapPath, xrefMapPath, cancellationToken);
 
-                XrefMap xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
-
-                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
+                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References, trimNamespaces ?? [], isPackage)];
 
                 await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
             }

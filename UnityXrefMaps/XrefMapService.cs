@@ -13,11 +13,20 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     /// </summary>
     /// <param name="filePath">The path of the file.</param>
     /// <returns>The loaded <see cref="XrefMap"/> from <paramref name="filePath"/>.</returns>
+    /// <exception cref="InvalidDataException">The file holds no reference: empty, header only, or no or empty <c>references</c>.</exception>
     public async Task<XrefMap> Load(string filePath, CancellationToken cancellationToken = default)
     {
         string xrefMapText = await File.ReadAllTextAsync(filePath, cancellationToken);
 
-        return _deserializer.Deserialize<XrefMap>(xrefMapText);
+        // An empty or header-only file deserializes to null.
+        XrefMap? xrefMap = _deserializer.Deserialize<XrefMap?>(xrefMapText);
+
+        if (xrefMap?.References is not { Length: > 0 })
+        {
+            throw new InvalidDataException($"'{filePath}' has no references.");
+        }
+
+        return xrefMap;
     }
 
     /// <summary>
@@ -30,6 +39,14 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
 
         foreach (XrefMapReference reference in references)
         {
+            if (reference.CommentId is null)
+            {
+                // The href is built from the comment id: without one, it cannot be fixed.
+                logger.LogWarning("Reference without commentId skipped: {Uid}", reference.Uid);
+
+                continue;
+            }
+
             if (!reference.IsValid)
             {
                 continue;

@@ -38,9 +38,13 @@ internal static class Utils
     /// <param name="destPath">The destination path of the copied file.</param>
     public static async Task CopyFile(string sourcePath, string destPath, CancellationToken cancellationToken = default)
     {
+        // Null for a root path, empty for a file name alone: the file goes in the current directory.
         string? destDirectoryPath = Path.GetDirectoryName(destPath);
 
-        Directory.CreateDirectory(destDirectoryPath!);
+        if (!string.IsNullOrEmpty(destDirectoryPath))
+        {
+            Directory.CreateDirectory(destDirectoryPath);
+        }
 
         using Stream source = File.OpenRead(sourcePath);
         using Stream destination = File.Create(destPath);
