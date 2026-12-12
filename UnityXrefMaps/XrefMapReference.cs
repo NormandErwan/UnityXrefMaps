@@ -41,5 +41,5 @@ public sealed class XrefMapReference
     /// Gets if this <see cref="XrefMapReference"/> is valid or not.
     /// </summary>
     [YamlIgnore]
-    public bool IsValid => !CommentId!.Contains("Overload:");
+    public bool IsValid => CommentId is not null && !CommentId.Contains("Overload:");
 }

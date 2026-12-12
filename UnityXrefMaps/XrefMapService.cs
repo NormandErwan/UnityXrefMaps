@@ -39,6 +39,14 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
 
         foreach (XrefMapReference reference in references)
         {
+            if (reference.CommentId is null)
+            {
+                // DocFX writes a comment id for every API member; a missing one makes the href unfixable.
+                logger.LogWarning("Reference without commentId skipped: {Uid}", reference.Uid);
+
+                continue;
+            }
+
             if (!reference.IsValid)
             {
                 continue;
