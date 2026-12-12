@@ -78151,6 +78151,16 @@ references:
   fullName.vb: UnityEditor.MenuItem.New(String, Boolean, Integer, String)
   nameWithType: MenuItem.MenuItem(string, bool, int, string)
   nameWithType.vb: MenuItem.New(String, Boolean, Integer, String)
+- uid: UnityEditor.MenuItem.#ctor(System.String,System.Boolean,System.Int32,System.String,System.String)
+  name: MenuItem(string, bool, int, string, string)
+  name.vb: New(String, Boolean, Integer, String, String)
+  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/MenuItem-ctor.html
+  commentId: M:UnityEditor.MenuItem.#ctor(System.String,System.Boolean,System.Int32,System.String,System.String)
+  isSpec: 
+  fullName: UnityEditor.MenuItem.MenuItem(string, bool, int, string, string)
+  fullName.vb: UnityEditor.MenuItem.New(String, Boolean, Integer, String, String)
+  nameWithType: MenuItem.MenuItem(string, bool, int, string, string)
+  nameWithType.vb: MenuItem.New(String, Boolean, Integer, String, String)
 - uid: UnityEditor.MenuItem.disabledTooltip
   name: disabledTooltip
   name.vb: 
@@ -150091,36 +150101,6 @@ references:
   fullName.vb: 
   nameWithType: UnityEngine.Accessibility
   nameWithType.vb: 
-- uid: UnityEngine.Accessibility.AccessibilityExtraData
-  name: AccessibilityExtraData
-  name.vb: 
-  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityExtraData.html
-  commentId: T:UnityEngine.Accessibility.AccessibilityExtraData
-  isSpec: 
-  fullName: UnityEngine.Accessibility.AccessibilityExtraData
-  fullName.vb: 
-  nameWithType: AccessibilityExtraData
-  nameWithType.vb: 
-- uid: UnityEngine.Accessibility.AccessibilityExtraData.description
-  name: description
-  name.vb: 
-  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityExtraData-description.html
-  commentId: P:UnityEngine.Accessibility.AccessibilityExtraData.description
-  isSpec: 
-  fullName: UnityEngine.Accessibility.AccessibilityExtraData.description
-  fullName.vb: 
-  nameWithType: AccessibilityExtraData.description
-  nameWithType.vb: 
-- uid: UnityEngine.Accessibility.AccessibilityExtraData.label
-  name: label
-  name.vb: 
-  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityExtraData-label.html
-  commentId: P:UnityEngine.Accessibility.AccessibilityExtraData.label
-  isSpec: 
-  fullName: UnityEngine.Accessibility.AccessibilityExtraData.label
-  fullName.vb: 
-  nameWithType: AccessibilityExtraData.label
-  nameWithType.vb: 
 - uid: UnityEngine.Accessibility.AccessibilityHierarchy
   name: AccessibilityHierarchy
   name.vb: 
@@ -150301,16 +150281,6 @@ references:
   fullName.vb: 
   nameWithType: AccessibilityNode.children
   nameWithType.vb: 
-- uid: UnityEngine.Accessibility.AccessibilityNode.extraData
-  name: extraData
-  name.vb: 
-  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityNode-extraData.html
-  commentId: P:UnityEngine.Accessibility.AccessibilityNode.extraData
-  isSpec: 
-  fullName: UnityEngine.Accessibility.AccessibilityNode.extraData
-  fullName.vb: 
-  nameWithType: AccessibilityNode.extraData
-  nameWithType.vb: 
 - uid: UnityEngine.Accessibility.AccessibilityNode.focusChanged
   name: focusChanged
   name.vb: 
@@ -150340,6 +150310,16 @@ references:
   fullName: UnityEngine.Accessibility.AccessibilityNode.frameGetter
   fullName.vb: 
   nameWithType: AccessibilityNode.frameGetter
+  nameWithType.vb: 
+- uid: UnityEngine.Accessibility.AccessibilityNode.hint
+  name: hint
+  name.vb: 
+  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityNode-hint.html
+  commentId: P:UnityEngine.Accessibility.AccessibilityNode.hint
+  isSpec: 
+  fullName: UnityEngine.Accessibility.AccessibilityNode.hint
+  fullName.vb: 
+  nameWithType: AccessibilityNode.hint
   nameWithType.vb: 
 - uid: UnityEngine.Accessibility.AccessibilityNode.id
   name: id
@@ -150404,8 +150384,8 @@ references:
 - uid: UnityEngine.Accessibility.AccessibilityNode.selected
   name: selected
   name.vb: 
-  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityNode-selected.html
-  commentId: P:UnityEngine.Accessibility.AccessibilityNode.selected
+  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/Accessibility.AccessibilityNode.selected.html
+  commentId: E:UnityEngine.Accessibility.AccessibilityNode.selected
   isSpec: 
   fullName: UnityEngine.Accessibility.AccessibilityNode.selected
   fullName.vb: 
@@ -243701,6 +243681,16 @@ references:
   fullName.vb: 
   nameWithType: ParticleSystemVertexStream.Color
   nameWithType.vb: 
+- uid: UnityEngine.ParticleSystemVertexStream.ColorPackedAsTwoFloats
+  name: ColorPackedAsTwoFloats
+  name.vb: 
+  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/ParticleSystemVertexStream.ColorPackedAsTwoFloats.html
+  commentId: F:UnityEngine.ParticleSystemVertexStream.ColorPackedAsTwoFloats
+  isSpec: 
+  fullName: UnityEngine.ParticleSystemVertexStream.ColorPackedAsTwoFloats
+  fullName.vb: 
+  nameWithType: ParticleSystemVertexStream.ColorPackedAsTwoFloats
+  nameWithType.vb: 
 - uid: UnityEngine.ParticleSystemVertexStream.Custom1X
   name: Custom1X
   name.vb: 
@@ -243791,6 +243781,16 @@ references:
   fullName.vb: 
   nameWithType: ParticleSystemVertexStream.InvStartLifetime
   nameWithType.vb: 
+- uid: UnityEngine.ParticleSystemVertexStream.MeshAxisOfRotation
+  name: MeshAxisOfRotation
+  name.vb: 
+  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/ParticleSystemVertexStream.MeshAxisOfRotation.html
+  commentId: F:UnityEngine.ParticleSystemVertexStream.MeshAxisOfRotation
+  isSpec: 
+  fullName: UnityEngine.ParticleSystemVertexStream.MeshAxisOfRotation
+  fullName.vb: 
+  nameWithType: ParticleSystemVertexStream.MeshAxisOfRotation
+  nameWithType.vb: 
 - uid: UnityEngine.ParticleSystemVertexStream.MeshIndex
   name: MeshIndex
   name.vb: 
@@ -243870,6 +243870,16 @@ references:
   fullName: UnityEngine.ParticleSystemVertexStream.Normal
   fullName.vb: 
   nameWithType: ParticleSystemVertexStream.Normal
+  nameWithType.vb: 
+- uid: UnityEngine.ParticleSystemVertexStream.ParticleIndex
+  name: ParticleIndex
+  name.vb: 
+  href: https://docs.unity3d.com/2023.3/Documentation/ScriptReference/ParticleSystemVertexStream.ParticleIndex.html
+  commentId: F:UnityEngine.ParticleSystemVertexStream.ParticleIndex
+  isSpec: 
+  fullName: UnityEngine.ParticleSystemVertexStream.ParticleIndex
+  fullName.vb: 
+  nameWithType: ParticleSystemVertexStream.ParticleIndex
   nameWithType.vb: 
 - uid: UnityEngine.ParticleSystemVertexStream.Position
   name: Position

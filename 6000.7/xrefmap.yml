@@ -122401,66 +122401,6 @@ references:
   fullName.vb: 
   nameWithType: AudioClipModuleAnalyzer.Analyze(AudioClipAnalysisContext)
   nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.CodeModuleAnalyzer
-  name: CodeModuleAnalyzer
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.CodeModuleAnalyzer.html
-  commentId: T:Unity.ProjectAuditor.Editor.Core.CodeModuleAnalyzer
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.CodeModuleAnalyzer
-  fullName.vb: 
-  nameWithType: CodeModuleAnalyzer
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer
-  name: CodeModulePrecompiledAssemblyAnalyzer
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer.html
-  commentId: T:Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer
-  fullName.vb: 
-  nameWithType: CodeModulePrecompiledAssemblyAnalyzer
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext)
-  name: Analyze(PrecompiledAssemblyAnalysisContext)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer.Analyze.html
-  commentId: M:Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext)
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.CodeModulePrecompiledAssemblyAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext)
-  fullName.vb: 
-  nameWithType: CodeModulePrecompiledAssemblyAnalyzer.Analyze(PrecompiledAssemblyAnalysisContext)
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.DescriptorExtensions
-  name: DescriptorExtensions
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.html
-  commentId: T:Unity.ProjectAuditor.Editor.Core.DescriptorExtensions
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.DescriptorExtensions
-  fullName.vb: 
-  nameWithType: DescriptorExtensions
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported(Unity.ProjectAuditor.Editor.Descriptor)
-  name: IsSupported(Descriptor)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported.html
-  commentId: M:Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported(Unity.ProjectAuditor.Editor.Descriptor)
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported(Unity.ProjectAuditor.Editor.Descriptor)
-  fullName.vb: 
-  nameWithType: DescriptorExtensions.IsSupported(Descriptor)
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported(Unity.ProjectAuditor.Editor.Descriptor,Unity.ProjectAuditor.Editor.AnalysisParams)
-  name: IsSupported(Descriptor, AnalysisParams)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported.html
-  commentId: M:Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported(Unity.ProjectAuditor.Editor.Descriptor,Unity.ProjectAuditor.Editor.AnalysisParams)
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.DescriptorExtensions.IsSupported(Unity.ProjectAuditor.Editor.Descriptor, Unity.ProjectAuditor.Editor.AnalysisParams)
-  fullName.vb: 
-  nameWithType: DescriptorExtensions.IsSupported(Descriptor, AnalysisParams)
-  nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Core.DiagnosticParameterAttribute
   name: DiagnosticParameterAttribute
   name.vb: 
@@ -122571,16 +122511,6 @@ references:
   fullName.vb: 
   nameWithType: GameObjectAnalysisContext.GameObject
   nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.GameObjectAnalysisContext.Source
-  name: Source
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.GameObjectAnalysisContext.Source.html
-  commentId: F:Unity.ProjectAuditor.Editor.Core.GameObjectAnalysisContext.Source
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.GameObjectAnalysisContext.Source
-  fullName.vb: 
-  nameWithType: GameObjectAnalysisContext.Source
-  nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Core.GameObjectModuleAnalyzer
   name: GameObjectModuleAnalyzer
   name.vb: 
@@ -122600,36 +122530,6 @@ references:
   fullName: Unity.ProjectAuditor.Editor.Core.GameObjectModuleAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Core.GameObjectAnalysisContext)
   fullName.vb: 
   nameWithType: GameObjectModuleAnalyzer.Analyze(GameObjectAnalysisContext)
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.GameObjectSource
-  name: GameObjectSource
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.GameObjectSource.html
-  commentId: T:Unity.ProjectAuditor.Editor.Core.GameObjectSource
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.GameObjectSource
-  fullName.vb: 
-  nameWithType: GameObjectSource
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.GameObjectSource.Prefab
-  name: Prefab
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.GameObjectSource.Prefab.html
-  commentId: F:Unity.ProjectAuditor.Editor.Core.GameObjectSource.Prefab
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.GameObjectSource.Prefab
-  fullName.vb: 
-  nameWithType: GameObjectSource.Prefab
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.GameObjectSource.Scene
-  name: Scene
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.GameObjectSource.Scene.html
-  commentId: F:Unity.ProjectAuditor.Editor.Core.GameObjectSource.Scene
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.GameObjectSource.Scene
-  fullName.vb: 
-  nameWithType: GameObjectSource.Scene
   nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Core.MaterialAnalysisContext
   name: MaterialAnalysisContext
@@ -122811,36 +122711,6 @@ references:
   fullName.vb: 
   nameWithType: PackagesModuleAnalyzer.Analyze(PackageAnalysisContext)
   nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext
-  name: PrecompiledAssemblyAnalysisContext
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.html
-  commentId: T:Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext
-  fullName.vb: 
-  nameWithType: PrecompiledAssemblyAnalysisContext
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.AssemblyPath
-  name: AssemblyPath
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.AssemblyPath.html
-  commentId: F:Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.AssemblyPath
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.AssemblyPath
-  fullName.vb: 
-  nameWithType: PrecompiledAssemblyAnalysisContext.AssemblyPath
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.TargetFramework
-  name: TargetFramework
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.TargetFramework.html
-  commentId: F:Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.TargetFramework
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.PrecompiledAssemblyAnalysisContext.TargetFramework
-  fullName.vb: 
-  nameWithType: PrecompiledAssemblyAnalysisContext.TargetFramework
-  nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Core.ReportItemBuilder
   name: ReportItemBuilder
   name.vb: 
@@ -122941,16 +122811,6 @@ references:
   fullName.vb: 
   nameWithType: ReportItemBuilder.WithSeverity(Severity)
   nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Core.ReportItemBuilder.WithUpgradeProperties(System.String,System.String,System.String)
-  name: WithUpgradeProperties(string, string, string)
-  name.vb: WithUpgradeProperties(String, String, String)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Core.ReportItemBuilder.WithUpgradeProperties.html
-  commentId: M:Unity.ProjectAuditor.Editor.Core.ReportItemBuilder.WithUpgradeProperties(System.String,System.String,System.String)
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Core.ReportItemBuilder.WithUpgradeProperties(string, string, string)
-  fullName.vb: Unity.ProjectAuditor.Editor.Core.ReportItemBuilder.WithUpgradeProperties(String, String, String)
-  nameWithType: ReportItemBuilder.WithUpgradeProperties(string, string, string)
-  nameWithType.vb: ReportItemBuilder.WithUpgradeProperties(String, String, String)
 - uid: Unity.ProjectAuditor.Editor.Core.ReportItemBuilder.WithUpgradeProperties(System.String[])
   name: WithUpgradeProperties(string[])
   name.vb: WithUpgradeProperties(String())
@@ -124131,16 +123991,6 @@ references:
   fullName.vb: 
   nameWithType: IssueCategory.ObsoleteAPI
   nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.IssueCategory.OptimizationSummary
-  name: OptimizationSummary
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.IssueCategory.OptimizationSummary.html
-  commentId: F:Unity.ProjectAuditor.Editor.IssueCategory.OptimizationSummary
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.IssueCategory.OptimizationSummary
-  fullName.vb: 
-  nameWithType: IssueCategory.OptimizationSummary
-  nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.IssueCategory.Package
   name: Package
   name.vb: 
@@ -124220,16 +124070,6 @@ references:
   fullName: Unity.ProjectAuditor.Editor.IssueCategory.Texture
   fullName.vb: 
   nameWithType: IssueCategory.Texture
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.IssueCategory.UpgradeSummary
-  name: UpgradeSummary
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.IssueCategory.UpgradeSummary.html
-  commentId: F:Unity.ProjectAuditor.Editor.IssueCategory.UpgradeSummary
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.IssueCategory.UpgradeSummary
-  fullName.vb: 
-  nameWithType: IssueCategory.UpgradeSummary
   nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Location
   name: Location
@@ -124400,56 +124240,6 @@ references:
   fullName: Unity.ProjectAuditor.Editor.LogLevel.Warning
   fullName.vb: 
   nameWithType: LogLevel.Warning
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Modules
-  name: Unity.ProjectAuditor.Editor.Modules
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/index.html
-  commentId: N:Unity.ProjectAuditor.Editor.Modules
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Modules
-  fullName.vb: 
-  nameWithType: Unity.ProjectAuditor.Editor.Modules
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext
-  name: AnimationClipAnalysisContext
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext.html
-  commentId: T:Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext
-  fullName.vb: 
-  nameWithType: AnimationClipAnalysisContext
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext.Clip
-  name: Clip
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext.Clip.html
-  commentId: F:Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext.Clip
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext.Clip
-  fullName.vb: 
-  nameWithType: AnimationClipAnalysisContext.Clip
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer
-  name: AnimationClipAnalyzer
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer.html
-  commentId: T:Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer
-  fullName.vb: 
-  nameWithType: AnimationClipAnalyzer
-  nameWithType.vb: 
-- uid: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext)
-  name: Analyze(AnimationClipAnalysisContext)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer.Analyze.html
-  commentId: M:Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext)
-  isSpec: 
-  fullName: Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalyzer.Analyze(Unity.ProjectAuditor.Editor.Modules.AnimationClipAnalysisContext)
-  fullName.vb: 
-  nameWithType: AnimationClipAnalyzer.Analyze(AnimationClipAnalysisContext)
   nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.ProjectAuditor
   name: ProjectAuditor
@@ -129391,26 +129181,6 @@ references:
   fullName.vb: 
   nameWithType: CapsuleGeometry.Intersect(PhysicsTransform, SegmentGeometry, PhysicsTransform)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CapsuleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: InverseTransform(Span<CapsuleGeometry>, PhysicsTransform)
-  name.vb: InverseTransform(Span(Of CapsuleGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CapsuleGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CapsuleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span<Unity.U2D.Physics.CapsuleGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.CapsuleGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: CapsuleGeometry.InverseTransform(Span<CapsuleGeometry>, PhysicsTransform)
-  nameWithType.vb: CapsuleGeometry.InverseTransform(Span(Of CapsuleGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CapsuleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  name: InverseTransform(Span<CapsuleGeometry>, Matrix4x4, bool)
-  name.vb: InverseTransform(Span(Of CapsuleGeometry), Matrix4x4, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CapsuleGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CapsuleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span<Unity.U2D.Physics.CapsuleGeometry>, UnityEngine.Matrix4x4, bool)
-  fullName.vb: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.CapsuleGeometry), UnityEngine.Matrix4x4, Boolean)
-  nameWithType: CapsuleGeometry.InverseTransform(Span<CapsuleGeometry>, Matrix4x4, bool)
-  nameWithType.vb: CapsuleGeometry.InverseTransform(Span(Of CapsuleGeometry), Matrix4x4, Boolean)
 - uid: Unity.U2D.Physics.CapsuleGeometry.InverseTransform(Unity.U2D.Physics.PhysicsTransform)
   name: InverseTransform(PhysicsTransform)
   name.vb: 
@@ -129451,26 +129221,6 @@ references:
   fullName.vb: Unity.U2D.Physics.CapsuleGeometry.ToPolygons(Unity.U2D.Physics.PhysicsTransform, Single, Unity.Collections.Allocator)
   nameWithType: CapsuleGeometry.ToPolygons(PhysicsTransform, float, Allocator)
   nameWithType.vb: CapsuleGeometry.ToPolygons(PhysicsTransform, Single, Allocator)
-- uid: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span{Unity.U2D.Physics.CapsuleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: Transform(Span<CapsuleGeometry>, PhysicsTransform)
-  name.vb: Transform(Span(Of CapsuleGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CapsuleGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span{Unity.U2D.Physics.CapsuleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span<Unity.U2D.Physics.CapsuleGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span(Of Unity.U2D.Physics.CapsuleGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: CapsuleGeometry.Transform(Span<CapsuleGeometry>, PhysicsTransform)
-  nameWithType.vb: CapsuleGeometry.Transform(Span(Of CapsuleGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span{Unity.U2D.Physics.CapsuleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  name: Transform(Span<CapsuleGeometry>, Matrix4x4, bool)
-  name.vb: Transform(Span(Of CapsuleGeometry), Matrix4x4, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CapsuleGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span{Unity.U2D.Physics.CapsuleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span<Unity.U2D.Physics.CapsuleGeometry>, UnityEngine.Matrix4x4, bool)
-  fullName.vb: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span(Of Unity.U2D.Physics.CapsuleGeometry), UnityEngine.Matrix4x4, Boolean)
-  nameWithType: CapsuleGeometry.Transform(Span<CapsuleGeometry>, Matrix4x4, bool)
-  nameWithType.vb: CapsuleGeometry.Transform(Span(Of CapsuleGeometry), Matrix4x4, Boolean)
 - uid: Unity.U2D.Physics.CapsuleGeometry.Transform(Unity.U2D.Physics.PhysicsTransform)
   name: Transform(PhysicsTransform)
   name.vb: 
@@ -129751,26 +129501,6 @@ references:
   fullName.vb: 
   nameWithType: ChainSegmentGeometry.CreateShapeProxy(Matrix4x4)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: InverseTransform(Span<ChainSegmentGeometry>, PhysicsTransform)
-  name.vb: InverseTransform(Span(Of ChainSegmentGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span<Unity.U2D.Physics.ChainSegmentGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.ChainSegmentGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: ChainSegmentGeometry.InverseTransform(Span<ChainSegmentGeometry>, PhysicsTransform)
-  nameWithType.vb: ChainSegmentGeometry.InverseTransform(Span(Of ChainSegmentGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},UnityEngine.Matrix4x4)
-  name: InverseTransform(Span<ChainSegmentGeometry>, Matrix4x4)
-  name.vb: InverseTransform(Span(Of ChainSegmentGeometry), Matrix4x4)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},UnityEngine.Matrix4x4)
-  isSpec: 
-  fullName: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span<Unity.U2D.Physics.ChainSegmentGeometry>, UnityEngine.Matrix4x4)
-  fullName.vb: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.ChainSegmentGeometry), UnityEngine.Matrix4x4)
-  nameWithType: ChainSegmentGeometry.InverseTransform(Span<ChainSegmentGeometry>, Matrix4x4)
-  nameWithType.vb: ChainSegmentGeometry.InverseTransform(Span(Of ChainSegmentGeometry), Matrix4x4)
 - uid: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(Unity.U2D.Physics.PhysicsTransform)
   name: InverseTransform(PhysicsTransform)
   name.vb: 
@@ -129791,26 +129521,6 @@ references:
   fullName.vb: 
   nameWithType: ChainSegmentGeometry.InverseTransform(Matrix4x4)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: Transform(Span<ChainSegmentGeometry>, PhysicsTransform)
-  name.vb: Transform(Span(Of ChainSegmentGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.ChainSegmentGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span<Unity.U2D.Physics.ChainSegmentGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span(Of Unity.U2D.Physics.ChainSegmentGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: ChainSegmentGeometry.Transform(Span<ChainSegmentGeometry>, PhysicsTransform)
-  nameWithType.vb: ChainSegmentGeometry.Transform(Span(Of ChainSegmentGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},UnityEngine.Matrix4x4)
-  name: Transform(Span<ChainSegmentGeometry>, Matrix4x4)
-  name.vb: Transform(Span(Of ChainSegmentGeometry), Matrix4x4)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.ChainSegmentGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},UnityEngine.Matrix4x4)
-  isSpec: 
-  fullName: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span<Unity.U2D.Physics.ChainSegmentGeometry>, UnityEngine.Matrix4x4)
-  fullName.vb: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span(Of Unity.U2D.Physics.ChainSegmentGeometry), UnityEngine.Matrix4x4)
-  nameWithType: ChainSegmentGeometry.Transform(Span<ChainSegmentGeometry>, Matrix4x4)
-  nameWithType.vb: ChainSegmentGeometry.Transform(Span(Of ChainSegmentGeometry), Matrix4x4)
 - uid: Unity.U2D.Physics.ChainSegmentGeometry.Transform(Unity.U2D.Physics.PhysicsTransform)
   name: Transform(PhysicsTransform)
   name.vb: 
@@ -130051,26 +129761,6 @@ references:
   fullName.vb: 
   nameWithType: CircleGeometry.Intersect(PhysicsTransform, SegmentGeometry, PhysicsTransform)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CircleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: InverseTransform(Span<CircleGeometry>, PhysicsTransform)
-  name.vb: InverseTransform(Span(Of CircleGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CircleGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CircleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span<Unity.U2D.Physics.CircleGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.CircleGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: CircleGeometry.InverseTransform(Span<CircleGeometry>, PhysicsTransform)
-  nameWithType.vb: CircleGeometry.InverseTransform(Span(Of CircleGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CircleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  name: InverseTransform(Span<CircleGeometry>, Matrix4x4, bool)
-  name.vb: InverseTransform(Span(Of CircleGeometry), Matrix4x4, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CircleGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span{Unity.U2D.Physics.CircleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span<Unity.U2D.Physics.CircleGeometry>, UnityEngine.Matrix4x4, bool)
-  fullName.vb: Unity.U2D.Physics.CircleGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.CircleGeometry), UnityEngine.Matrix4x4, Boolean)
-  nameWithType: CircleGeometry.InverseTransform(Span<CircleGeometry>, Matrix4x4, bool)
-  nameWithType.vb: CircleGeometry.InverseTransform(Span(Of CircleGeometry), Matrix4x4, Boolean)
 - uid: Unity.U2D.Physics.CircleGeometry.InverseTransform(Unity.U2D.Physics.PhysicsTransform)
   name: InverseTransform(PhysicsTransform)
   name.vb: 
@@ -130111,26 +129801,6 @@ references:
   fullName.vb: Unity.U2D.Physics.CircleGeometry.ToPolygons(Unity.U2D.Physics.PhysicsTransform, Single, Unity.Collections.Allocator)
   nameWithType: CircleGeometry.ToPolygons(PhysicsTransform, float, Allocator)
   nameWithType.vb: CircleGeometry.ToPolygons(PhysicsTransform, Single, Allocator)
-- uid: Unity.U2D.Physics.CircleGeometry.Transform(System.Span{Unity.U2D.Physics.CircleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: Transform(Span<CircleGeometry>, PhysicsTransform)
-  name.vb: Transform(Span(Of CircleGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CircleGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.CircleGeometry.Transform(System.Span{Unity.U2D.Physics.CircleGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CircleGeometry.Transform(System.Span<Unity.U2D.Physics.CircleGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.CircleGeometry.Transform(System.Span(Of Unity.U2D.Physics.CircleGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: CircleGeometry.Transform(Span<CircleGeometry>, PhysicsTransform)
-  nameWithType.vb: CircleGeometry.Transform(Span(Of CircleGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.CircleGeometry.Transform(System.Span{Unity.U2D.Physics.CircleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  name: Transform(Span<CircleGeometry>, Matrix4x4, bool)
-  name.vb: Transform(Span(Of CircleGeometry), Matrix4x4, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.CircleGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.CircleGeometry.Transform(System.Span{Unity.U2D.Physics.CircleGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.CircleGeometry.Transform(System.Span<Unity.U2D.Physics.CircleGeometry>, UnityEngine.Matrix4x4, bool)
-  fullName.vb: Unity.U2D.Physics.CircleGeometry.Transform(System.Span(Of Unity.U2D.Physics.CircleGeometry), UnityEngine.Matrix4x4, Boolean)
-  nameWithType: CircleGeometry.Transform(Span<CircleGeometry>, Matrix4x4, bool)
-  nameWithType.vb: CircleGeometry.Transform(Span(Of CircleGeometry), Matrix4x4, Boolean)
 - uid: Unity.U2D.Physics.CircleGeometry.Transform(Unity.U2D.Physics.PhysicsTransform)
   name: Transform(PhysicsTransform)
   name.vb: 
@@ -130200,96 +129870,6 @@ references:
   fullName: Unity.U2D.Physics.CircleGeometry.radius
   fullName.vb: 
   nameWithType: CircleGeometry.radius
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor
-  name: Unity.U2D.Physics.Editor
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/index.html
-  commentId: N:Unity.U2D.Physics.Editor
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor
-  fullName.vb: 
-  nameWithType: Unity.U2D.Physics.Editor
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.ContactFilterInspector
-  name: ContactFilterInspector
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.ContactFilterInspector.html
-  commentId: T:Unity.U2D.Physics.Editor.ContactFilterInspector
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.ContactFilterInspector
-  fullName.vb: 
-  nameWithType: ContactFilterInspector
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.ContactFilterInspector.CreateFields(UnityEditor.SerializedProperty)
-  name: CreateFields(SerializedProperty)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.ContactFilterInspector.CreateFields.html
-  commentId: M:Unity.U2D.Physics.Editor.ContactFilterInspector.CreateFields(UnityEditor.SerializedProperty)
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.ContactFilterInspector.CreateFields(UnityEditor.SerializedProperty)
-  fullName.vb: 
-  nameWithType: ContactFilterInspector.CreateFields(SerializedProperty)
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.PhysicsUserDataInspector
-  name: PhysicsUserDataInspector
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.PhysicsUserDataInspector.html
-  commentId: T:Unity.U2D.Physics.Editor.PhysicsUserDataInspector
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.PhysicsUserDataInspector
-  fullName.vb: 
-  nameWithType: PhysicsUserDataInspector
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.PhysicsUserDataInspector.CreateFields(UnityEditor.SerializedProperty)
-  name: CreateFields(SerializedProperty)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.PhysicsUserDataInspector.CreateFields.html
-  commentId: M:Unity.U2D.Physics.Editor.PhysicsUserDataInspector.CreateFields(UnityEditor.SerializedProperty)
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.PhysicsUserDataInspector.CreateFields(UnityEditor.SerializedProperty)
-  fullName.vb: 
-  nameWithType: PhysicsUserDataInspector.CreateFields(SerializedProperty)
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.PolygonGeometryInspector
-  name: PolygonGeometryInspector
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.PolygonGeometryInspector.html
-  commentId: T:Unity.U2D.Physics.Editor.PolygonGeometryInspector
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.PolygonGeometryInspector
-  fullName.vb: 
-  nameWithType: PolygonGeometryInspector
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.PolygonGeometryInspector.CreateFields(UnityEditor.SerializedProperty)
-  name: CreateFields(SerializedProperty)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.PolygonGeometryInspector.CreateFields.html
-  commentId: M:Unity.U2D.Physics.Editor.PolygonGeometryInspector.CreateFields(UnityEditor.SerializedProperty)
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.PolygonGeometryInspector.CreateFields(UnityEditor.SerializedProperty)
-  fullName.vb: 
-  nameWithType: PolygonGeometryInspector.CreateFields(SerializedProperty)
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.QueryFilterInspector
-  name: QueryFilterInspector
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.QueryFilterInspector.html
-  commentId: T:Unity.U2D.Physics.Editor.QueryFilterInspector
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.QueryFilterInspector
-  fullName.vb: 
-  nameWithType: QueryFilterInspector
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.Editor.QueryFilterInspector.CreateFields(UnityEditor.SerializedProperty)
-  name: CreateFields(SerializedProperty)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.Editor.QueryFilterInspector.CreateFields.html
-  commentId: M:Unity.U2D.Physics.Editor.QueryFilterInspector.CreateFields(UnityEditor.SerializedProperty)
-  isSpec: 
-  fullName: Unity.U2D.Physics.Editor.QueryFilterInspector.CreateFields(UnityEditor.SerializedProperty)
-  fullName.vb: 
-  nameWithType: QueryFilterInspector.CreateFields(SerializedProperty)
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsAABB
   name: PhysicsAABB
@@ -132241,26 +131821,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsBody.sleepingAllowed
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsBody.totalForce
-  name: totalForce
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsBody-totalForce.html
-  commentId: P:Unity.U2D.Physics.PhysicsBody.totalForce
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsBody.totalForce
-  fullName.vb: 
-  nameWithType: PhysicsBody.totalForce
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsBody.totalTorque
-  name: totalTorque
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsBody-totalTorque.html
-  commentId: P:Unity.U2D.Physics.PhysicsBody.totalTorque
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsBody.totalTorque
-  fullName.vb: 
-  nameWithType: PhysicsBody.totalTorque
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.transform
   name: transform
   name.vb: 
@@ -133671,16 +133231,6 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsComposer.AddLayer(Unity.U2D.Physics.PhysicsShape, Unity.U2D.Physics.PhysicsTransform, Unity.U2D.Physics.PhysicsComposer.Operation, Integer, Single, Boolean)
   nameWithType: PhysicsComposer.AddLayer(PhysicsShape, PhysicsTransform, PhysicsComposer.Operation, int, float, bool)
   nameWithType.vb: PhysicsComposer.AddLayer(PhysicsShape, PhysicsTransform, PhysicsComposer.Operation, Integer, Single, Boolean)
-- uid: Unity.U2D.Physics.PhysicsComposer.AddLayer(Unity.U2D.Physics.PhysicsShape.ShapeProxy,Unity.U2D.Physics.PhysicsTransform,Unity.U2D.Physics.PhysicsComposer.Operation,System.Int32,System.Single,System.Boolean)
-  name: AddLayer(ShapeProxy, PhysicsTransform, Operation, int, float, bool)
-  name.vb: AddLayer(ShapeProxy, PhysicsTransform, Operation, Integer, Single, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsComposer.AddLayer.html
-  commentId: M:Unity.U2D.Physics.PhysicsComposer.AddLayer(Unity.U2D.Physics.PhysicsShape.ShapeProxy,Unity.U2D.Physics.PhysicsTransform,Unity.U2D.Physics.PhysicsComposer.Operation,System.Int32,System.Single,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsComposer.AddLayer(Unity.U2D.Physics.PhysicsShape.ShapeProxy, Unity.U2D.Physics.PhysicsTransform, Unity.U2D.Physics.PhysicsComposer.Operation, int, float, bool)
-  fullName.vb: Unity.U2D.Physics.PhysicsComposer.AddLayer(Unity.U2D.Physics.PhysicsShape.ShapeProxy, Unity.U2D.Physics.PhysicsTransform, Unity.U2D.Physics.PhysicsComposer.Operation, Integer, Single, Boolean)
-  nameWithType: PhysicsComposer.AddLayer(PhysicsShape.ShapeProxy, PhysicsTransform, PhysicsComposer.Operation, int, float, bool)
-  nameWithType.vb: PhysicsComposer.AddLayer(PhysicsShape.ShapeProxy, PhysicsTransform, PhysicsComposer.Operation, Integer, Single, Boolean)
 - uid: Unity.U2D.Physics.PhysicsComposer.AddLayer(Unity.U2D.Physics.PolygonGeometry,Unity.U2D.Physics.PhysicsTransform,Unity.U2D.Physics.PhysicsComposer.Operation,System.Int32,System.Single,System.Boolean)
   name: AddLayer(PolygonGeometry, PhysicsTransform, Operation, int, float, bool)
   name.vb: AddLayer(PolygonGeometry, PhysicsTransform, Operation, Integer, Single, Boolean)
@@ -134101,16 +133651,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsConstants.MaxWorkers
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsConstants.MaxWorldCapacity
-  name: MaxWorldCapacity
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsConstants.MaxWorldCapacity.html
-  commentId: F:Unity.U2D.Physics.PhysicsConstants.MaxWorldCapacity
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsConstants.MaxWorldCapacity
-  fullName.vb: 
-  nameWithType: PhysicsConstants.MaxWorldCapacity
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsCoreSettings2D
   name: PhysicsCoreSettings2D
   name.vb: 
@@ -134181,16 +133721,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsCoreSettings2D.disableSimulation
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsCoreSettings2D.initialWorldCapacity
-  name: initialWorldCapacity
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsCoreSettings2D-initialWorldCapacity.html
-  commentId: P:Unity.U2D.Physics.PhysicsCoreSettings2D.initialWorldCapacity
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsCoreSettings2D.initialWorldCapacity
-  fullName.vb: 
-  nameWithType: PhysicsCoreSettings2D.initialWorldCapacity
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsCoreSettings2D.lengthUnitsPerMeter
   name: lengthUnitsPerMeter
   name.vb: 
@@ -134200,6 +133730,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsCoreSettings2D.lengthUnitsPerMeter
   fullName.vb: 
   nameWithType: PhysicsCoreSettings2D.lengthUnitsPerMeter
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsCoreSettings2D.maximumWorlds
+  name: maximumWorlds
+  name.vb: 
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsCoreSettings2D-maximumWorlds.html
+  commentId: P:Unity.U2D.Physics.PhysicsCoreSettings2D.maximumWorlds
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsCoreSettings2D.maximumWorlds
+  fullName.vb: 
+  nameWithType: PhysicsCoreSettings2D.maximumWorlds
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsCoreSettings2D.physicsBodyDefinition
   name: physicsBodyDefinition
@@ -134760,16 +134300,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsDistanceJoint.currentMotorForce
   fullName.vb: 
   nameWithType: PhysicsDistanceJoint.currentMotorForce
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsDistanceJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsDistanceJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsDistanceJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsDistanceJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsDistanceJoint.definition
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsDistanceJoint.distance
   name: distance
@@ -136331,16 +135861,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsFixedJoint.currentLinearSeparationError
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsFixedJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsFixedJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsFixedJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsFixedJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsFixedJoint.definition
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsFixedJoint.drawScale
   name: drawScale
   name.vb: 
@@ -136751,16 +136271,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsHandle
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsHandle.AsWorld(Unity.U2D.Physics.PhysicsWorld)
-  name: AsWorld(PhysicsWorld)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsHandle.AsWorld.html
-  commentId: M:Unity.U2D.Physics.PhysicsHandle.AsWorld(Unity.U2D.Physics.PhysicsWorld)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsHandle.AsWorld(Unity.U2D.Physics.PhysicsWorld)
-  fullName.vb: 
-  nameWithType: PhysicsHandle.AsWorld(PhysicsWorld)
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsHandle.Create
   name: Create()
   name.vb: 
@@ -136901,16 +136411,6 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsHandle.<>(Unity.U2D.Physics.PhysicsHandle, Unity.U2D.Physics.PhysicsHandle)
   nameWithType: PhysicsHandle.operator !=(PhysicsHandle, PhysicsHandle)
   nameWithType.vb: PhysicsHandle.<>(PhysicsHandle, PhysicsHandle)
-- uid: Unity.U2D.Physics.PhysicsHandle.world
-  name: world
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsHandle-world.html
-  commentId: P:Unity.U2D.Physics.PhysicsHandle.world
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsHandle.world
-  fullName.vb: 
-  nameWithType: PhysicsHandle.world
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsHingeJoint
   name: PhysicsHingeJoint
   name.vb: 
@@ -137170,16 +136670,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsHingeJoint.currentMotorTorque
   fullName.vb: 
   nameWithType: PhysicsHingeJoint.currentMotorTorque
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsHingeJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsHingeJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsHingeJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsHingeJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsHingeJoint.definition
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsHingeJoint.drawScale
   name: drawScale
@@ -137930,16 +137420,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsIgnoreJoint.callbackTarget
   fullName.vb: 
   nameWithType: PhysicsIgnoreJoint.callbackTarget
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsIgnoreJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsIgnoreJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsIgnoreJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsIgnoreJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsIgnoreJoint.definition
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsIgnoreJoint.isOwned
   name: isOwned
@@ -141150,16 +140630,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsRelativeJoint.currentLinearSeparationError
   fullName.vb: 
   nameWithType: PhysicsRelativeJoint.currentLinearSeparationError
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsRelativeJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsRelativeJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsRelativeJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsRelativeJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsRelativeJoint.definition
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsRelativeJoint.drawScale
   name: drawScale
@@ -144641,16 +144111,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsSliderJoint.currentTranslation
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsSliderJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsSliderJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsSliderJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsSliderJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsSliderJoint.definition
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsSliderJoint.drawScale
   name: drawScale
   name.vb: 
@@ -146341,16 +145801,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWheelJoint.currentMotorTorque
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWheelJoint.definition
-  name: definition
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWheelJoint-definition.html
-  commentId: P:Unity.U2D.Physics.PhysicsWheelJoint.definition
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWheelJoint.definition
-  fullName.vb: 
-  nameWithType: PhysicsWheelJoint.definition
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWheelJoint.drawScale
   name: drawScale
   name.vb: 
@@ -146891,16 +146341,6 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsWorld.ApplyBuoyancy(Unity.U2D.Physics.PhysicsAABB, Unity.U2D.Physics.PhysicsBody.BuoyancyInput, Single)
   nameWithType: PhysicsWorld.ApplyBuoyancy(PhysicsAABB, PhysicsBody.BuoyancyInput, float)
   nameWithType.vb: PhysicsWorld.ApplyBuoyancy(PhysicsAABB, PhysicsBody.BuoyancyInput, Single)
-- uid: Unity.U2D.Physics.PhysicsWorld.ApplySnapshot(Unity.U2D.Physics.PhysicsWorld.Snapshot)
-  name: ApplySnapshot(Snapshot)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.ApplySnapshot.html
-  commentId: M:Unity.U2D.Physics.PhysicsWorld.ApplySnapshot(Unity.U2D.Physics.PhysicsWorld.Snapshot)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.ApplySnapshot(Unity.U2D.Physics.PhysicsWorld.Snapshot)
-  fullName.vb: 
-  nameWithType: PhysicsWorld.ApplySnapshot(PhysicsWorld.Snapshot)
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.ApplyWind(Unity.U2D.Physics.PhysicsAABB,Unity.U2D.Physics.PhysicsBody.WindInput)
   name: ApplyWind(PhysicsAABB, WindInput)
   name.vb: 
@@ -147001,16 +146441,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.ClearDraw()
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.Clone
-  name: Clone()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.Clone.html
-  commentId: M:Unity.U2D.Physics.PhysicsWorld.Clone
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.Clone()
-  fullName.vb: 
-  nameWithType: PhysicsWorld.Clone()
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.Create
   name: Create()
   name.vb: 
@@ -147020,16 +146450,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.Create()
   fullName.vb: 
   nameWithType: PhysicsWorld.Create()
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.Create(Unity.U2D.Physics.PhysicsWorld.Snapshot,Unity.U2D.Physics.PhysicsWorldDefinition)
-  name: Create(Snapshot, PhysicsWorldDefinition)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.Create.html
-  commentId: M:Unity.U2D.Physics.PhysicsWorld.Create(Unity.U2D.Physics.PhysicsWorld.Snapshot,Unity.U2D.Physics.PhysicsWorldDefinition)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.Create(Unity.U2D.Physics.PhysicsWorld.Snapshot, Unity.U2D.Physics.PhysicsWorldDefinition)
-  fullName.vb: 
-  nameWithType: PhysicsWorld.Create(PhysicsWorld.Snapshot, PhysicsWorldDefinition)
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.Create(Unity.U2D.Physics.PhysicsWorldDefinition)
   name: Create(PhysicsWorldDefinition)
@@ -147160,16 +146580,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.CreateOwnerKey(UnityEngine.Object)
   fullName.vb: 
   nameWithType: PhysicsWorld.CreateOwnerKey(Object)
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.CreateSnapshot(Unity.Collections.Allocator)
-  name: CreateSnapshot(Allocator)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.CreateSnapshot.html
-  commentId: M:Unity.U2D.Physics.PhysicsWorld.CreateSnapshot(Unity.Collections.Allocator)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.CreateSnapshot(Unity.Collections.Allocator)
-  fullName.vb: 
-  nameWithType: PhysicsWorld.CreateSnapshot(Allocator)
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.Destroy(System.Int32)
   name: Destroy(int)
@@ -148551,46 +147961,6 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsWorld.DrawShapeProxy(Unity.U2D.Physics.PhysicsShape.ShapeProxy, Unity.U2D.Physics.PhysicsTransform, UnityEngine.Color, Single, Unity.U2D.Physics.PhysicsWorld.DrawFillOptions)
   nameWithType: PhysicsWorld.DrawShapeProxy(PhysicsShape.ShapeProxy, PhysicsTransform, Color, float, PhysicsWorld.DrawFillOptions)
   nameWithType.vb: PhysicsWorld.DrawShapeProxy(PhysicsShape.ShapeProxy, PhysicsTransform, Color, Single, PhysicsWorld.DrawFillOptions)
-- uid: Unity.U2D.Physics.PhysicsWorld.DrawTarget
-  name: PhysicsWorld.DrawTarget
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.DrawTarget.html
-  commentId: T:Unity.U2D.Physics.PhysicsWorld.DrawTarget
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.DrawTarget
-  fullName.vb: 
-  nameWithType: PhysicsWorld.DrawTarget
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.DrawTarget.Both
-  name: Both
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.DrawTarget.Both.html
-  commentId: F:Unity.U2D.Physics.PhysicsWorld.DrawTarget.Both
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.DrawTarget.Both
-  fullName.vb: 
-  nameWithType: PhysicsWorld.DrawTarget.Both
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.DrawTarget.GameView
-  name: GameView
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.DrawTarget.GameView.html
-  commentId: F:Unity.U2D.Physics.PhysicsWorld.DrawTarget.GameView
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.DrawTarget.GameView
-  fullName.vb: 
-  nameWithType: PhysicsWorld.DrawTarget.GameView
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.DrawTarget.SceneView
-  name: SceneView
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.DrawTarget.SceneView.html
-  commentId: F:Unity.U2D.Physics.PhysicsWorld.DrawTarget.SceneView
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.DrawTarget.SceneView
-  fullName.vb: 
-  nameWithType: PhysicsWorld.DrawTarget.SceneView
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.DrawTransformAxis(Unity.U2D.Physics.PhysicsTransform,System.Single,System.Single)
   name: DrawTransformAxis(PhysicsTransform, float, float)
   name.vb: DrawTransformAxis(PhysicsTransform, Single, Single)
@@ -149381,46 +148751,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.SimulationType.Update
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.Snapshot
-  name: PhysicsWorld.Snapshot
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.Snapshot.html
-  commentId: T:Unity.U2D.Physics.PhysicsWorld.Snapshot
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.Snapshot
-  fullName.vb: 
-  nameWithType: PhysicsWorld.Snapshot
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.Snapshot.Dispose
-  name: Dispose()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.Snapshot.Dispose.html
-  commentId: M:Unity.U2D.Physics.PhysicsWorld.Snapshot.Dispose
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.Snapshot.Dispose()
-  fullName.vb: 
-  nameWithType: PhysicsWorld.Snapshot.Dispose()
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.Snapshot.IsCreated
-  name: IsCreated
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.Snapshot.IsCreated.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.Snapshot.IsCreated
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.Snapshot.IsCreated
-  fullName.vb: 
-  nameWithType: PhysicsWorld.Snapshot.IsCreated
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.Snapshot.Length
-  name: Length
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.Snapshot.Length.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.Snapshot.Length
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.Snapshot.Length
-  fullName.vb: 
-  nameWithType: PhysicsWorld.Snapshot.Length
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.TestOverlapAABB(System.ReadOnlySpan{Unity.U2D.Physics.PhysicsAABB},Unity.U2D.Physics.PhysicsQuery.QueryFilter)
   name: TestOverlapAABB(ReadOnlySpan<PhysicsAABB>, QueryFilter)
   name.vb: TestOverlapAABB(ReadOnlySpan(Of PhysicsAABB), QueryFilter)
@@ -150181,6 +149511,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.WorldCounters.jointCount
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.WorldCounters.memoryUsed
+  name: memoryUsed
+  name.vb: 
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.WorldCounters-memoryUsed.html
+  commentId: P:Unity.U2D.Physics.PhysicsWorld.WorldCounters.memoryUsed
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.WorldCounters.memoryUsed
+  fullName.vb: 
+  nameWithType: PhysicsWorld.WorldCounters.memoryUsed
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.WorldCounters.recycledContactCount
   name: recycledContactCount
   name.vb: 
@@ -150230,16 +149570,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.WorldCounters.taskCount
   fullName.vb: 
   nameWithType: PhysicsWorld.WorldCounters.taskCount
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.WorldCounters.usedMemory
-  name: usedMemory
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld.WorldCounters-usedMemory.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.WorldCounters.usedMemory
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.WorldCounters.usedMemory
-  fullName.vb: 
-  nameWithType: PhysicsWorld.WorldCounters.usedMemory
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.WorldProfile
   name: PhysicsWorld.WorldProfile
@@ -150521,16 +149851,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.aabbMargin
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.allocatedWorldCapacity
-  name: allocatedWorldCapacity
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld-allocatedWorldCapacity.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.allocatedWorldCapacity
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.allocatedWorldCapacity
-  fullName.vb: 
-  nameWithType: PhysicsWorld.allocatedWorldCapacity
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.alwaysDrawWorlds
   name: alwaysDrawWorlds
   name.vb: 
@@ -150550,16 +149870,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.autoBodyUpdateCallbacks
   fullName.vb: 
   nameWithType: PhysicsWorld.autoBodyUpdateCallbacks
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.autoClearCustom
-  name: autoClearCustom
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld-autoClearCustom.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.autoClearCustom
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.autoClearCustom
-  fullName.vb: 
-  nameWithType: PhysicsWorld.autoClearCustom
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.autoContactCallbacks
   name: autoContactCallbacks
@@ -150640,16 +149950,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.bounceThreshold
   fullName.vb: 
   nameWithType: PhysicsWorld.bounceThreshold
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.bounds
-  name: bounds
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld-bounds.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.bounds
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.bounds
-  fullName.vb: 
-  nameWithType: PhysicsWorld.bounds
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.capacity
   name: capacity
@@ -150911,16 +150211,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.drawOptions
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.drawOrder
-  name: drawOrder
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld-drawOrder.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.drawOrder
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.drawOrder
-  fullName.vb: 
-  nameWithType: PhysicsWorld.drawOrder
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.drawPointScale
   name: drawPointScale
   name.vb: 
@@ -150930,16 +150220,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.drawPointScale
   fullName.vb: 
   nameWithType: PhysicsWorld.drawPointScale
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorld.drawTarget
-  name: drawTarget
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld-drawTarget.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorld.drawTarget
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorld.drawTarget
-  fullName.vb: 
-  nameWithType: PhysicsWorld.drawTarget
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.drawThickness
   name: drawThickness
@@ -151130,6 +150410,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.maximumLinearSpeed
   fullName.vb: 
   nameWithType: PhysicsWorld.maximumLinearSpeed
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.maximumWorldsAllocated
+  name: maximumWorldsAllocated
+  name.vb: 
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorld-maximumWorldsAllocated.html
+  commentId: P:Unity.U2D.Physics.PhysicsWorld.maximumWorldsAllocated
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.maximumWorldsAllocated
+  fullName.vb: 
+  nameWithType: PhysicsWorld.maximumWorldsAllocated
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.op_Equality(Unity.U2D.Physics.PhysicsWorld,Unity.U2D.Physics.PhysicsWorld)
   name: operator ==(PhysicsWorld, PhysicsWorld)
@@ -151641,16 +150931,6 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorldDefinition.drawOptions
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorldDefinition.drawOrder
-  name: drawOrder
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorldDefinition-drawOrder.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorldDefinition.drawOrder
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorldDefinition.drawOrder
-  fullName.vb: 
-  nameWithType: PhysicsWorldDefinition.drawOrder
-  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorldDefinition.drawPointScale
   name: drawPointScale
   name.vb: 
@@ -151660,16 +150940,6 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorldDefinition.drawPointScale
   fullName.vb: 
   nameWithType: PhysicsWorldDefinition.drawPointScale
-  nameWithType.vb: 
-- uid: Unity.U2D.Physics.PhysicsWorldDefinition.drawTarget
-  name: drawTarget
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PhysicsWorldDefinition-drawTarget.html
-  commentId: P:Unity.U2D.Physics.PhysicsWorldDefinition.drawTarget
-  isSpec: 
-  fullName: Unity.U2D.Physics.PhysicsWorldDefinition.drawTarget
-  fullName.vb: 
-  nameWithType: PhysicsWorldDefinition.drawTarget
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorldDefinition.drawThickness
   name: drawThickness
@@ -152121,26 +151391,6 @@ references:
   fullName.vb: 
   nameWithType: PolygonGeometry.Intersect(PhysicsTransform, SegmentGeometry, PhysicsTransform)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span{Unity.U2D.Physics.PolygonGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: InverseTransform(Span<PolygonGeometry>, PhysicsTransform)
-  name.vb: InverseTransform(Span(Of PolygonGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PolygonGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span{Unity.U2D.Physics.PolygonGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span<Unity.U2D.Physics.PolygonGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.PolygonGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: PolygonGeometry.InverseTransform(Span<PolygonGeometry>, PhysicsTransform)
-  nameWithType.vb: PolygonGeometry.InverseTransform(Span(Of PolygonGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span{Unity.U2D.Physics.PolygonGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  name: InverseTransform(Span<PolygonGeometry>, Matrix4x4, bool)
-  name.vb: InverseTransform(Span(Of PolygonGeometry), Matrix4x4, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PolygonGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span{Unity.U2D.Physics.PolygonGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span<Unity.U2D.Physics.PolygonGeometry>, UnityEngine.Matrix4x4, bool)
-  fullName.vb: Unity.U2D.Physics.PolygonGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.PolygonGeometry), UnityEngine.Matrix4x4, Boolean)
-  nameWithType: PolygonGeometry.InverseTransform(Span<PolygonGeometry>, Matrix4x4, bool)
-  nameWithType.vb: PolygonGeometry.InverseTransform(Span(Of PolygonGeometry), Matrix4x4, Boolean)
 - uid: Unity.U2D.Physics.PolygonGeometry.InverseTransform(Unity.U2D.Physics.PhysicsTransform)
   name: InverseTransform(PhysicsTransform)
   name.vb: 
@@ -152171,26 +151421,6 @@ references:
   fullName.vb: 
   nameWithType: PolygonGeometry.OverlapPoint(Vector2)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span{Unity.U2D.Physics.PolygonGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: Transform(Span<PolygonGeometry>, PhysicsTransform)
-  name.vb: Transform(Span(Of PolygonGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PolygonGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.PolygonGeometry.Transform(System.Span{Unity.U2D.Physics.PolygonGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span<Unity.U2D.Physics.PolygonGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span(Of Unity.U2D.Physics.PolygonGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: PolygonGeometry.Transform(Span<PolygonGeometry>, PhysicsTransform)
-  nameWithType.vb: PolygonGeometry.Transform(Span(Of PolygonGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span{Unity.U2D.Physics.PolygonGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  name: Transform(Span<PolygonGeometry>, Matrix4x4, bool)
-  name.vb: Transform(Span(Of PolygonGeometry), Matrix4x4, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.PolygonGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.PolygonGeometry.Transform(System.Span{Unity.U2D.Physics.PolygonGeometry},UnityEngine.Matrix4x4,System.Boolean)
-  isSpec: 
-  fullName: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span<Unity.U2D.Physics.PolygonGeometry>, UnityEngine.Matrix4x4, bool)
-  fullName.vb: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span(Of Unity.U2D.Physics.PolygonGeometry), UnityEngine.Matrix4x4, Boolean)
-  nameWithType: PolygonGeometry.Transform(Span<PolygonGeometry>, Matrix4x4, bool)
-  nameWithType.vb: PolygonGeometry.Transform(Span(Of PolygonGeometry), Matrix4x4, Boolean)
 - uid: Unity.U2D.Physics.PolygonGeometry.Transform(Unity.U2D.Physics.PhysicsTransform)
   name: Transform(PhysicsTransform)
   name.vb: 
@@ -152431,26 +151661,6 @@ references:
   fullName.vb: 
   nameWithType: SegmentGeometry.Intersect(PhysicsTransform, PolygonGeometry, PhysicsTransform)
   nameWithType.vb: 
-- uid: Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.SegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: InverseTransform(Span<SegmentGeometry>, PhysicsTransform)
-  name.vb: InverseTransform(Span(Of SegmentGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.SegmentGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.SegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span<Unity.U2D.Physics.SegmentGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.SegmentGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: SegmentGeometry.InverseTransform(Span<SegmentGeometry>, PhysicsTransform)
-  nameWithType.vb: SegmentGeometry.InverseTransform(Span(Of SegmentGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.SegmentGeometry},UnityEngine.Matrix4x4)
-  name: InverseTransform(Span<SegmentGeometry>, Matrix4x4)
-  name.vb: InverseTransform(Span(Of SegmentGeometry), Matrix4x4)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.SegmentGeometry.InverseTransform.html
-  commentId: M:Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span{Unity.U2D.Physics.SegmentGeometry},UnityEngine.Matrix4x4)
-  isSpec: 
-  fullName: Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span<Unity.U2D.Physics.SegmentGeometry>, UnityEngine.Matrix4x4)
-  fullName.vb: Unity.U2D.Physics.SegmentGeometry.InverseTransform(System.Span(Of Unity.U2D.Physics.SegmentGeometry), UnityEngine.Matrix4x4)
-  nameWithType: SegmentGeometry.InverseTransform(Span<SegmentGeometry>, Matrix4x4)
-  nameWithType.vb: SegmentGeometry.InverseTransform(Span(Of SegmentGeometry), Matrix4x4)
 - uid: Unity.U2D.Physics.SegmentGeometry.InverseTransform(Unity.U2D.Physics.PhysicsTransform)
   name: InverseTransform(PhysicsTransform)
   name.vb: 
@@ -152481,26 +151691,6 @@ references:
   fullName.vb: Unity.U2D.Physics.SegmentGeometry.Scale(Single)
   nameWithType: SegmentGeometry.Scale(float)
   nameWithType.vb: SegmentGeometry.Scale(Single)
-- uid: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span{Unity.U2D.Physics.SegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  name: Transform(Span<SegmentGeometry>, PhysicsTransform)
-  name.vb: Transform(Span(Of SegmentGeometry), PhysicsTransform)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.SegmentGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.SegmentGeometry.Transform(System.Span{Unity.U2D.Physics.SegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
-  isSpec: 
-  fullName: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span<Unity.U2D.Physics.SegmentGeometry>, Unity.U2D.Physics.PhysicsTransform)
-  fullName.vb: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span(Of Unity.U2D.Physics.SegmentGeometry), Unity.U2D.Physics.PhysicsTransform)
-  nameWithType: SegmentGeometry.Transform(Span<SegmentGeometry>, PhysicsTransform)
-  nameWithType.vb: SegmentGeometry.Transform(Span(Of SegmentGeometry), PhysicsTransform)
-- uid: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span{Unity.U2D.Physics.SegmentGeometry},UnityEngine.Matrix4x4)
-  name: Transform(Span<SegmentGeometry>, Matrix4x4)
-  name.vb: Transform(Span(Of SegmentGeometry), Matrix4x4)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.U2D.Physics.SegmentGeometry.Transform.html
-  commentId: M:Unity.U2D.Physics.SegmentGeometry.Transform(System.Span{Unity.U2D.Physics.SegmentGeometry},UnityEngine.Matrix4x4)
-  isSpec: 
-  fullName: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span<Unity.U2D.Physics.SegmentGeometry>, UnityEngine.Matrix4x4)
-  fullName.vb: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span(Of Unity.U2D.Physics.SegmentGeometry), UnityEngine.Matrix4x4)
-  nameWithType: SegmentGeometry.Transform(Span<SegmentGeometry>, Matrix4x4)
-  nameWithType.vb: SegmentGeometry.Transform(Span(Of SegmentGeometry), Matrix4x4)
 - uid: Unity.U2D.Physics.SegmentGeometry.Transform(Unity.U2D.Physics.PhysicsTransform)
   name: Transform(PhysicsTransform)
   name.vb: 
@@ -152831,15 +152021,15 @@ references:
   fullName.vb: 
   nameWithType: SVGImporter.FilterMode
   nameWithType.vb: 
-- uid: Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsOutline
-  name: GeneratePhysicsOutline
+- uid: Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsShape
+  name: GeneratePhysicsShape
   name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsOutline.html
-  commentId: P:Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsOutline
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsShape.html
+  commentId: P:Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsShape
   isSpec: 
-  fullName: Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsOutline
+  fullName: Unity.VectorGraphics.Editor.SVGImporter.GeneratePhysicsShape
   fullName.vb: 
-  nameWithType: SVGImporter.GeneratePhysicsOutline
+  nameWithType: SVGImporter.GeneratePhysicsShape
   nameWithType.vb: 
 - uid: Unity.VectorGraphics.Editor.SVGImporter.GradientResolution
   name: GradientResolution
@@ -232411,26 +231601,6 @@ references:
   fullName.vb: 
   nameWithType: Sample.ImportOptions.OverridePreviousImports
   nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.Sample.ImportOptions.SkipAssetDatabaseRefresh
-  name: SkipAssetDatabaseRefresh
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.Sample.ImportOptions.SkipAssetDatabaseRefresh.html
-  commentId: F:UnityEditor.PackageManager.UI.Sample.ImportOptions.SkipAssetDatabaseRefresh
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.Sample.ImportOptions.SkipAssetDatabaseRefresh
-  fullName.vb: 
-  nameWithType: Sample.ImportOptions.SkipAssetDatabaseRefresh
-  nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.Sample.OnBeforeImportFinish
-  name: OnBeforeImportFinish
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.Sample.OnBeforeImportFinish.html
-  commentId: E:UnityEditor.PackageManager.UI.Sample.OnBeforeImportFinish
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.Sample.OnBeforeImportFinish
-  fullName.vb: 
-  nameWithType: Sample.OnBeforeImportFinish
-  nameWithType.vb: 
 - uid: UnityEditor.PackageManager.UI.Sample.description
   name: description
   name.vb: 
@@ -232500,56 +231670,6 @@ references:
   fullName: UnityEditor.PackageManager.UI.Sample.resolvedPath
   fullName.vb: 
   nameWithType: Sample.resolvedPath
-  nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.SampleImportEventData
-  name: SampleImportEventData
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.SampleImportEventData.html
-  commentId: T:UnityEditor.PackageManager.UI.SampleImportEventData
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.SampleImportEventData
-  fullName.vb: 
-  nameWithType: SampleImportEventData
-  nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.SampleImportEventData.newImportPath
-  name: newImportPath
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.SampleImportEventData-newImportPath.html
-  commentId: P:UnityEditor.PackageManager.UI.SampleImportEventData.newImportPath
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.SampleImportEventData.newImportPath
-  fullName.vb: 
-  nameWithType: SampleImportEventData.newImportPath
-  nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.SampleImportEventData.oldImportPath
-  name: oldImportPath
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.SampleImportEventData-oldImportPath.html
-  commentId: P:UnityEditor.PackageManager.UI.SampleImportEventData.oldImportPath
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.SampleImportEventData.oldImportPath
-  fullName.vb: 
-  nameWithType: SampleImportEventData.oldImportPath
-  nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.SampleImportEventData.packageTechnicalName
-  name: packageTechnicalName
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.SampleImportEventData-packageTechnicalName.html
-  commentId: P:UnityEditor.PackageManager.UI.SampleImportEventData.packageTechnicalName
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.SampleImportEventData.packageTechnicalName
-  fullName.vb: 
-  nameWithType: SampleImportEventData.packageTechnicalName
-  nameWithType.vb: 
-- uid: UnityEditor.PackageManager.UI.SampleImportEventData.sampleDisplayName
-  name: sampleDisplayName
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/PackageManager.UI.SampleImportEventData-sampleDisplayName.html
-  commentId: P:UnityEditor.PackageManager.UI.SampleImportEventData.sampleDisplayName
-  isSpec: 
-  fullName: UnityEditor.PackageManager.UI.SampleImportEventData.sampleDisplayName
-  fullName.vb: 
-  nameWithType: SampleImportEventData.sampleDisplayName
   nameWithType.vb: 
 - uid: UnityEditor.PackageManager.UI.Window
   name: Window
@@ -252841,66 +251961,6 @@ references:
   fullName.vb: 
   nameWithType: ResolutionDialogSetting.HiddenByDefault
   nameWithType.vb: 
-- uid: UnityEditor.SDKPreconfiguredSettingsVariant
-  name: SDKPreconfiguredSettingsVariant
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/SDKPreconfiguredSettingsVariant.html
-  commentId: T:UnityEditor.SDKPreconfiguredSettingsVariant
-  isSpec: 
-  fullName: UnityEditor.SDKPreconfiguredSettingsVariant
-  fullName.vb: 
-  nameWithType: SDKPreconfiguredSettingsVariant
-  nameWithType.vb: 
-- uid: UnityEditor.SDKPreconfiguredSettingsVariant.#ctor(System.String,System.String,System.String,System.Boolean)
-  name: SDKPreconfiguredSettingsVariant(string, string, string, bool)
-  name.vb: New(String, String, String, Boolean)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/SDKPreconfiguredSettingsVariant-ctor.html
-  commentId: M:UnityEditor.SDKPreconfiguredSettingsVariant.#ctor(System.String,System.String,System.String,System.Boolean)
-  isSpec: 
-  fullName: UnityEditor.SDKPreconfiguredSettingsVariant.SDKPreconfiguredSettingsVariant(string, string, string, bool)
-  fullName.vb: UnityEditor.SDKPreconfiguredSettingsVariant.New(String, String, String, Boolean)
-  nameWithType: SDKPreconfiguredSettingsVariant.SDKPreconfiguredSettingsVariant(string, string, string, bool)
-  nameWithType.vb: SDKPreconfiguredSettingsVariant.New(String, String, String, Boolean)
-- uid: UnityEditor.SDKPreconfiguredSettingsVariant.description
-  name: description
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/SDKPreconfiguredSettingsVariant-description.html
-  commentId: P:UnityEditor.SDKPreconfiguredSettingsVariant.description
-  isSpec: 
-  fullName: UnityEditor.SDKPreconfiguredSettingsVariant.description
-  fullName.vb: 
-  nameWithType: SDKPreconfiguredSettingsVariant.description
-  nameWithType.vb: 
-- uid: UnityEditor.SDKPreconfiguredSettingsVariant.displayName
-  name: displayName
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/SDKPreconfiguredSettingsVariant-displayName.html
-  commentId: P:UnityEditor.SDKPreconfiguredSettingsVariant.displayName
-  isSpec: 
-  fullName: UnityEditor.SDKPreconfiguredSettingsVariant.displayName
-  fullName.vb: 
-  nameWithType: SDKPreconfiguredSettingsVariant.displayName
-  nameWithType.vb: 
-- uid: UnityEditor.SDKPreconfiguredSettingsVariant.selectedInitially
-  name: selectedInitially
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/SDKPreconfiguredSettingsVariant-selectedInitially.html
-  commentId: P:UnityEditor.SDKPreconfiguredSettingsVariant.selectedInitially
-  isSpec: 
-  fullName: UnityEditor.SDKPreconfiguredSettingsVariant.selectedInitially
-  fullName.vb: 
-  nameWithType: SDKPreconfiguredSettingsVariant.selectedInitially
-  nameWithType.vb: 
-- uid: UnityEditor.SDKPreconfiguredSettingsVariant.tooltip
-  name: tooltip
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/SDKPreconfiguredSettingsVariant-tooltip.html
-  commentId: P:UnityEditor.SDKPreconfiguredSettingsVariant.tooltip
-  isSpec: 
-  fullName: UnityEditor.SDKPreconfiguredSettingsVariant.tooltip
-  fullName.vb: 
-  nameWithType: SDKPreconfiguredSettingsVariant.tooltip
-  nameWithType.vb: 
 - uid: UnityEditor.SaveAssetsProcessor
   name: SaveAssetsProcessor
   name.vb: 
@@ -257550,16 +256610,6 @@ references:
   fullName: UnityEditor.ScriptingImplementation
   fullName.vb: 
   nameWithType: ScriptingImplementation
-  nameWithType.vb: 
-- uid: UnityEditor.ScriptingImplementation.CoreCLR
-  name: CoreCLR
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/ScriptingImplementation.CoreCLR.html
-  commentId: F:UnityEditor.ScriptingImplementation.CoreCLR
-  isSpec: 
-  fullName: UnityEditor.ScriptingImplementation.CoreCLR
-  fullName.vb: 
-  nameWithType: ScriptingImplementation.CoreCLR
   nameWithType.vb: 
 - uid: UnityEditor.ScriptingImplementation.IL2CPP
   name: IL2CPP
@@ -275081,36 +274131,6 @@ references:
   fullName.vb: 
   nameWithType: ShaderData.SourceShader
   nameWithType.vb: 
-- uid: UnityEditor.ShaderData.SpecializationConstantInfo
-  name: ShaderData.SpecializationConstantInfo
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/ShaderData.SpecializationConstantInfo.html
-  commentId: T:UnityEditor.ShaderData.SpecializationConstantInfo
-  isSpec: 
-  fullName: UnityEditor.ShaderData.SpecializationConstantInfo
-  fullName.vb: 
-  nameWithType: ShaderData.SpecializationConstantInfo
-  nameWithType.vb: 
-- uid: UnityEditor.ShaderData.SpecializationConstantInfo.Name
-  name: Name
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/ShaderData.SpecializationConstantInfo.Name.html
-  commentId: P:UnityEditor.ShaderData.SpecializationConstantInfo.Name
-  isSpec: 
-  fullName: UnityEditor.ShaderData.SpecializationConstantInfo.Name
-  fullName.vb: 
-  nameWithType: ShaderData.SpecializationConstantInfo.Name
-  nameWithType.vb: 
-- uid: UnityEditor.ShaderData.SpecializationConstantInfo.Slot
-  name: Slot
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/ShaderData.SpecializationConstantInfo.Slot.html
-  commentId: P:UnityEditor.ShaderData.SpecializationConstantInfo.Slot
-  isSpec: 
-  fullName: UnityEditor.ShaderData.SpecializationConstantInfo.Slot
-  fullName.vb: 
-  nameWithType: ShaderData.SpecializationConstantInfo.Slot
-  nameWithType.vb: 
 - uid: UnityEditor.ShaderData.Subshader
   name: ShaderData.Subshader
   name.vb: 
@@ -275300,16 +274320,6 @@ references:
   fullName: UnityEditor.ShaderData.VariantCompileInfo.ShaderData
   fullName.vb: 
   nameWithType: ShaderData.VariantCompileInfo.ShaderData
-  nameWithType.vb: 
-- uid: UnityEditor.ShaderData.VariantCompileInfo.SpecializationConstants
-  name: SpecializationConstants
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/ShaderData.VariantCompileInfo.SpecializationConstants.html
-  commentId: P:UnityEditor.ShaderData.VariantCompileInfo.SpecializationConstants
-  isSpec: 
-  fullName: UnityEditor.ShaderData.VariantCompileInfo.SpecializationConstants
-  fullName.vb: 
-  nameWithType: ShaderData.VariantCompileInfo.SpecializationConstants
   nameWithType.vb: 
 - uid: UnityEditor.ShaderData.VariantCompileInfo.Success
   name: Success
@@ -284391,15 +283401,15 @@ references:
   fullName.vb: 
   nameWithType: TextureImporterSettings.spriteExtrude
   nameWithType.vb: 
-- uid: UnityEditor.TextureImporterSettings.spriteGenerateFallbackPhysicsOutline
-  name: spriteGenerateFallbackPhysicsOutline
+- uid: UnityEditor.TextureImporterSettings.spriteGenerateFallbackPhysicsShape
+  name: spriteGenerateFallbackPhysicsShape
   name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TextureImporterSettings-spriteGenerateFallbackPhysicsOutline.html
-  commentId: P:UnityEditor.TextureImporterSettings.spriteGenerateFallbackPhysicsOutline
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TextureImporterSettings-spriteGenerateFallbackPhysicsShape.html
+  commentId: P:UnityEditor.TextureImporterSettings.spriteGenerateFallbackPhysicsShape
   isSpec: 
-  fullName: UnityEditor.TextureImporterSettings.spriteGenerateFallbackPhysicsOutline
+  fullName: UnityEditor.TextureImporterSettings.spriteGenerateFallbackPhysicsShape
   fullName.vb: 
-  nameWithType: TextureImporterSettings.spriteGenerateFallbackPhysicsOutline
+  nameWithType: TextureImporterSettings.spriteGenerateFallbackPhysicsShape
   nameWithType.vb: 
 - uid: UnityEditor.TextureImporterSettings.spriteGeometrySubdivision
   name: spriteGeometrySubdivision
@@ -291051,26 +290061,6 @@ references:
   fullName.vb: 
   nameWithType: UxmlUpgradeService.upgraders
   nameWithType.vb: 
-- uid: UnityEditor.UIElements.VisualElementCaptureEditorExtensions
-  name: VisualElementCaptureEditorExtensions
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.VisualElementCaptureEditorExtensions.html
-  commentId: T:UnityEditor.UIElements.VisualElementCaptureEditorExtensions
-  isSpec: 
-  fullName: UnityEditor.UIElements.VisualElementCaptureEditorExtensions
-  fullName.vb: 
-  nameWithType: VisualElementCaptureEditorExtensions
-  nameWithType.vb: 
-- uid: UnityEditor.UIElements.VisualElementCaptureEditorExtensions.CaptureToPNG(UnityEngine.UIElements.VisualElement,System.String)
-  name: CaptureToPNG(VisualElement, string)
-  name.vb: CaptureToPNG(VisualElement, String)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.VisualElementCaptureEditorExtensions.CaptureToPNG.html
-  commentId: M:UnityEditor.UIElements.VisualElementCaptureEditorExtensions.CaptureToPNG(UnityEngine.UIElements.VisualElement,System.String)
-  isSpec: 
-  fullName: UnityEditor.UIElements.VisualElementCaptureEditorExtensions.CaptureToPNG(UnityEngine.UIElements.VisualElement, string)
-  fullName.vb: UnityEditor.UIElements.VisualElementCaptureEditorExtensions.CaptureToPNG(UnityEngine.UIElements.VisualElement, String)
-  nameWithType: VisualElementCaptureEditorExtensions.CaptureToPNG(VisualElement, string)
-  nameWithType.vb: VisualElementCaptureEditorExtensions.CaptureToPNG(VisualElement, String)
 - uid: UnityEditor.UIElements.VisualElementReferenceField
   name: VisualElementReferenceField
   name.vb: 
@@ -303341,16 +302331,6 @@ references:
   fullName.vb: 
   nameWithType: AdaptivePerformanceIndexer
   nameWithType.vb: 
-- uid: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.CpuUtilizationAction
-  name: CpuUtilizationAction
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/AdaptivePerformance.AdaptivePerformanceIndexer.CpuUtilizationAction.html
-  commentId: P:UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.CpuUtilizationAction
-  isSpec: 
-  fullName: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.CpuUtilizationAction
-  fullName.vb: 
-  nameWithType: AdaptivePerformanceIndexer.CpuUtilizationAction
-  nameWithType.vb: 
 - uid: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.DeltaTime
   name: DeltaTime()
   name.vb: 
@@ -303401,16 +302381,6 @@ references:
   fullName.vb: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.GetUnappliedScalers(System.Collections.Generic.List(Of UnityEngine.AdaptivePerformance.AdaptivePerformanceScaler))
   nameWithType: AdaptivePerformanceIndexer.GetUnappliedScalers(ref List<AdaptivePerformanceScaler>)
   nameWithType.vb: AdaptivePerformanceIndexer.GetUnappliedScalers(List(Of AdaptivePerformanceScaler))
-- uid: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.GpuUtilizationAction
-  name: GpuUtilizationAction
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/AdaptivePerformance.AdaptivePerformanceIndexer.GpuUtilizationAction.html
-  commentId: P:UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.GpuUtilizationAction
-  isSpec: 
-  fullName: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.GpuUtilizationAction
-  fullName.vb: 
-  nameWithType: AdaptivePerformanceIndexer.GpuUtilizationAction
-  nameWithType.vb: 
 - uid: UnityEngine.AdaptivePerformance.AdaptivePerformanceIndexer.PerformanceAction
   name: PerformanceAction
   name.vb: 
@@ -310851,26 +309821,6 @@ references:
   fullName.vb: UnityEngine.Android.ApplicationExitInfoProvider.SetProcessStateSummary(SByte())
   nameWithType: ApplicationExitInfoProvider.SetProcessStateSummary(sbyte[])
   nameWithType.vb: ApplicationExitInfoProvider.SetProcessStateSummary(SByte())
-- uid: UnityEngine.Android.ApplicationStartInfoProvider
-  name: ApplicationStartInfoProvider
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.ApplicationStartInfoProvider.html
-  commentId: T:UnityEngine.Android.ApplicationStartInfoProvider
-  isSpec: 
-  fullName: UnityEngine.Android.ApplicationStartInfoProvider
-  fullName.vb: 
-  nameWithType: ApplicationStartInfoProvider
-  nameWithType.vb: 
-- uid: UnityEngine.Android.ApplicationStartInfoProvider.GetHistoricalProcessStartReasons(System.Int32)
-  name: GetHistoricalProcessStartReasons(int)
-  name.vb: GetHistoricalProcessStartReasons(Integer)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.ApplicationStartInfoProvider.GetHistoricalProcessStartReasons.html
-  commentId: M:UnityEngine.Android.ApplicationStartInfoProvider.GetHistoricalProcessStartReasons(System.Int32)
-  isSpec: 
-  fullName: UnityEngine.Android.ApplicationStartInfoProvider.GetHistoricalProcessStartReasons(int)
-  fullName.vb: UnityEngine.Android.ApplicationStartInfoProvider.GetHistoricalProcessStartReasons(Integer)
-  nameWithType: ApplicationStartInfoProvider.GetHistoricalProcessStartReasons(int)
-  nameWithType.vb: ApplicationStartInfoProvider.GetHistoricalProcessStartReasons(Integer)
 - uid: UnityEngine.Android.ConfirmationDialogAsyncOperation
   name: ConfirmationDialogAsyncOperation
   name.vb: 
@@ -311391,206 +310341,6 @@ references:
   fullName.vb: 
   nameWithType: IApplicationExitInfo.traceAsString
   nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo
-  name: IApplicationStartInfo
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo.html
-  commentId: T:UnityEngine.Android.IApplicationStartInfo
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.definingUid
-  name: definingUid
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-definingUid.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.definingUid
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.definingUid
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.definingUid
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.intentUri
-  name: intentUri
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-intentUri.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.intentUri
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.intentUri
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.intentUri
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.launchMode
-  name: launchMode
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-launchMode.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.launchMode
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.launchMode
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.launchMode
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.packageUid
-  name: packageUid
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-packageUid.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.packageUid
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.packageUid
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.packageUid
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.pid
-  name: pid
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-pid.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.pid
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.pid
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.pid
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.processName
-  name: processName
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-processName.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.processName
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.processName
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.processName
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.realUid
-  name: realUid
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-realUid.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.realUid
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.realUid
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.realUid
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.reason
-  name: reason
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-reason.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.reason
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.reason
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.reason
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.startComponent
-  name: startComponent
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-startComponent.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.startComponent
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.startComponent
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.startComponent
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.startType
-  name: startType
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-startType.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.startType
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.startType
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.startType
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.startupState
-  name: startupState
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-startupState.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.startupState
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.startupState
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.startupState
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.startupTimestamps
-  name: startupTimestamps
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-startupTimestamps.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.startupTimestamps
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.startupTimestamps
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.startupTimestamps
-  nameWithType.vb: 
-- uid: UnityEngine.Android.IApplicationStartInfo.wasForceStopped
-  name: wasForceStopped
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.IApplicationStartInfo-wasForceStopped.html
-  commentId: P:UnityEngine.Android.IApplicationStartInfo.wasForceStopped
-  isSpec: 
-  fullName: UnityEngine.Android.IApplicationStartInfo.wasForceStopped
-  fullName.vb: 
-  nameWithType: IApplicationStartInfo.wasForceStopped
-  nameWithType.vb: 
-- uid: UnityEngine.Android.LaunchMode
-  name: LaunchMode
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.LaunchMode.html
-  commentId: T:UnityEngine.Android.LaunchMode
-  isSpec: 
-  fullName: UnityEngine.Android.LaunchMode
-  fullName.vb: 
-  nameWithType: LaunchMode
-  nameWithType.vb: 
-- uid: UnityEngine.Android.LaunchMode.SingleInstance
-  name: SingleInstance
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.LaunchMode.SingleInstance.html
-  commentId: F:UnityEngine.Android.LaunchMode.SingleInstance
-  isSpec: 
-  fullName: UnityEngine.Android.LaunchMode.SingleInstance
-  fullName.vb: 
-  nameWithType: LaunchMode.SingleInstance
-  nameWithType.vb: 
-- uid: UnityEngine.Android.LaunchMode.SingleInstancePerTask
-  name: SingleInstancePerTask
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.LaunchMode.SingleInstancePerTask.html
-  commentId: F:UnityEngine.Android.LaunchMode.SingleInstancePerTask
-  isSpec: 
-  fullName: UnityEngine.Android.LaunchMode.SingleInstancePerTask
-  fullName.vb: 
-  nameWithType: LaunchMode.SingleInstancePerTask
-  nameWithType.vb: 
-- uid: UnityEngine.Android.LaunchMode.SingleTask
-  name: SingleTask
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.LaunchMode.SingleTask.html
-  commentId: F:UnityEngine.Android.LaunchMode.SingleTask
-  isSpec: 
-  fullName: UnityEngine.Android.LaunchMode.SingleTask
-  fullName.vb: 
-  nameWithType: LaunchMode.SingleTask
-  nameWithType.vb: 
-- uid: UnityEngine.Android.LaunchMode.SingleTop
-  name: SingleTop
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.LaunchMode.SingleTop.html
-  commentId: F:UnityEngine.Android.LaunchMode.SingleTop
-  isSpec: 
-  fullName: UnityEngine.Android.LaunchMode.SingleTop
-  fullName.vb: 
-  nameWithType: LaunchMode.SingleTop
-  nameWithType.vb: 
-- uid: UnityEngine.Android.LaunchMode.Standard
-  name: Standard
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.LaunchMode.Standard.html
-  commentId: F:UnityEngine.Android.LaunchMode.Standard
-  isSpec: 
-  fullName: UnityEngine.Android.LaunchMode.Standard
-  fullName.vb: 
-  nameWithType: LaunchMode.Standard
-  nameWithType.vb: 
 - uid: UnityEngine.Android.Permission
   name: Permission
   name.vb: 
@@ -311930,406 +310680,6 @@ references:
   fullName: UnityEngine.Android.RequestToUseMobileDataAsyncOperation.result
   fullName.vb: 
   nameWithType: RequestToUseMobileDataAsyncOperation.result
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartComponent
-  name: StartComponent
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartComponent.html
-  commentId: T:UnityEngine.Android.StartComponent
-  isSpec: 
-  fullName: UnityEngine.Android.StartComponent
-  fullName.vb: 
-  nameWithType: StartComponent
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartComponent.Activity
-  name: Activity
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartComponent.Activity.html
-  commentId: F:UnityEngine.Android.StartComponent.Activity
-  isSpec: 
-  fullName: UnityEngine.Android.StartComponent.Activity
-  fullName.vb: 
-  nameWithType: StartComponent.Activity
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartComponent.Broadcast
-  name: Broadcast
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartComponent.Broadcast.html
-  commentId: F:UnityEngine.Android.StartComponent.Broadcast
-  isSpec: 
-  fullName: UnityEngine.Android.StartComponent.Broadcast
-  fullName.vb: 
-  nameWithType: StartComponent.Broadcast
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartComponent.ContentProvider
-  name: ContentProvider
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartComponent.ContentProvider.html
-  commentId: F:UnityEngine.Android.StartComponent.ContentProvider
-  isSpec: 
-  fullName: UnityEngine.Android.StartComponent.ContentProvider
-  fullName.vb: 
-  nameWithType: StartComponent.ContentProvider
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartComponent.Other
-  name: Other
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartComponent.Other.html
-  commentId: F:UnityEngine.Android.StartComponent.Other
-  isSpec: 
-  fullName: UnityEngine.Android.StartComponent.Other
-  fullName.vb: 
-  nameWithType: StartComponent.Other
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartComponent.Service
-  name: Service
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartComponent.Service.html
-  commentId: F:UnityEngine.Android.StartComponent.Service
-  isSpec: 
-  fullName: UnityEngine.Android.StartComponent.Service
-  fullName.vb: 
-  nameWithType: StartComponent.Service
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason
-  name: StartReason
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.html
-  commentId: T:UnityEngine.Android.StartReason
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason
-  fullName.vb: 
-  nameWithType: StartReason
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Alarm
-  name: Alarm
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Alarm.html
-  commentId: F:UnityEngine.Android.StartReason.Alarm
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Alarm
-  fullName.vb: 
-  nameWithType: StartReason.Alarm
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Backup
-  name: Backup
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Backup.html
-  commentId: F:UnityEngine.Android.StartReason.Backup
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Backup
-  fullName.vb: 
-  nameWithType: StartReason.Backup
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.BootComplete
-  name: BootComplete
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.BootComplete.html
-  commentId: F:UnityEngine.Android.StartReason.BootComplete
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.BootComplete
-  fullName.vb: 
-  nameWithType: StartReason.BootComplete
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Broadcast
-  name: Broadcast
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Broadcast.html
-  commentId: F:UnityEngine.Android.StartReason.Broadcast
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Broadcast
-  fullName.vb: 
-  nameWithType: StartReason.Broadcast
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.ContentProvider
-  name: ContentProvider
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.ContentProvider.html
-  commentId: F:UnityEngine.Android.StartReason.ContentProvider
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.ContentProvider
-  fullName.vb: 
-  nameWithType: StartReason.ContentProvider
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Job
-  name: Job
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Job.html
-  commentId: F:UnityEngine.Android.StartReason.Job
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Job
-  fullName.vb: 
-  nameWithType: StartReason.Job
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Launcher
-  name: Launcher
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Launcher.html
-  commentId: F:UnityEngine.Android.StartReason.Launcher
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Launcher
-  fullName.vb: 
-  nameWithType: StartReason.Launcher
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.LauncherRecents
-  name: LauncherRecents
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.LauncherRecents.html
-  commentId: F:UnityEngine.Android.StartReason.LauncherRecents
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.LauncherRecents
-  fullName.vb: 
-  nameWithType: StartReason.LauncherRecents
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Other
-  name: Other
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Other.html
-  commentId: F:UnityEngine.Android.StartReason.Other
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Other
-  fullName.vb: 
-  nameWithType: StartReason.Other
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Push
-  name: Push
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Push.html
-  commentId: F:UnityEngine.Android.StartReason.Push
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Push
-  fullName.vb: 
-  nameWithType: StartReason.Push
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.Service
-  name: Service
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.Service.html
-  commentId: F:UnityEngine.Android.StartReason.Service
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.Service
-  fullName.vb: 
-  nameWithType: StartReason.Service
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartReason.StartActivity
-  name: StartActivity
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartReason.StartActivity.html
-  commentId: F:UnityEngine.Android.StartReason.StartActivity
-  isSpec: 
-  fullName: UnityEngine.Android.StartReason.StartActivity
-  fullName.vb: 
-  nameWithType: StartReason.StartActivity
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp
-  name: StartTimestamp
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.html
-  commentId: T:UnityEngine.Android.StartTimestamp
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp
-  fullName.vb: 
-  nameWithType: StartTimestamp
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.ApplicationOnCreate
-  name: ApplicationOnCreate
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.ApplicationOnCreate.html
-  commentId: F:UnityEngine.Android.StartTimestamp.ApplicationOnCreate
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.ApplicationOnCreate
-  fullName.vb: 
-  nameWithType: StartTimestamp.ApplicationOnCreate
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.BindApplication
-  name: BindApplication
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.BindApplication.html
-  commentId: F:UnityEngine.Android.StartTimestamp.BindApplication
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.BindApplication
-  fullName.vb: 
-  nameWithType: StartTimestamp.BindApplication
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.FirstFrame
-  name: FirstFrame
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.FirstFrame.html
-  commentId: F:UnityEngine.Android.StartTimestamp.FirstFrame
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.FirstFrame
-  fullName.vb: 
-  nameWithType: StartTimestamp.FirstFrame
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.Fork
-  name: Fork
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.Fork.html
-  commentId: F:UnityEngine.Android.StartTimestamp.Fork
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.Fork
-  fullName.vb: 
-  nameWithType: StartTimestamp.Fork
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.FullyDrawn
-  name: FullyDrawn
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.FullyDrawn.html
-  commentId: F:UnityEngine.Android.StartTimestamp.FullyDrawn
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.FullyDrawn
-  fullName.vb: 
-  nameWithType: StartTimestamp.FullyDrawn
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.InitialRenderthreadFrame
-  name: InitialRenderthreadFrame
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.InitialRenderthreadFrame.html
-  commentId: F:UnityEngine.Android.StartTimestamp.InitialRenderthreadFrame
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.InitialRenderthreadFrame
-  fullName.vb: 
-  nameWithType: StartTimestamp.InitialRenderthreadFrame
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.Launch
-  name: Launch
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.Launch.html
-  commentId: F:UnityEngine.Android.StartTimestamp.Launch
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.Launch
-  fullName.vb: 
-  nameWithType: StartTimestamp.Launch
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.ReservedRangeDeveloper
-  name: ReservedRangeDeveloper
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.ReservedRangeDeveloper.html
-  commentId: F:UnityEngine.Android.StartTimestamp.ReservedRangeDeveloper
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.ReservedRangeDeveloper
-  fullName.vb: 
-  nameWithType: StartTimestamp.ReservedRangeDeveloper
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.ReservedRangeDeveloperStart
-  name: ReservedRangeDeveloperStart
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.ReservedRangeDeveloperStart.html
-  commentId: F:UnityEngine.Android.StartTimestamp.ReservedRangeDeveloperStart
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.ReservedRangeDeveloperStart
-  fullName.vb: 
-  nameWithType: StartTimestamp.ReservedRangeDeveloperStart
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.ReservedRangeSystem
-  name: ReservedRangeSystem
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.ReservedRangeSystem.html
-  commentId: F:UnityEngine.Android.StartTimestamp.ReservedRangeSystem
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.ReservedRangeSystem
-  fullName.vb: 
-  nameWithType: StartTimestamp.ReservedRangeSystem
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartTimestamp.SurfaceflingerCompositionComplete
-  name: SurfaceflingerCompositionComplete
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartTimestamp.SurfaceflingerCompositionComplete.html
-  commentId: F:UnityEngine.Android.StartTimestamp.SurfaceflingerCompositionComplete
-  isSpec: 
-  fullName: UnityEngine.Android.StartTimestamp.SurfaceflingerCompositionComplete
-  fullName.vb: 
-  nameWithType: StartTimestamp.SurfaceflingerCompositionComplete
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartType
-  name: StartType
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartType.html
-  commentId: T:UnityEngine.Android.StartType
-  isSpec: 
-  fullName: UnityEngine.Android.StartType
-  fullName.vb: 
-  nameWithType: StartType
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartType.Cold
-  name: Cold
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartType.Cold.html
-  commentId: F:UnityEngine.Android.StartType.Cold
-  isSpec: 
-  fullName: UnityEngine.Android.StartType.Cold
-  fullName.vb: 
-  nameWithType: StartType.Cold
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartType.Hot
-  name: Hot
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartType.Hot.html
-  commentId: F:UnityEngine.Android.StartType.Hot
-  isSpec: 
-  fullName: UnityEngine.Android.StartType.Hot
-  fullName.vb: 
-  nameWithType: StartType.Hot
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartType.Unset
-  name: Unset
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartType.Unset.html
-  commentId: F:UnityEngine.Android.StartType.Unset
-  isSpec: 
-  fullName: UnityEngine.Android.StartType.Unset
-  fullName.vb: 
-  nameWithType: StartType.Unset
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartType.Warm
-  name: Warm
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartType.Warm.html
-  commentId: F:UnityEngine.Android.StartType.Warm
-  isSpec: 
-  fullName: UnityEngine.Android.StartType.Warm
-  fullName.vb: 
-  nameWithType: StartType.Warm
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartupState
-  name: StartupState
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartupState.html
-  commentId: T:UnityEngine.Android.StartupState
-  isSpec: 
-  fullName: UnityEngine.Android.StartupState
-  fullName.vb: 
-  nameWithType: StartupState
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartupState.Error
-  name: Error
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartupState.Error.html
-  commentId: F:UnityEngine.Android.StartupState.Error
-  isSpec: 
-  fullName: UnityEngine.Android.StartupState.Error
-  fullName.vb: 
-  nameWithType: StartupState.Error
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartupState.FirstFrameDrawn
-  name: FirstFrameDrawn
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartupState.FirstFrameDrawn.html
-  commentId: F:UnityEngine.Android.StartupState.FirstFrameDrawn
-  isSpec: 
-  fullName: UnityEngine.Android.StartupState.FirstFrameDrawn
-  fullName.vb: 
-  nameWithType: StartupState.FirstFrameDrawn
-  nameWithType.vb: 
-- uid: UnityEngine.Android.StartupState.Started
-  name: Started
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Android.StartupState.Started.html
-  commentId: F:UnityEngine.Android.StartupState.Started
-  isSpec: 
-  fullName: UnityEngine.Android.StartupState.Started
-  fullName.vb: 
-  nameWithType: StartupState.Started
   nameWithType.vb: 
 - uid: UnityEngine.AndroidActivityIndicatorStyle
   name: AndroidActivityIndicatorStyle
@@ -473251,46 +471601,46 @@ references:
   fullName.vb: UnityEngine.Sprite.GetBlendShapeName(Integer)
   nameWithType: Sprite.GetBlendShapeName(int)
   nameWithType.vb: Sprite.GetBlendShapeName(Integer)
-- uid: UnityEngine.Sprite.GetPhysicsOutline(System.Int32)
-  name: GetPhysicsOutline(int)
-  name.vb: GetPhysicsOutline(Integer)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsOutline.html
-  commentId: M:UnityEngine.Sprite.GetPhysicsOutline(System.Int32)
+- uid: UnityEngine.Sprite.GetPhysicsShape(System.Int32)
+  name: GetPhysicsShape(int)
+  name.vb: GetPhysicsShape(Integer)
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsShape.html
+  commentId: M:UnityEngine.Sprite.GetPhysicsShape(System.Int32)
   isSpec: 
-  fullName: UnityEngine.Sprite.GetPhysicsOutline(int)
-  fullName.vb: UnityEngine.Sprite.GetPhysicsOutline(Integer)
-  nameWithType: Sprite.GetPhysicsOutline(int)
-  nameWithType.vb: Sprite.GetPhysicsOutline(Integer)
-- uid: UnityEngine.Sprite.GetPhysicsOutline(System.Int32,System.Collections.Generic.List{UnityEngine.Vector2})
-  name: GetPhysicsOutline(int, List<Vector2>)
-  name.vb: GetPhysicsOutline(Integer, List(Of Vector2))
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsOutline.html
-  commentId: M:UnityEngine.Sprite.GetPhysicsOutline(System.Int32,System.Collections.Generic.List{UnityEngine.Vector2})
+  fullName: UnityEngine.Sprite.GetPhysicsShape(int)
+  fullName.vb: UnityEngine.Sprite.GetPhysicsShape(Integer)
+  nameWithType: Sprite.GetPhysicsShape(int)
+  nameWithType.vb: Sprite.GetPhysicsShape(Integer)
+- uid: UnityEngine.Sprite.GetPhysicsShape(System.Int32,System.Collections.Generic.List{UnityEngine.Vector2})
+  name: GetPhysicsShape(int, List<Vector2>)
+  name.vb: GetPhysicsShape(Integer, List(Of Vector2))
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsShape.html
+  commentId: M:UnityEngine.Sprite.GetPhysicsShape(System.Int32,System.Collections.Generic.List{UnityEngine.Vector2})
   isSpec: 
-  fullName: UnityEngine.Sprite.GetPhysicsOutline(int, System.Collections.Generic.List<UnityEngine.Vector2>)
-  fullName.vb: UnityEngine.Sprite.GetPhysicsOutline(Integer, System.Collections.Generic.List(Of UnityEngine.Vector2))
-  nameWithType: Sprite.GetPhysicsOutline(int, List<Vector2>)
-  nameWithType.vb: Sprite.GetPhysicsOutline(Integer, List(Of Vector2))
-- uid: UnityEngine.Sprite.GetPhysicsOutlineCount
-  name: GetPhysicsOutlineCount()
+  fullName: UnityEngine.Sprite.GetPhysicsShape(int, System.Collections.Generic.List<UnityEngine.Vector2>)
+  fullName.vb: UnityEngine.Sprite.GetPhysicsShape(Integer, System.Collections.Generic.List(Of UnityEngine.Vector2))
+  nameWithType: Sprite.GetPhysicsShape(int, List<Vector2>)
+  nameWithType.vb: Sprite.GetPhysicsShape(Integer, List(Of Vector2))
+- uid: UnityEngine.Sprite.GetPhysicsShapeCount
+  name: GetPhysicsShapeCount()
   name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsOutlineCount.html
-  commentId: M:UnityEngine.Sprite.GetPhysicsOutlineCount
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsShapeCount.html
+  commentId: M:UnityEngine.Sprite.GetPhysicsShapeCount
   isSpec: 
-  fullName: UnityEngine.Sprite.GetPhysicsOutlineCount()
+  fullName: UnityEngine.Sprite.GetPhysicsShapeCount()
   fullName.vb: 
-  nameWithType: Sprite.GetPhysicsOutlineCount()
+  nameWithType: Sprite.GetPhysicsShapeCount()
   nameWithType.vb: 
-- uid: UnityEngine.Sprite.GetPhysicsOutlinePointCount(System.Int32)
-  name: GetPhysicsOutlinePointCount(int)
-  name.vb: GetPhysicsOutlinePointCount(Integer)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsOutlinePointCount.html
-  commentId: M:UnityEngine.Sprite.GetPhysicsOutlinePointCount(System.Int32)
+- uid: UnityEngine.Sprite.GetPhysicsShapePointCount(System.Int32)
+  name: GetPhysicsShapePointCount(int)
+  name.vb: GetPhysicsShapePointCount(Integer)
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.GetPhysicsShapePointCount.html
+  commentId: M:UnityEngine.Sprite.GetPhysicsShapePointCount(System.Int32)
   isSpec: 
-  fullName: UnityEngine.Sprite.GetPhysicsOutlinePointCount(int)
-  fullName.vb: UnityEngine.Sprite.GetPhysicsOutlinePointCount(Integer)
-  nameWithType: Sprite.GetPhysicsOutlinePointCount(int)
-  nameWithType.vb: Sprite.GetPhysicsOutlinePointCount(Integer)
+  fullName: UnityEngine.Sprite.GetPhysicsShapePointCount(int)
+  fullName.vb: UnityEngine.Sprite.GetPhysicsShapePointCount(Integer)
+  nameWithType: Sprite.GetPhysicsShapePointCount(int)
+  nameWithType.vb: Sprite.GetPhysicsShapePointCount(Integer)
 - uid: UnityEngine.Sprite.GetScriptableObjects(UnityEngine.ScriptableObject[])
   name: GetScriptableObjects(ScriptableObject[])
   name.vb: GetScriptableObjects(ScriptableObject())
@@ -473341,16 +471691,16 @@ references:
   fullName.vb: UnityEngine.Sprite.OverrideGeometry(UnityEngine.Vector2(), UShort())
   nameWithType: Sprite.OverrideGeometry(Vector2[], ushort[])
   nameWithType.vb: Sprite.OverrideGeometry(Vector2(), UShort())
-- uid: UnityEngine.Sprite.OverridePhysicsOutline(System.Collections.Generic.IList{UnityEngine.Vector2[]})
-  name: OverridePhysicsOutline(IList<Vector2[]>)
-  name.vb: OverridePhysicsOutline(IList(Of Vector2()))
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.OverridePhysicsOutline.html
-  commentId: M:UnityEngine.Sprite.OverridePhysicsOutline(System.Collections.Generic.IList{UnityEngine.Vector2[]})
+- uid: UnityEngine.Sprite.OverridePhysicsShape(System.Collections.Generic.IList{UnityEngine.Vector2[]})
+  name: OverridePhysicsShape(IList<Vector2[]>)
+  name.vb: OverridePhysicsShape(IList(Of Vector2()))
+  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Sprite.OverridePhysicsShape.html
+  commentId: M:UnityEngine.Sprite.OverridePhysicsShape(System.Collections.Generic.IList{UnityEngine.Vector2[]})
   isSpec: 
-  fullName: UnityEngine.Sprite.OverridePhysicsOutline(System.Collections.Generic.IList<UnityEngine.Vector2[]>)
-  fullName.vb: UnityEngine.Sprite.OverridePhysicsOutline(System.Collections.Generic.IList(Of UnityEngine.Vector2()))
-  nameWithType: Sprite.OverridePhysicsOutline(IList<Vector2[]>)
-  nameWithType.vb: Sprite.OverridePhysicsOutline(IList(Of Vector2()))
+  fullName: UnityEngine.Sprite.OverridePhysicsShape(System.Collections.Generic.IList<UnityEngine.Vector2[]>)
+  fullName.vb: UnityEngine.Sprite.OverridePhysicsShape(System.Collections.Generic.IList(Of UnityEngine.Vector2()))
+  nameWithType: Sprite.OverridePhysicsShape(IList<Vector2[]>)
+  nameWithType.vb: Sprite.OverridePhysicsShape(IList(Of Vector2()))
 - uid: UnityEngine.Sprite.RemoveScriptableObjectAt(System.UInt32)
   name: RemoveScriptableObjectAt(uint)
   name.vb: RemoveScriptableObjectAt(UInteger)
@@ -482160,16 +480510,6 @@ references:
   fullName: UnityEngine.TextCore.LowLevel.FontEngineError.Invalid_File_Structure
   fullName.vb: 
   nameWithType: FontEngineError.Invalid_File_Structure
-  nameWithType.vb: 
-- uid: UnityEngine.TextCore.LowLevel.FontEngineError.Invalid_FontFaceHandle
-  name: Invalid_FontFaceHandle
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TextCore.LowLevel.FontEngineError.Invalid_FontFaceHandle.html
-  commentId: F:UnityEngine.TextCore.LowLevel.FontEngineError.Invalid_FontFaceHandle
-  isSpec: 
-  fullName: UnityEngine.TextCore.LowLevel.FontEngineError.Invalid_FontFaceHandle
-  fullName.vb: 
-  nameWithType: FontEngineError.Invalid_FontFaceHandle
   nameWithType.vb: 
 - uid: UnityEngine.TextCore.LowLevel.FontEngineError.Invalid_Glyph_Index
   name: Invalid_Glyph_Index
@@ -494281,16 +492621,6 @@ references:
   fullName.vb: UnityEngine.TransformHandle.GetPositionAndRotation(UnityEngine.Vector3, UnityEngine.Quaternion)
   nameWithType: TransformHandle.GetPositionAndRotation(out Vector3, out Quaternion)
   nameWithType.vb: TransformHandle.GetPositionAndRotation(Vector3, Quaternion)
-- uid: UnityEngine.TransformHandle.GetSubhierarchyEnumerator
-  name: GetSubhierarchyEnumerator()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.GetSubhierarchyEnumerator.html
-  commentId: M:UnityEngine.TransformHandle.GetSubhierarchyEnumerator
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.GetSubhierarchyEnumerator()
-  fullName.vb: 
-  nameWithType: TransformHandle.GetSubhierarchyEnumerator()
-  nameWithType.vb: 
 - uid: UnityEngine.TransformHandle.HasParent
   name: HasParent()
   name.vb: 
@@ -494600,96 +492930,6 @@ references:
   fullName: UnityEngine.TransformHandle.SetPositionAndRotation(UnityEngine.Vector3, UnityEngine.Quaternion)
   fullName.vb: 
   nameWithType: TransformHandle.SetPositionAndRotation(Vector3, Quaternion)
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.Subhierarchy
-  name: Subhierarchy
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.Subhierarchy.html
-  commentId: P:UnityEngine.TransformHandle.Subhierarchy
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.Subhierarchy
-  fullName.vb: 
-  nameWithType: TransformHandle.Subhierarchy
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerable
-  name: TransformHandle.SubhierarchyEnumerable
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerable.html
-  commentId: T:UnityEngine.TransformHandle.SubhierarchyEnumerable
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerable
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerable
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerable.#ctor(UnityEngine.TransformHandle)
-  name: SubhierarchyEnumerable(TransformHandle)
-  name.vb: New(TransformHandle)
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerable-ctor.html
-  commentId: M:UnityEngine.TransformHandle.SubhierarchyEnumerable.#ctor(UnityEngine.TransformHandle)
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerable.SubhierarchyEnumerable(UnityEngine.TransformHandle)
-  fullName.vb: UnityEngine.TransformHandle.SubhierarchyEnumerable.New(UnityEngine.TransformHandle)
-  nameWithType: TransformHandle.SubhierarchyEnumerable.SubhierarchyEnumerable(TransformHandle)
-  nameWithType.vb: TransformHandle.SubhierarchyEnumerable.New(TransformHandle)
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerable.GetEnumerator
-  name: GetEnumerator()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerable.GetEnumerator.html
-  commentId: M:UnityEngine.TransformHandle.SubhierarchyEnumerable.GetEnumerator
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerable.GetEnumerator()
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerable.GetEnumerator()
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerator
-  name: TransformHandle.SubhierarchyEnumerator
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerator.html
-  commentId: T:UnityEngine.TransformHandle.SubhierarchyEnumerator
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerator
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerator
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerator.Current
-  name: Current
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerator.Current.html
-  commentId: P:UnityEngine.TransformHandle.SubhierarchyEnumerator.Current
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerator.Current
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerator.Current
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerator.Dispose
-  name: Dispose()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerator.Dispose.html
-  commentId: M:UnityEngine.TransformHandle.SubhierarchyEnumerator.Dispose
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerator.Dispose()
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerator.Dispose()
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerator.MoveNext
-  name: MoveNext()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerator.MoveNext.html
-  commentId: M:UnityEngine.TransformHandle.SubhierarchyEnumerator.MoveNext
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerator.MoveNext()
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerator.MoveNext()
-  nameWithType.vb: 
-- uid: UnityEngine.TransformHandle.SubhierarchyEnumerator.Reset
-  name: Reset()
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/TransformHandle.SubhierarchyEnumerator.Reset.html
-  commentId: M:UnityEngine.TransformHandle.SubhierarchyEnumerator.Reset
-  isSpec: 
-  fullName: UnityEngine.TransformHandle.SubhierarchyEnumerator.Reset()
-  fullName.vb: 
-  nameWithType: TransformHandle.SubhierarchyEnumerator.Reset()
   nameWithType.vb: 
 - uid: UnityEngine.TransformHandle.TransformDirection(System.Single,System.Single,System.Single)
   name: TransformDirection(float, float, float)
@@ -536970,46 +535210,6 @@ references:
   fullName: UnityEngine.UIElements.VisualElementAssetReferenceTable.root
   fullName.vb: 
   nameWithType: VisualElementAssetReferenceTable.root
-  nameWithType.vb: 
-- uid: UnityEngine.UIElements.VisualElementCaptureExtensions
-  name: VisualElementCaptureExtensions
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.VisualElementCaptureExtensions.html
-  commentId: T:UnityEngine.UIElements.VisualElementCaptureExtensions
-  isSpec: 
-  fullName: UnityEngine.UIElements.VisualElementCaptureExtensions
-  fullName.vb: 
-  nameWithType: VisualElementCaptureExtensions
-  nameWithType.vb: 
-- uid: UnityEngine.UIElements.VisualElementCaptureExtensions.CaptureIntoRenderTexture(UnityEngine.UIElements.VisualElement,UnityEngine.RenderTexture)
-  name: CaptureIntoRenderTexture(VisualElement, RenderTexture)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.VisualElementCaptureExtensions.CaptureIntoRenderTexture.html
-  commentId: M:UnityEngine.UIElements.VisualElementCaptureExtensions.CaptureIntoRenderTexture(UnityEngine.UIElements.VisualElement,UnityEngine.RenderTexture)
-  isSpec: 
-  fullName: UnityEngine.UIElements.VisualElementCaptureExtensions.CaptureIntoRenderTexture(UnityEngine.UIElements.VisualElement, UnityEngine.RenderTexture)
-  fullName.vb: 
-  nameWithType: VisualElementCaptureExtensions.CaptureIntoRenderTexture(VisualElement, RenderTexture)
-  nameWithType.vb: 
-- uid: UnityEngine.UIElements.VisualElementCaptureExtensions.CaptureToRenderTexture(UnityEngine.UIElements.VisualElement)
-  name: CaptureToRenderTexture(VisualElement)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.VisualElementCaptureExtensions.CaptureToRenderTexture.html
-  commentId: M:UnityEngine.UIElements.VisualElementCaptureExtensions.CaptureToRenderTexture(UnityEngine.UIElements.VisualElement)
-  isSpec: 
-  fullName: UnityEngine.UIElements.VisualElementCaptureExtensions.CaptureToRenderTexture(UnityEngine.UIElements.VisualElement)
-  fullName.vb: 
-  nameWithType: VisualElementCaptureExtensions.CaptureToRenderTexture(VisualElement)
-  nameWithType.vb: 
-- uid: UnityEngine.UIElements.VisualElementCaptureExtensions.TryCaptureIntoRenderTexture(UnityEngine.UIElements.VisualElement,UnityEngine.RenderTexture)
-  name: TryCaptureIntoRenderTexture(VisualElement, RenderTexture)
-  name.vb: 
-  href: https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.VisualElementCaptureExtensions.TryCaptureIntoRenderTexture.html
-  commentId: M:UnityEngine.UIElements.VisualElementCaptureExtensions.TryCaptureIntoRenderTexture(UnityEngine.UIElements.VisualElement,UnityEngine.RenderTexture)
-  isSpec: 
-  fullName: UnityEngine.UIElements.VisualElementCaptureExtensions.TryCaptureIntoRenderTexture(UnityEngine.UIElements.VisualElement, UnityEngine.RenderTexture)
-  fullName.vb: 
-  nameWithType: VisualElementCaptureExtensions.TryCaptureIntoRenderTexture(VisualElement, RenderTexture)
   nameWithType.vb: 
 - uid: UnityEngine.UIElements.VisualElementClearOptions
   name: VisualElementClearOptions
