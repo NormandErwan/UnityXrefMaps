@@ -1,10 +1,6 @@
-using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Logging.Testing;
@@ -67,7 +63,8 @@ namespace UnityXrefMaps.Tests
         {
             Assert.SkipUnless(OperatingSystem.IsLinux(), "Relies on sleep.");
 
-            using Process process = Process.Start(new ProcessStartInfo("sleep", "30") { UseShellExecute = false })!;
+            using Process process = Process.Start(new ProcessStartInfo("sleep", "30") { UseShellExecute = false })
+                ?? throw new InvalidOperationException("sleep did not start");
             var logger = new FakeLogger();
             var killException = new Win32Exception(1, "Operation not permitted");
 
@@ -92,7 +89,8 @@ namespace UnityXrefMaps.Tests
         {
             Assert.SkipUnless(OperatingSystem.IsLinux(), "Relies on sleep.");
 
-            using Process process = Process.Start(new ProcessStartInfo("sleep", "30") { UseShellExecute = false })!;
+            using Process process = Process.Start(new ProcessStartInfo("sleep", "30") { UseShellExecute = false })
+                ?? throw new InvalidOperationException("sleep did not start");
             var logger = new FakeLogger();
 
             try

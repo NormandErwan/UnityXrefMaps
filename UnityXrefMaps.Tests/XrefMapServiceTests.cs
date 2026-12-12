@@ -1,5 +1,3 @@
-using System.IO;
-using System.Threading.Tasks;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace UnityXrefMaps.Tests
@@ -30,7 +28,8 @@ references:
         {
             XrefMap xrefMap = await LoadAsync(MultidimensionalArrayXrefMap);
 
-            XrefMapReference reference = Assert.Single(xrefMap.References!);
+            Assert.NotNull(xrefMap.References);
+            XrefMapReference reference = Assert.Single(xrefMap.References);
             Assert.Equal("UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.Uid);
             Assert.Equal("M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.CommentId);
         }
@@ -47,7 +46,8 @@ references:
                 await xrefMapService.Save(filePath, xrefMap, TestContext.Current.CancellationToken);
                 XrefMap savedXrefMap = await xrefMapService.Load(filePath, TestContext.Current.CancellationToken);
 
-                XrefMapReference reference = Assert.Single(savedXrefMap.References!);
+                Assert.NotNull(savedXrefMap.References);
+                XrefMapReference reference = Assert.Single(savedXrefMap.References);
                 Assert.Equal("UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.Uid);
                 Assert.Equal("M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", reference.CommentId);
             }
@@ -74,7 +74,8 @@ references:
 
             XrefMap xrefMap = await LoadAsync(xrefMapText);
 
-            Assert.Equal(href, Assert.Single(xrefMap.References!).Href);
+            Assert.NotNull(xrefMap.References);
+            Assert.Equal(href, Assert.Single(xrefMap.References).Href);
         }
 
         private static async Task<XrefMap> LoadAsync(string xrefMapText)

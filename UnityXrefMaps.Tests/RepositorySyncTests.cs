@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using System.Runtime.Versioning;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;

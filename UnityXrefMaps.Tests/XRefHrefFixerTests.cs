@@ -1,5 +1,3 @@
-using System;
-
 namespace UnityXrefMaps.Tests
 {
     public class XRefHrefFixerTests
@@ -137,7 +135,7 @@ namespace UnityXrefMaps.Tests
                 CommentId = commentId,
             };
 
-            Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
+            Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], true));
         }
 
         [Theory]
@@ -154,7 +152,7 @@ namespace UnityXrefMaps.Tests
                 CommentId = commentId,
             };
 
-            string href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, Array.Empty<string>(), true);
+            string href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, [], true);
 
             Assert.Equal(expected, href);
         }
@@ -180,7 +178,7 @@ namespace UnityXrefMaps.Tests
                 CommentId = commentId,
             };
 
-            Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, Array.Empty<string>(), true));
+            Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], true));
         }
     }
 }
