@@ -220,9 +220,25 @@ internal sealed class BuildCommand : RootCommand
 
                 await Utils.CopyFile(generatedXrefMapPath, xrefMapPath, cancellationToken);
 
-                XrefMap xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
+                XrefMap xrefMap;
 
-                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
+                try
+                {
+                    xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
+                }
+                catch (InvalidDataException e)
+                {
+                    result = false;
+
+                    if (logger.IsEnabled(LogLevel.Error))
+                    {
+                        logger.LogError("Error: {Reason} (Unity '{RepositoryTag}')", e.Message, repositoryTag);
+                    }
+
+                    continue;
+                }
+
+                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References, trimNamespaces ?? [], isPackage)];
 
                 await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
             }

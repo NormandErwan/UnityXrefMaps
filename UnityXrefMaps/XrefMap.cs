@@ -11,5 +11,5 @@ public sealed class XrefMap
     public bool Sorted { get; set; }
 
     [YamlMember(Alias = "references")]
-    public XrefMapReference[]? References { get; set; }
+    public XrefMapReference[] References { get; set; } = [];
 }

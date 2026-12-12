@@ -78,6 +78,30 @@ references:
         Assert.Equal(href, Assert.Single(xrefMap.References).Href);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("### YamlMime:XRefMap\n")]
+    [InlineData("### YamlMime:XRefMap\nsorted: true\n")]
+    [InlineData("### YamlMime:XRefMap\nsorted: true\nreferences: []\n")]
+    public async Task Load_NoReferences_ThrowsNamingTheFile(string xrefMapText)
+    {
+        string filePath = Path.GetTempFileName();
+
+        try
+        {
+            await File.WriteAllTextAsync(filePath, xrefMapText, TestContext.Current.CancellationToken);
+
+            InvalidDataException exception = await Assert.ThrowsAsync<InvalidDataException>(
+                () => new XrefMapService(NullLogger<XrefMapService>.Instance).Load(filePath, TestContext.Current.CancellationToken));
+
+            Assert.Contains(filePath, exception.Message, StringComparison.Ordinal);
+        }
+        finally
+        {
+            File.Delete(filePath);
+        }
+    }
+
     private static async Task<XrefMap> LoadAsync(string xrefMapText)
     {
         string filePath = Path.GetTempFileName();
