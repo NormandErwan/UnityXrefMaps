@@ -1,0 +1,6 @@
+# Formatting-only commits, skipped by `git blame` (GitHub reads this file;
+# locally: git config blame.ignoreRevsFile .git-blame-ignore-revs).
+# A SHA here must be the one on main: merge its PR with a merge commit, or update the SHA.
+
+# refactor: use file-scoped namespaces everywhere
+2da284bf21a372157ba9d4892216aaf945540cda
