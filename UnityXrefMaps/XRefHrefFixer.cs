@@ -73,13 +73,13 @@ internal static partial class XRefHrefFixer
         string href;
 
         // Namespaces point to documentation index
-        if (type.Equals("N"))
+        if (type == "N")
         {
             href = "index";
         }
         else
         {
-            href = type.Equals("M") ? ReplaceOperatorName(uid) : uid;
+            href = type == "M" ? ReplaceOperatorName(uid) : uid;
 
             foreach (string hrefNamespaceToTrim in hrefNamespacesToTrim)
             {
@@ -98,7 +98,7 @@ internal static partial class XRefHrefFixer
             href = MethodHrefRegex().Replace(href, string.Empty);
 
             // Fix href of properties
-            if (type.Equals("F") || type.Equals("M") || type.Equals("P"))
+            if (type is "F" or "M" or "P")
             {
                 href = PropertyHrefRegex().Replace(href, "-$1");
             }
