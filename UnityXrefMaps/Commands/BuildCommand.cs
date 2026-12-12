@@ -84,38 +84,38 @@ internal sealed class BuildCommand : RootCommand
 
             XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
 
-            string? repositoryUrl = parseResult.GetValue(repositoryUrlOption);
-            string? repositoryBranch = parseResult.GetValue(repositoryBranchOption);
-            string? repositoryPath = parseResult.GetValue(repositoryPathOption);
+            string repositoryUrl = parseResult.GetRequiredValue(repositoryUrlOption);
+            string repositoryBranch = parseResult.GetRequiredValue(repositoryBranchOption);
+            string repositoryPath = parseResult.GetRequiredValue(repositoryPathOption);
             string[]? repositoryTags = parseResult.GetValue(repositoryTagsOption);
-            string? apiUrl = parseResult.GetValue(apiUrlOption);
-            string? docFxFilePath = parseResult.GetValue(docFxConfigurationFilePathOption);
+            string apiUrl = parseResult.GetRequiredValue(apiUrlOption);
+            string docFxFilePath = parseResult.GetRequiredValue(docFxConfigurationFilePathOption);
             string? docFxAdditionalArguments = parseResult.GetValue(docFxAdditionalArgumentsOption);
-            string? xrefMapsPath = parseResult.GetValue(xrefMapsPathOption);
+            string xrefMapsPath = parseResult.GetRequiredValue(xrefMapsPathOption);
             string[]? trimNamespaces = parseResult.GetValue(trimNamespacesOption);
-            string? packageRegex = parseResult.GetValue(packageRegexOption);
+            string packageRegex = parseResult.GetRequiredValue(packageRegexOption);
 
-            bool isPackage = Regex.IsMatch(apiUrl!, packageRegex!);
+            bool isPackage = Regex.IsMatch(apiUrl, packageRegex);
 
-            using Stream docFxStream = File.OpenRead(docFxFilePath!);
+            using Stream docFxStream = File.OpenRead(docFxFilePath);
 
             DocFxConfiguration? docFxConfiguration = await JsonSerializer.DeserializeAsync(docFxStream, DocFxJsonSerializerContext.Default.DocFxConfiguration, cancellationToken: cancellationToken);
 
             string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath)!;
 
             string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxConfiguration!.Build!.Destination!);
-            string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName!);
+            string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
 
             ILogger logger = loggerFactory.CreateLogger<BuildCommand>();
 
             if (logger.IsEnabled(LogLevel.Information))
             {
-                logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(repositoryPath!));
+                logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(repositoryPath));
             }
 
-            using Repository repository = Git.GetSyncRepository(repositoryUrl!, repositoryPath!, repositoryBranch!, logger);
+            using Repository repository = Git.GetSyncRepository(repositoryUrl, repositoryPath, repositoryBranch, logger);
 
-            string docFxArguments = docFxFilePath!;
+            string docFxArguments = docFxFilePath;
 
             if (!string.IsNullOrEmpty(docFxAdditionalArguments))
             {
@@ -148,7 +148,7 @@ internal sealed class BuildCommand : RootCommand
 
                 repository.HardReset(repositoryTag, logger);
 
-                string xrefMapPath = string.Format(xrefMapsPath!, repositoryTag); // ./<version>/xrefmap.yml
+                string xrefMapPath = string.Format(xrefMapsPath, repositoryTag); // ./<version>/xrefmap.yml
 
                 if (logger.IsEnabled(LogLevel.Information))
                 {
@@ -213,7 +213,7 @@ internal sealed class BuildCommand : RootCommand
 
                 XrefMap xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
 
-                xrefMap.References = [.. xrefMapService.Process(string.Format(apiUrl!, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
+                xrefMap.References = [.. xrefMapService.Process(string.Format(apiUrl, shortVersion), xrefMap.References!, trimNamespaces ?? [], isPackage)];
 
                 await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
             }

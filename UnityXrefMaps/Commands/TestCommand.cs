@@ -38,10 +38,10 @@ internal sealed class TestCommand : Command
 
             ILogger logger = loggerFactory.CreateLogger<TestCommand>();
 
-            string? xrefPath = parseResult.GetValue(xrefPathOption);
+            string xrefPath = parseResult.GetRequiredValue(xrefPathOption);
             int maxAttempts = parseResult.GetValue(maxAttemptsOption);
 
-            XrefMap xrefMap = await xrefMapService.Load(xrefPath!, cancellationToken);
+            XrefMap xrefMap = await xrefMapService.Load(xrefPath, cancellationToken);
 
             foreach (XrefMapReference reference in xrefMap.References!)
             {
