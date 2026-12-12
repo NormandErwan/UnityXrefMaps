@@ -130,9 +130,13 @@ internal static class Utils
     /// </summary>
     /// <param name="uri">The URI to request.</param>
     /// <param name="maxAttempts">The maximum number of requests sent when the server answers 429 or 503.</param>
-    /// <param name="httpClient">The client sending the requests, <see cref="s_httpClient"/> when <c>null</c>.</param>
     /// <returns><c>true</c> if the response status code is in the range 200-299.</returns>
-    public static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default, HttpClient? httpClient = null)
+    public static Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default)
+        => TestUriExists(uri, maxAttempts, logger, s_httpClient, cancellationToken);
+
+    /// <inheritdoc cref="TestUriExists(string?, int, ILogger, CancellationToken)"/>
+    /// <param name="httpClient">The client sending the requests; tests pass one that fakes the server.</param>
+    internal static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, HttpClient httpClient, CancellationToken cancellationToken = default)
     {
         if (!IsHttpUri(uri))
         {
@@ -140,8 +144,6 @@ internal static class Utils
 
             return false;
         }
-
-        httpClient ??= s_httpClient;
 
         try
         {
