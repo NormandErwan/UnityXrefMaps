@@ -5,7 +5,7 @@ using UnityXrefMaps.Commands;
 
 ILoggerFactory factory = LoggerFactory.Create(builder =>
 {
-    Logging.AddConsole(builder, Environment.GetEnvironmentVariable(Logging.GitHubActionsVariable));
+    ConsoleLogging.AddConsole(builder, Environment.GetEnvironmentVariable(ConsoleLogging.GitHubActionsVariable));
 });
 
 RootCommand rootCommand = new BuildCommand(factory);

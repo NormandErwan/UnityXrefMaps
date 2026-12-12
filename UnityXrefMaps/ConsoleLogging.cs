@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging.Console;
 
 namespace UnityXrefMaps;
 
-internal static class Logging
+internal static class ConsoleLogging
 {
     /// <summary>
     /// Environment variable that GitHub Actions sets to <c>true</c> on its runners.

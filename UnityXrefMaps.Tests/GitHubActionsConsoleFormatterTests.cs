@@ -45,7 +45,7 @@ public class GitHubActionsConsoleFormatterTests
     public void AddConsole_GitHubActionsVariable_SelectsFormatter(string? gitHubActions, string? expectedFormatterName)
     {
         using ServiceProvider serviceProvider = new ServiceCollection()
-            .AddLogging(builder => Logging.AddConsole(builder, gitHubActions))
+            .AddLogging(builder => ConsoleLogging.AddConsole(builder, gitHubActions))
             .BuildServiceProvider();
 
         ConsoleLoggerOptions options = serviceProvider.GetRequiredService<IOptions<ConsoleLoggerOptions>>().Value;
