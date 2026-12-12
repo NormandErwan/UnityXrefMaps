@@ -102,12 +102,20 @@ internal sealed class BuildCommand : RootCommand
 
             DocFxConfiguration? docFxConfiguration = await JsonSerializer.DeserializeAsync(docFxStream, DocFxJsonSerializerContext.Default.DocFxConfiguration, cancellationToken: cancellationToken);
 
-            string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath)!;
-
-            string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxConfiguration!.Build!.Destination!);
-            string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
-
             ILogger logger = loggerFactory.CreateLogger<BuildCommand>();
+
+            if (docFxConfiguration?.Build?.Destination is not string docFxDestination)
+            {
+                logger.LogError("Error: '{DocFxFilePath}' has no build.dest, the folder where DocFX writes the xref map", docFxFilePath);
+
+                return 1;
+            }
+
+            // Null only for a root path, which File.OpenRead above rejects.
+            string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath) ?? string.Empty;
+
+            string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxDestination);
+            string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
 
             if (logger.IsEnabled(LogLevel.Information))
             {
