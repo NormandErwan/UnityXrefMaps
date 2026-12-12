@@ -218,13 +218,12 @@ internal sealed class BuildCommand : RootCommand
                     logger.LogInformation("Fixing hrefs in '{XrefMapFilePath}'", Path.GetFullPath(xrefMapPath));
                 }
 
-                await Utils.CopyFile(generatedXrefMapPath, xrefMapPath, cancellationToken);
-
                 XrefMap xrefMap;
 
+                // Loaded before the copy: a map without references must not reach the published folder.
                 try
                 {
-                    xrefMap = await xrefMapService.Load(xrefMapPath, cancellationToken);
+                    xrefMap = await xrefMapService.Load(generatedXrefMapPath, cancellationToken);
                 }
                 catch (InvalidDataException e)
                 {
@@ -237,6 +236,8 @@ internal sealed class BuildCommand : RootCommand
 
                     continue;
                 }
+
+                await Utils.CopyFile(generatedXrefMapPath, xrefMapPath, cancellationToken);
 
                 xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References, trimNamespaces ?? [], isPackage)];
 
