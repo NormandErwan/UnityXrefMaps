@@ -79,6 +79,24 @@ public sealed class VersionsCommandTests : IDisposable
     }
 
     [Fact]
+    public async Task Versions_PackageRegexMatchesApiUrlWithoutPackageName_IgnoresTheEditorDates()
+    {
+        InitRepository("1.7.0");
+
+        string endOfSupportPath = WriteEndOfSupport("""{ "editor": { "1.7": "2000-01-01" } }""");
+
+        (int exitCode, string output, _) = await Invoke([
+            "versions",
+            "--repositoryPath", _path,
+            "--apiUrl", "https://example.com/inputsystem/{0}/api/",
+            "--packageRegex", "https://example.com/",
+            "--endOfSupportFilePath", endOfSupportPath]);
+
+        Assert.Equal(0, exitCode);
+        Assert.Equal("""[{"ShortVersion":"1.7","Raw":"1.7.0"}]""", output.Trim());
+    }
+
+    [Fact]
     public async Task Versions_InvalidEndOfSupportFile_FailsWithErrorAndPrintsNothing()
     {
         InitRepository("6000.0.1f1");

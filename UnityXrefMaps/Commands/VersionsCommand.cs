@@ -1,6 +1,7 @@
 using System.CommandLine;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
 using LogLevel = Microsoft.Extensions.Logging.LogLevel;
@@ -29,16 +30,23 @@ internal sealed class VersionsCommand : Command
                 "any other URL the Unity editor's.",
             DefaultValueFactory = _ => Constants.DefaultUnityApiUrl
         };
+        Option<string> packageRegexOption = new("--packageRegex")
+        {
+            Description = "The --packageRegex given to the build command: an --apiUrl it matches documents a package.",
+            DefaultValueFactory = _ => Constants.DefaultPackageRegex
+        };
         Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create();
 
         Options.Add(repositoryPathOption);
         Options.Add(apiUrlOption);
+        Options.Add(packageRegexOption);
         Options.Add(endOfSupportFilePathOption);
 
         SetAction(parseResult =>
         {
             string repositoryPath = parseResult.GetRequiredValue(repositoryPathOption);
             string apiUrl = parseResult.GetRequiredValue(apiUrlOption);
+            bool isPackage = Regex.IsMatch(apiUrl, parseResult.GetRequiredValue(packageRegexOption));
             string? endOfSupportFilePath = parseResult.GetValue(endOfSupportFilePathOption);
 
             ILogger logger = loggerFactory.CreateLogger<VersionsCommand>();
@@ -63,7 +71,7 @@ internal sealed class VersionsCommand : Command
             DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
 
             // The skipped versions are not logged: the console logger writes to the standard output, which holds the JSON.
-            UnityVersion[] versions = [.. repository.GetLatestVersions().Where(version => endOfSupport.IsSupported(version, apiUrl, today))];
+            UnityVersion[] versions = [.. repository.GetLatestVersions().Where(version => endOfSupport.IsSupported(version, apiUrl, isPackage, today))];
 
             parseResult.InvocationConfiguration.Output.WriteLine(JsonSerializer.Serialize(versions, VersionsJsonSerializerContext.Default.UnityVersionArray));
 

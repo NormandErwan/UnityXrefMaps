@@ -64,25 +64,32 @@ internal sealed partial class EndOfSupport
     /// support date, or it has none.
     /// </summary>
     /// <param name="version">The version, as given by <see cref="RepositoryExtensions.GetLatestVersions"/>.</param>
-    /// <param name="apiUrl">The documentation URL of the build: a package URL (<c>…/com.unity.inputsystem@{0}/…</c>)
-    /// selects the dates of that package, any other URL the Unity editor dates.</param>
+    /// <param name="apiUrl">The documentation URL of the build. For a package, the path segment before <c>@</c> names it
+    /// (<c>…/com.unity.inputsystem@{0}/…</c>).</param>
+    /// <param name="isPackage">Whether <paramref name="apiUrl"/> documents a package, as the build's
+    /// <c>--packageRegex</c> tells: a package uses its own dates, never the Unity editor ones.</param>
     /// <param name="today">The date to compare the end of support date with.</param>
-    public bool IsSupported(UnityVersion version, string apiUrl, DateOnly today)
+    public bool IsSupported(UnityVersion version, string apiUrl, bool isPackage, DateOnly today)
     {
-        Dictionary<string, DateOnly>? dates = GetDates(apiUrl);
+        Dictionary<string, DateOnly>? dates = GetDates(apiUrl, isPackage);
 
         return dates is null || !dates.TryGetValue(version.ShortVersion, out DateOnly endOfSupport) || today < endOfSupport;
     }
 
     /// <summary>
-    /// Returns the dates of the package <paramref name="apiUrl"/> documents, or the Unity editor dates when it
-    /// documents no package. <c>null</c> for a package absent from the file.
+    /// Returns the Unity editor dates, or the dates of the package <paramref name="apiUrl"/> documents. <c>null</c> for
+    /// a package absent from the file, or whose name <paramref name="apiUrl"/> does not give.
     /// </summary>
-    private Dictionary<string, DateOnly>? GetDates(string apiUrl)
+    private Dictionary<string, DateOnly>? GetDates(string apiUrl, bool isPackage)
     {
+        if (!isPackage)
+        {
+            return Editor;
+        }
+
         Match packageMatch = PackageNameRegex().Match(apiUrl);
 
-        return packageMatch.Success ? Packages.GetValueOrDefault(packageMatch.Groups["name"].Value) : Editor;
+        return packageMatch.Success ? Packages.GetValueOrDefault(packageMatch.Groups["name"].Value) : null;
     }
 
     // The path segment before '@' names the package: https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/

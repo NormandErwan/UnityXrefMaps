@@ -23,7 +23,7 @@ public sealed class EndOfSupportTests
     [InlineData("7000.0", true)] // No date.
     public void IsSupported_EditorApiUrl_ComparesTheEditorDateWithToday(string shortVersion, bool expected)
     {
-        Assert.Equal(expected, EndOfSupport.IsSupported(new UnityVersion(shortVersion, $"{shortVersion}.0f1"), Constants.DefaultUnityApiUrl, Today));
+        Assert.Equal(expected, EndOfSupport.IsSupported(new UnityVersion(shortVersion, $"{shortVersion}.0f1"), Constants.DefaultUnityApiUrl, isPackage: false, Today));
     }
 
     [Theory]
@@ -32,13 +32,20 @@ public sealed class EndOfSupportTests
     [InlineData("6000.0", true)] // An editor date does not apply to a package.
     public void IsSupported_PackageApiUrl_UsesThePackageDates(string shortVersion, bool expected)
     {
-        Assert.Equal(expected, EndOfSupport.IsSupported(new UnityVersion(shortVersion, $"{shortVersion}.0"), InputSystemApiUrl, Today));
+        Assert.Equal(expected, EndOfSupport.IsSupported(new UnityVersion(shortVersion, $"{shortVersion}.0"), InputSystemApiUrl, isPackage: true, Today));
     }
 
     [Fact]
     public void IsSupported_PackageAbsentFromTheFile_IsTrue()
     {
-        Assert.True(EndOfSupport.IsSupported(new UnityVersion("6000.0", "6000.0.1"), "https://docs.unity3d.com/Packages/com.unity.textmeshpro@{0}/api/", Today));
+        Assert.True(EndOfSupport.IsSupported(new UnityVersion("6000.0", "6000.0.1"), "https://docs.unity3d.com/Packages/com.unity.textmeshpro@{0}/api/", isPackage: true, Today));
+    }
+
+    [Fact]
+    public void IsSupported_PackageApiUrlWithoutName_IgnoresTheEditorDates()
+    {
+        // 6000.0 has an editor date, but a package version 6000.0 is not the editor's.
+        Assert.True(EndOfSupport.IsSupported(new UnityVersion("6000.0", "6000.0.1"), "https://example.com/inputsystem/{0}/api/", isPackage: true, Today));
     }
 
     [Fact]
@@ -46,7 +53,7 @@ public sealed class EndOfSupportTests
     {
         EndOfSupport endOfSupport = Load("""{ "editor": { "1.7": "2025-01-01" } }""");
 
-        Assert.True(endOfSupport.IsSupported(new UnityVersion("1.7", "1.7.0"), InputSystemApiUrl, Today));
+        Assert.True(endOfSupport.IsSupported(new UnityVersion("1.7", "1.7.0"), InputSystemApiUrl, isPackage: true, Today));
     }
 
     [Fact]
@@ -54,8 +61,8 @@ public sealed class EndOfSupportTests
     {
         EndOfSupport endOfSupport = Load("""{ "editor": null, "packages": null }""");
 
-        Assert.True(endOfSupport.IsSupported(new UnityVersion("6000.0", "6000.0.1f1"), Constants.DefaultUnityApiUrl, Today));
-        Assert.True(endOfSupport.IsSupported(new UnityVersion("1.7", "1.7.0"), InputSystemApiUrl, Today));
+        Assert.True(endOfSupport.IsSupported(new UnityVersion("6000.0", "6000.0.1f1"), Constants.DefaultUnityApiUrl, isPackage: false, Today));
+        Assert.True(endOfSupport.IsSupported(new UnityVersion("1.7", "1.7.0"), InputSystemApiUrl, isPackage: true, Today));
     }
 
     [Fact]
@@ -67,7 +74,7 @@ public sealed class EndOfSupportTests
     [Fact]
     public void LoadDefault_ShippedFile_HasEditorDates()
     {
-        Assert.False(EndOfSupport.LoadDefault().IsSupported(new UnityVersion("2017.1", "2017.1.0f3"), Constants.DefaultUnityApiUrl, Today));
+        Assert.False(EndOfSupport.LoadDefault().IsSupported(new UnityVersion("2017.1", "2017.1.0f3"), Constants.DefaultUnityApiUrl, isPackage: false, Today));
     }
 
     private static EndOfSupport Load(string json)

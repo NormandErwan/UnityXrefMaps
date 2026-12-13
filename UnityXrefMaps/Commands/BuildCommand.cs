@@ -148,7 +148,7 @@ internal sealed class BuildCommand : RootCommand
             // endOfSupport is loaded only when no tag is given.
             string[] tagsToBuild = endOfSupport is null
                 ? repositoryTags ?? []
-                : GetSupportedTags(repository, endOfSupport, apiUrl, logger);
+                : GetSupportedTags(repository, endOfSupport, apiUrl, isPackage, logger);
 
             foreach (string repositoryTag in tagsToBuild)
             {
@@ -266,14 +266,14 @@ internal sealed class BuildCommand : RootCommand
     /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="repository"/> that is still
     /// supported, and logs the skipped versions.
     /// </summary>
-    private static string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport, string apiUrl, ILogger logger)
+    private static string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport, string apiUrl, bool isPackage, ILogger logger)
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
         List<string> supportedTags = [];
 
         foreach (UnityVersion version in repository.GetLatestVersions())
         {
-            if (endOfSupport.IsSupported(version, apiUrl, today))
+            if (endOfSupport.IsSupported(version, apiUrl, isPackage, today))
             {
                 supportedTags.Add(version.Raw);
             }

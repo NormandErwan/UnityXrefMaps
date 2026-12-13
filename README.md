@@ -92,8 +92,8 @@ unityXrefMaps \
 
 Without `--repositoryTags`, the build generates a map for the newest tag of each supported `major.minor` version. The
 `versions` command prints these tags as JSON for an already cloned repository, without fetching or resetting it. Tags
-without a `major.minor.patch` version are ignored. Give it the build's `--apiUrl` for a package, so that it skips the
-same versions.
+without a `major.minor.patch` version are ignored. Give it the build's `--apiUrl` and `--packageRegex` for a package, so
+that it skips the same versions.
 
 Example:
 
@@ -117,7 +117,8 @@ Both commands skip a version from its end of support date on. The dates come fro
 ```
 
 - `editor`: the Unity editor dates, by `major.minor` version.
-- `packages`: the dates of each package, by the package name in `--apiUrl`, then by `major.minor` version.
+- `packages`: the dates of each package, by `major.minor` version. A package is named by the path segment before `@`
+  in `--apiUrl` (`com.unity.inputsystem`); a package without one keeps every version.
 - A version, or a package, absent from the file is kept.
 
 In this repository, a monthly workflow updates the `editor` dates from [endoflife.date](https://endoflife.date/unity)
