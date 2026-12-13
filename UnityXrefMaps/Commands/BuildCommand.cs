@@ -42,8 +42,10 @@ internal sealed class BuildCommand : RootCommand
         Option<string> apiUrlOption = new("--apiUrl")
         {
             Description = "The root path of the Unity editor API documentation or the Unity package. " +
-                "{0} is replaced with the Unity editor short version (example: https://docs.unity3d.com/6000.0/Documentation/ScriptReference/) or " +
-                "the Unity package short version (example: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.0/api/)}) in the case of a package.",
+                "{0} is replaced with the Unity editor short version (example: https://docs.unity.com/en-us/engine/6000.3/script-reference/) or " +
+                "the Unity package short version (example: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.0/api/) in the case of a package. " +
+                "Its host picks the href format: an editor version still documented on docs.unity3d.com needs " +
+                "https://docs.unity3d.com/{0}/Documentation/ScriptReference/.",
             DefaultValueFactory = _ => Constants.DefaultUnityApiUrl
         };
         Option<string> docFxConfigurationFilePathOption = new("--docFxConfigurationFilePath")
@@ -64,7 +66,8 @@ internal sealed class BuildCommand : RootCommand
         };
         Option<string[]> trimNamespacesOption = new("--trimNamespaces")
         {
-            Description = "Namespaces for trimming."
+            Description = "Namespaces removed from the hrefs of a docs.unity3d.com Unity editor --apiUrl (UnityEditor, UnityEngine). " +
+                "Ignored for docs.unity.com, whose hrefs keep every namespace."
         };
         Option<string> packageRegexOption = new("--packageRegex")
         {

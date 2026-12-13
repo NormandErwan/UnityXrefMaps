@@ -10,7 +10,7 @@ internal static class Constants
     /// <summary>
     /// Gets the default URL of the online API documentation of Unity.
     /// </summary>
-    public const string DefaultUnityApiUrl = "https://docs.unity3d.com/{0}/Documentation/ScriptReference/";
+    public const string DefaultUnityApiUrl = "https://docs.unity.com/en-us/engine/{0}/script-reference/";
 
     /// <summary>
     /// The default path of the Unity repository.

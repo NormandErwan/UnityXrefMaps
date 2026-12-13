@@ -17,10 +17,51 @@ internal static partial class XRefHrefFixer
         {
             return FixPackage(apiUrl, type, uid);
         }
+        else if (IsDocsUnityCom(apiUrl))
+        {
+            return FixUnityDocs(apiUrl, uid);
+        }
         else
         {
             return FixUnity(apiUrl, type, uid, hrefNamespacesToTrim);
         }
+    }
+
+    /// <summary>
+    /// The host where Unity moved the Scripting API of its recent versions; the other versions stay on docs.unity3d.com,
+    /// with another URL layout.
+    /// </summary>
+    private const string DocsUnityComHost = "docs.unity.com";
+
+    private static bool IsDocsUnityCom(string apiUrl)
+    {
+        return Uri.TryCreate(apiUrl, UriKind.Absolute, out Uri? uri)
+            && string.Equals(uri.Host, DocsUnityComHost, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Returns the href of a Unity Scripting API entry on docs.unity.com, where every entry has its own page, namespaces
+    /// included.
+    /// </summary>
+    /// <param name="apiUrl">The root URL of the Scripting API, e.g. <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c>.</param>
+    /// <param name="uid">The uid of the entry, without the comment id prefix.</param>
+    /// <returns>
+    /// <c>{apiUrl}{path}</c>, where the path is the uid without its parameter list, conversion return type and method type
+    /// parameters, each dot a slash, lowercase: <c>Unity.Collections.NativeArray`1.ReadOnly.CopyTo(...)</c> gives
+    /// <c>unity/collections/nativearray1/readonly/copyto</c>. A constructor is <c>ctor</c>, an operator <c>op-</c> followed
+    /// by its metadata name (<c>op-inequality</c>), and an underscore a hyphen.
+    /// </returns>
+    private static string FixUnityDocs(string apiUrl, string uid)
+    {
+        // The parameter list can hold dots, and a conversion's return type follows it: both go before the dots become slashes.
+        string path = UnityDocsSignatureRegex().Replace(uid, string.Empty);
+
+        path = path.Replace(".#ctor", ".ctor");
+        path = MethodTypeParametersRegex().Replace(path, string.Empty);
+        path = path.Replace("`", string.Empty);
+        path = path.Replace('.', '/').Replace('_', '-');
+
+        return apiUrl + path.ToLowerInvariant();
     }
 
     /// <summary>
@@ -236,4 +277,12 @@ internal static partial class XRefHrefFixer
 
     [GeneratedRegex(@"\W")]
     private static partial Regex NonWordCharRegex();
+
+    // A parameter list, then a conversion's return type, or a return type alone: `(A,B)~C`, `(A)`, `~C`.
+    [GeneratedRegex(@"(\(.*\))?(~.*)?$")]
+    private static partial Regex UnityDocsSignatureRegex();
+
+    // The type parameters of a generic method: ``2 (a generic type has a single backtick).
+    [GeneratedRegex(@"``\d+")]
+    private static partial Regex MethodTypeParametersRegex();
 }

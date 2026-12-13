@@ -59,14 +59,26 @@ You need to provide at least:
 
 - A `docfx.json` file. You can base it on the [docfx.json in the repository](UnityXrefMaps/docfx.json).
 - The version of the Unity editor.
-- Trim `UnityEngine` and `UnityEditor` because Unity omits these namespaces in its documentation links.
 
 Example:
 
 ```bash
 unityXrefMaps \
     --repositoryPath xref/Unity/Repository \
-    --repositoryTags 6000.0.1f1 \
+    --repositoryTags 6000.3.0f1
+```
+
+The hrefs point to `https://docs.unity.com/en-us/engine/{0}/script-reference/`, where Unity moved the Scripting API of
+its recent versions. A version still documented only on docs.unity3d.com needs that site's URL, and `UnityEngine` and
+`UnityEditor` trimmed because that site omits these namespaces in its links. To check where a version is documented,
+open `https://docs.unity3d.com/<version>/Documentation/ScriptReference/index.html`: it redirects to docs.unity.com when
+the version moved.
+
+```bash
+unityXrefMaps \
+    --repositoryPath xref/Unity/Repository \
+    --repositoryTags 2022.3.62f1 \
+    --apiUrl "https://docs.unity3d.com/{0}/Documentation/ScriptReference/" \
     --trimNamespaces UnityEditor \
     --trimNamespaces UnityEngine
 ```

@@ -86,6 +86,42 @@ public class XRefHrefFixerTests
         Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false));
     }
 
+    // Pages of the Unity 6000.3 Scripting API on docs.unity.com, one per kind of entry, each checked online (status 200)
+    // on 2026-12-13.
+    [Theory]
+    [InlineData("N:UnityEngine.UIElements", "unityengine/uielements")]
+    [InlineData("T:UnityEngine.GameObject", "unityengine/gameobject")]
+    [InlineData("T:UnityEditor.Handles.DrawingScope", "unityeditor/handles/drawingscope")]
+    [InlineData("T:UnityEditor.Search.QueryEngine`1", "unityeditor/search/queryengine1")]
+    [InlineData("M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])", "unityengine/terraindata/setholes")]
+    [InlineData("M:Unity.Collections.NativeArray`1.ReadOnly.CopyTo(Unity.Collections.NativeArray{`0})", "unity/collections/nativearray1/readonly/copyto")]
+    [InlineData("M:Unity.Collections.LowLevel.Unsafe.UnsafeUtility.As``2(``0@)", "unity/collections/lowlevel/unsafe/unsafeutility/as")]
+    [InlineData("M:UnityEngine.Color32.#ctor(System.Byte,System.Byte,System.Byte,System.Byte)", "unityengine/color32/ctor")]
+    [InlineData("M:UnityEngine.UIElements.TransitionEventBase`1.#ctor", "unityengine/uielements/transitioneventbase1/ctor")]
+    [InlineData("M:UnityEngine.Vector3.op_Equality(UnityEngine.Vector3,UnityEngine.Vector3)", "unityengine/vector3/op-equality")]
+    [InlineData("M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)", "unityengine/vector3/op-inequality")]
+    [InlineData("M:UnityEngine.Vector3.op_UnaryNegation(UnityEngine.Vector3)", "unityengine/vector3/op-unarynegation")]
+    [InlineData("M:Unity.IntegerTime.DiscreteTime.op_Modulus(Unity.IntegerTime.DiscreteTime,Unity.IntegerTime.DiscreteTime)", "unity/integertime/discretetime/op-modulus")]
+    [InlineData("M:UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3", "unityengine/vector2/op-implicit")]
+    [InlineData("M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "unityengine/vector2int/op-explicit")]
+    [InlineData("P:UnityEngine.Rendering.RasterState.offsetUnits", "unityengine/rendering/rasterstate/offsetunits")]
+    [InlineData("P:UnityEngine.Vector2.Item(System.Int32)", "unityengine/vector2/item")]
+    [InlineData("F:UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_DXT5_SRGB", "unityengine/experimental/rendering/graphicsformat/rgba-dxt5-srgb")]
+    [InlineData("E:UnityEditor.Lightmapping.started", "unityeditor/lightmapping/started")]
+    public void Unity_Fix_DocsUnityCom(string commentId, string expectedPage)
+    {
+        const string apiUrl = "https://docs.unity.com/en-us/engine/6000.3/script-reference/";
+
+        XrefMapReference xrefMapReference = new()
+        {
+            Name = "name",
+            CommentId = commentId,
+        };
+
+        // docs.unity.com keeps every namespace in its paths: the namespaces to trim are ignored.
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
+    }
+
     [Theory]
     [InlineData(
         "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/",

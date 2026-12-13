@@ -83,7 +83,8 @@ apiRules:
             Output = new CustomStringWriter(logger, LogLevel.Information),
         };
 
-        string[] testedVersions = ["6000.0.1f1", "6000.1.1f1"];
+        // Both versions are documented on docs.unity.com, the default --apiUrl: 6000.1 is not.
+        string[] testedVersions = ["6000.0.1f1", "6000.3.0f1"];
 
         BuildCommand buildCommand = new(loggerFactory);
 
@@ -96,9 +97,7 @@ apiRules:
             "--docFxConfigurationFilePath",
             _docFxFilePath,
             "--xrefMapsPath",
-            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}",
-            "--trimNamespaces",
-            "UnityEngine"
+            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
         ];
 
         buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
