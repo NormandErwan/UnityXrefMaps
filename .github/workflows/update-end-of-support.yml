@@ -1,0 +1,66 @@
+name: Update end of support dates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 1 * *' # At 05:00 on the first day of the month
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Update end of support dates
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # Only the editor dates come from a source: no source gives the end of support of a Unity package version.
+      # Versions the source does not list (old Tech stream releases) keep their date from the file.
+      - name: Update Unity editor dates from endoflife.date
+        shell: pwsh
+        env:
+          END_OF_SUPPORT_FILE_PATH: UnityXrefMaps/endOfSupport.json
+        run: |
+          $endOfSupport = Get-Content $env:END_OF_SUPPORT_FILE_PATH -Raw | ConvertFrom-Json -AsHashtable -DateKind String
+
+          $releases = (Invoke-RestMethod 'https://endoflife.date/api/v1/products/unity').result.releases
+
+          foreach ($release in $releases)
+          {
+            if (-not $release.eolFrom) { continue }
+
+            # Older LTS releases are named by year (2021): their latest release gives the major.minor version (2021.3).
+            $name = if ($release.latest) { $release.latest.name } else { $release.name }
+
+            if ($name -notmatch '^(\d+\.\d+)\.') { continue }
+
+            # Invoke-RestMethod may parse the date: write it back as yyyy-MM-dd.
+            $endOfSupport.editor[$Matches[1]] = ([datetime]$release.eolFrom).ToString('yyyy-MM-dd')
+          }
+
+          $editor = [ordered]@{}
+
+          foreach ($version in $endOfSupport.editor.Keys | Sort-Object { [version]$_ })
+          {
+            $editor[$version] = $endOfSupport.editor[$version]
+          }
+
+          $endOfSupport.editor = $editor
+
+          [ordered]@{ editor = $endOfSupport.editor; packages = $endOfSupport.packages } |
+            ConvertTo-Json -Depth 3 |
+            Set-Content $env:END_OF_SUPPORT_FILE_PATH
+
+      # Opens a pull request only when the file changed.
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: update-end-of-support
+          commit-message: 'chore: update Unity end of support dates'
+          title: 'chore: update Unity end of support dates'
+          body: Updates the Unity editor end of support dates in `UnityXrefMaps/endOfSupport.json` from https://endoflife.date/unity.
