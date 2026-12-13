@@ -11,6 +11,8 @@ on:
 
 jobs:
   build:
+    # A version tag without its CHANGELOG.md section must not reach NuGet.
+    needs: release-notes
     runs-on: ubuntu-latest
 
     permissions:
