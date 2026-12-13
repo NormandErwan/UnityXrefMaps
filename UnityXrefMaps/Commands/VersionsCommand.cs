@@ -11,8 +11,18 @@ namespace UnityXrefMaps.Commands;
 /// <summary>
 /// Prints the tags <see cref="BuildCommand"/> generates xref maps for, so that a workflow picks the same ones.
 /// </summary>
+/// <remarks>
+/// The standard output is a JSON array of <see cref="UnityVersion"/>, the newest version first, e.g.
+/// <c>[{"ShortVersion":"6000.0","Raw":"6000.0.1f1"}]</c>. Logs of the command are errors only, as the standard output
+/// holds the JSON. The exit code is 1 when the path is not a Git repository or the end of support file cannot be
+/// read, otherwise 0, including when no version is supported (<c>[]</c>).
+/// </remarks>
 internal sealed class VersionsCommand : Command
 {
+    /// <summary>
+    /// Creates the command, its options and its action.
+    /// </summary>
+    /// <param name="loggerFactory">The factory of the logger of the command.</param>
     public VersionsCommand(ILoggerFactory loggerFactory) : base(
         "versions",
         "Print as JSON the newest tag of each supported major.minor version of a cloned repository: the tags the build command uses when --repositoryTags is not set.")
@@ -80,6 +90,10 @@ internal sealed class VersionsCommand : Command
     }
 }
 
+/// <summary>
+/// The source-generated JSON metadata that writes the <see cref="UnityVersion"/> array without reflection, as
+/// required by Native AOT.
+/// </summary>
 [JsonSerializable(typeof(UnityVersion[]))]
 internal sealed partial class VersionsJsonSerializerContext : JsonSerializerContext
 {

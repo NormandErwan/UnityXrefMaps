@@ -33,6 +33,7 @@ internal sealed partial class EndOfSupport
     /// <summary>
     /// Loads the file shipped in the tool.
     /// </summary>
+    /// <exception cref="InvalidOperationException">The tool has no embedded <see cref="DefaultFileName"/>.</exception>
     public static EndOfSupport LoadDefault()
     {
         using Stream stream = typeof(EndOfSupport).Assembly.GetManifestResourceStream(DefaultFileName)
@@ -42,8 +43,11 @@ internal sealed partial class EndOfSupport
     }
 
     /// <summary>
-    /// Loads a file in the format of <see cref="DefaultFileName"/>.
+    /// Loads a file in the format of <see cref="DefaultFileName"/>: an <c>editor</c> object and a <c>packages</c>
+    /// object of dates, e.g. <c>{"editor": {"6000.0": "2026-10-16"}}</c> (a date is <c>yyyy-MM-dd</c>).
     /// </summary>
+    /// <param name="stream">The JSON content.</param>
+    /// <returns>The dates; a missing or <c>null</c> section is empty.</returns>
     /// <exception cref="InvalidDataException">The file holds no JSON object.</exception>
     /// <exception cref="JsonException">The file is not valid JSON, or a date is not <c>yyyy-MM-dd</c>.</exception>
     public static EndOfSupport Load(Stream stream)
@@ -68,7 +72,14 @@ internal sealed partial class EndOfSupport
     /// (<c>…/com.unity.inputsystem@{0}/…</c>).</param>
     /// <param name="isPackage">Whether <paramref name="apiUrl"/> documents a package, as the build's
     /// <c>--packageRegex</c> tells: a package uses its own dates, never the Unity editor ones.</param>
-    /// <param name="today">The date to compare the end of support date with.</param>
+    /// <param name="today">
+    /// The date to compare the end of support date with. A version is unsupported on its end of support date itself:
+    /// with <c>6000.0</c> ending <c>2026-10-16</c>, it is supported on <c>2026-10-15</c> and not on <c>2026-10-16</c>.
+    /// </param>
+    /// <returns>
+    /// <c>true</c> when the version has no date, or its date is after <paramref name="today"/>. A package absent from
+    /// the file, or whose name <paramref name="apiUrl"/> does not give, is always supported.
+    /// </returns>
     public bool IsSupported(UnityVersion version, string apiUrl, bool isPackage, DateOnly today)
     {
         Dictionary<string, DateOnly>? dates = GetDates(apiUrl, isPackage);
@@ -92,11 +103,18 @@ internal sealed partial class EndOfSupport
         return packageMatch.Success ? Packages.GetValueOrDefault(packageMatch.Groups["name"].Value) : null;
     }
 
-    // The path segment before '@' names the package: https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/
+    /// <summary>
+    /// Matches the package name of an API URL: the path segment before <c>@</c>, as in
+    /// <c>https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/</c> (<c>com.unity.inputsystem</c>).
+    /// </summary>
     [GeneratedRegex(@"/(?<name>[^/@]+)@")]
     private static partial Regex PackageNameRegex();
 }
 
+/// <summary>
+/// The source-generated JSON metadata that reads an <see cref="EndOfSupport"/> without reflection, as required by
+/// Native AOT.
+/// </summary>
 [JsonSerializable(typeof(EndOfSupport))]
 internal sealed partial class EndOfSupportJsonSerializerContext : JsonSerializerContext
 {
