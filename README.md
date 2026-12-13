@@ -120,6 +120,7 @@ Both commands skip a version from its end of support date on. The dates come fro
 - `packages`: the dates of each package, by `major.minor` version. A package is named by the path segment before `@`
   in `--apiUrl` (`com.unity.inputsystem`); a package without one keeps every version.
 - A version, or a package, absent from the file is kept.
+- `--repositoryTags` is never filtered: pass the tag of a version past its end of support to build it anyway.
 
 In this repository, a monthly workflow updates the `editor` dates from [endoflife.date](https://endoflife.date/unity)
 and opens a pull request. Package dates are written by hand: no source publishes them.
