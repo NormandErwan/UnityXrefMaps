@@ -237,8 +237,8 @@ apiRules:
 
         string[] testedVersions = ["1.14.0", "1.14.2"];
 
-        // Both versions link to the 1.14 documentation. A type, two overloads of a method and a constructor, whose
-        // anchor is built from its uid.
+        // Both versions link to the 1.14 documentation. A type, two overloads of a method and a constructor: a member
+        // links to its type's page, with an anchor built from its uid.
         const string ApiUrl = "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/api/";
         Dictionary<string, string> expectedHrefs = new()
         {
