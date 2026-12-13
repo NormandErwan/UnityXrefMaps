@@ -3,8 +3,20 @@ using Microsoft.Extensions.Logging;
 
 namespace UnityXrefMaps.Commands;
 
+/// <summary>
+/// The <c>test</c> command: checks that the href of every reference of an xref map answers a success status.
+/// </summary>
+/// <remarks>
+/// Each href is requested with <see cref="Utils.TestUriExists(string?, int, ILogger, CancellationToken)"/>; an
+/// invalid one is logged as a warning and does not stop the others. The exit code is 0 when all hrefs are valid, 1
+/// when one is not or when the map holds no reference.
+/// </remarks>
 internal sealed class TestCommand : Command
 {
+    /// <summary>
+    /// Creates the command, its options and its action.
+    /// </summary>
+    /// <param name="loggerFactory">The factory of the loggers of the command and of the services it uses.</param>
     public TestCommand(ILoggerFactory loggerFactory) : base("test", $"Check that the links in the {Constants.DefaultXrefMapFileName} file are valid.")
     {
         Option<string> xrefPathOption = new("--xrefPath")
