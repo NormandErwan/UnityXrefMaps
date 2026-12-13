@@ -62,8 +62,6 @@ jobs:
 
     needs: get-unity-versions
 
-    continue-on-error: true
-
     strategy:
       fail-fast: false
 
@@ -127,6 +125,9 @@ jobs:
     runs-on: ubuntu-latest
 
     needs: generate-xref-maps
+
+    # A failed version turns the run red; the maps of the other versions still deploy.
+    if: ${{ !cancelled() && needs.generate-xref-maps.result != 'skipped' }}
 
     steps:
       - name: Download artifacts
