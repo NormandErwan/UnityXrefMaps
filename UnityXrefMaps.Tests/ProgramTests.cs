@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using System.Text.Json;
 using LibGit2Sharp;
 using UnityXrefMaps.Commands;
@@ -46,6 +47,18 @@ public sealed class ProgramTests : IDisposable
         Assert.Equal(0, exitCode);
         Assert.Equal("""[{"ShortVersion":"6000.0","Raw":"6000.0.1f1"}]""", output.Trim());
         Assert.Equal(JsonValueKind.Array, JsonDocument.Parse(output).RootElement.ValueKind);
+    }
+
+    [Fact]
+    public async Task Help_PrintsThePackageDescription()
+    {
+        string? description = typeof(BuildCommand).Assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description;
+
+        (int exitCode, string output) = await RunTool("--help");
+
+        Assert.Equal(0, exitCode);
+        Assert.False(string.IsNullOrWhiteSpace(description));
+        Assert.Contains(description, output, StringComparison.Ordinal);
     }
 
     /// <summary>
