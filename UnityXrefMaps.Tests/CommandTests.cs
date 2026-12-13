@@ -88,7 +88,8 @@ apiRules:
             Output = new CustomStringWriter(logger, LogLevel.Information),
         };
 
-        string[] testedVersions = ["6000.0.1f1", "6000.1.1f1"];
+        // Without --apiUrl, 6000.1 links to docs.unity3d.com and 6000.3 to docs.unity.com: both formats are checked online.
+        string[] testedVersions = ["6000.1.1f1", "6000.3.0f1"];
 
         BuildCommand buildCommand = new(loggerFactory);
 
@@ -101,9 +102,7 @@ apiRules:
             "--docFxConfigurationFilePath",
             DocFxFilePath,
             "--xrefMapsPath",
-            $"{XrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}",
-            "--trimNamespaces",
-            "UnityEngine"
+            $"{XrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
         ];
 
         buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];

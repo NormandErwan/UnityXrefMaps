@@ -6,7 +6,8 @@ namespace UnityXrefMaps;
 /// Builds the <see cref="XrefMapReference.Href"/> of the references of a DocFX xref map, the core of the tool. DocFX
 /// generates an href that points to its own site layout; this class replaces it by the URL of the matching page of the
 /// online documentation, whose layout depends on the kind of documentation: the Unity Scripting API (the Unity
-/// repository, <c>isPackage</c> false) or the API site of a Unity package (<c>isPackage</c> true).
+/// repository, <c>isPackage</c> false), on docs.unity.com or on docs.unity3d.com, or the API site of a Unity package
+/// (<c>isPackage</c> true).
 /// </summary>
 /// <remarks>
 /// The href is deduced from the <see cref="XrefMapReference.CommentId"/> only, never from the DocFX href, the name or
@@ -21,15 +22,20 @@ internal static partial class XRefHrefFixer
     /// </summary>
     /// <param name="apiUrl">
     /// The root URL of the online API documentation, ending with a slash, e.g.
-    /// <c>https://docs.unity3d.com/6000.0/Documentation/ScriptReference/</c> for Unity or
+    /// <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c> or
+    /// <c>https://docs.unity3d.com/6000.0/Documentation/ScriptReference/</c> for Unity, whose host picks the URL layout, or
     /// <c>https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/</c> for a package.
     /// </param>
     /// <param name="xrefMapReference">The reference to build the href of; only its comment id is read.</param>
     /// <param name="hrefNamespacesToTrim">
-    /// The namespaces the Unity Scripting API leaves out of its page names (e.g. <c>UnityEngine</c>). Used for Unity
-    /// only, ignored for a package.
+    /// The namespaces the Unity Scripting API on docs.unity3d.com leaves out of its page names (e.g. <c>UnityEngine</c>).
+    /// Ignored for docs.unity.com and for a package.
     /// </param>
     /// <param name="isPackage"><c>true</c> to follow the URL layout of a package, <c>false</c> the one of Unity.</param>
+    /// <param name="namespaces">
+    /// The namespaces of the map, which tell a docs.unity.com href where the namespace of a uid ends. Ignored for the
+    /// other URLs.
+    /// </param>
     /// <returns>
     /// The absolute URL of the page, with an anchor for a package member. For Unity, a namespace, a type and a member
     /// each have their own page. For a package, a member has the page of its declaring type.
@@ -42,7 +48,17 @@ internal static partial class XRefHrefFixer
     /// The comment id holds no colon. <see cref="XrefMapService"/> catches it and skips the reference.
     /// </exception>
     /// <example>
-    /// Unity, with <paramref name="hrefNamespacesToTrim"/> <c>["UnityEngine"]</c> and an <paramref name="apiUrl"/>
+    /// Unity on docs.unity.com, with an <paramref name="apiUrl"/> of
+    /// <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c>:
+    /// <list type="table">
+    /// <listheader><term>Comment id</term><description>Href</description></listheader>
+    /// <item><term><c>N:UnityEngine.UIElements</c></term><description><c>.../script-reference/unityengine/uielements</c></description></item>
+    /// <item>
+    /// <term><c>M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)</c></term>
+    /// <description><c>.../script-reference/unityengine/vector3/op-inequality</c></description>
+    /// </item>
+    /// </list>
+    /// Unity on docs.unity3d.com, with <paramref name="hrefNamespacesToTrim"/> <c>["UnityEngine"]</c> and an <paramref name="apiUrl"/>
     /// of <c>https://docs.unity3d.com/6000.0/Documentation/ScriptReference/</c>:
     /// <list type="table">
     /// <listheader><term>Comment id</term><description>Href</description></listheader>
@@ -64,7 +80,8 @@ internal static partial class XRefHrefFixer
     /// </item>
     /// </list>
     /// </example>
-    public static string Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
+    public static string Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, bool isPackage,
+        IReadOnlySet<string>? namespaces = null)
     {
         // A comment id is `<type>:<uid>`; the uid can hold colons, e.g. multidimensional array bounds `[0:,0:]`.
         string commentId = xrefMapReference.CommentId
@@ -77,10 +94,91 @@ internal static partial class XRefHrefFixer
         {
             return FixPackage(apiUrl, type, uid);
         }
+        else if (IsDocsUnityCom(apiUrl))
+        {
+            return FixUnityDocs(apiUrl, type, uid, namespaces ?? new HashSet<string>());
+        }
         else
         {
             return FixUnity(apiUrl, type, uid, hrefNamespacesToTrim);
         }
+    }
+
+    /// <summary>
+    /// The host where Unity moved the Scripting API of its recent versions; the other versions stay on docs.unity3d.com,
+    /// with another URL layout.
+    /// </summary>
+    private const string DocsUnityComHost = "docs.unity.com";
+
+    private static bool IsDocsUnityCom(string apiUrl)
+    {
+        return Uri.TryCreate(apiUrl, UriKind.Absolute, out Uri? uri)
+            && string.Equals(uri.Host, DocsUnityComHost, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Returns the href of a Unity Scripting API entry on docs.unity.com, where every entry has its own page, namespaces
+    /// included.
+    /// </summary>
+    /// <param name="apiUrl">The root URL of the Scripting API, e.g. <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c>.</param>
+    /// <param name="type">The kind of entry: the comment id prefix (<c>N</c>, <c>T</c>, <c>M</c>, <c>P</c>, <c>F</c>, <c>E</c>).</param>
+    /// <param name="uid">The uid of the entry, without the comment id prefix.</param>
+    /// <param name="namespaces">The namespaces of the map. The longest one that starts the uid is its namespace.</param>
+    /// <returns>
+    /// <c>{apiUrl}{path}</c>, where the path is the uid without its parameter list, conversion return type and method type
+    /// parameters, each dot a slash, lowercase: <c>Unity.Collections.NativeArray`1.ReadOnly.CopyTo(...)</c> gives
+    /// <c>unity/collections/nativearray1/readonly/copyto</c>. A constructor is <c>ctor</c>, an operator <c>op-</c> followed
+    /// by its metadata name (<c>op-inequality</c>), and an underscore a hyphen. A type nested twice or more joins the names
+    /// of its nested types after the outermost one: <c>UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose</c> gives
+    /// <c>unityeditor/typecache/methodcollectionenumerator/dispose</c>; this needs the uid's namespace in
+    /// <paramref name="namespaces"/>.
+    /// </returns>
+    private static string FixUnityDocs(string apiUrl, string type, string uid, IReadOnlySet<string> namespaces)
+    {
+        // The parameter list can hold dots, and a conversion's return type follows it: both go before the uid is split on its dots.
+        string[] segments = UnityDocsSignatureRegex().Replace(uid, string.Empty).Split('.');
+
+        int namespaceLength = GetNamespaceLength(segments, namespaces);
+
+        if (type is not "N" && namespaceLength > 0)
+        {
+            // The type names, then the member name unless the entry is a type.
+            int typeNamesEnd = type == "T" ? segments.Length : segments.Length - 1;
+            int nestedStart = namespaceLength + 1;
+
+            if (typeNamesEnd - nestedStart > 1)
+            {
+                string nestedTypeNames = string.Concat(segments[nestedStart..typeNamesEnd]);
+
+                segments = [.. segments[..nestedStart], nestedTypeNames, .. segments[typeNamesEnd..]];
+            }
+        }
+
+        string path = string.Join('/', segments);
+
+        path = path.Replace("#ctor", "ctor");
+        path = MethodTypeParametersRegex().Replace(path, string.Empty);
+        path = path.Replace("`", string.Empty);
+        path = path.Replace('_', '-');
+
+        return apiUrl + path.ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// Returns the number of leading <paramref name="segments"/> that form the longest namespace of
+    /// <paramref name="namespaces"/>, or 0 when none starts them.
+    /// </summary>
+    private static int GetNamespaceLength(string[] segments, IReadOnlySet<string> namespaces)
+    {
+        for (int length = segments.Length; length > 0; length--)
+        {
+            if (namespaces.Contains(string.Join('.', segments[..length])))
+            {
+                return length;
+            }
+        }
+
+        return 0;
     }
 
     /// <summary>
@@ -373,4 +471,12 @@ internal static partial class XRefHrefFixer
     /// </summary>
     [GeneratedRegex(@"\W")]
     private static partial Regex NonWordCharRegex();
+
+    // A parameter list, then a conversion's return type, or a return type alone: `(A,B)~C`, `(A)`, `~C`.
+    [GeneratedRegex(@"(\(.*\))?(~.*)?$")]
+    private static partial Regex UnityDocsSignatureRegex();
+
+    // The type parameters of a generic method: ``2 (a generic type has a single backtick).
+    [GeneratedRegex(@"``\d+")]
+    private static partial Regex MethodTypeParametersRegex();
 }

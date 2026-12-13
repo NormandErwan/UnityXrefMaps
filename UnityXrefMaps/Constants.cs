@@ -12,9 +12,9 @@ internal static class Constants
 
     /// <summary>
     /// The default URL template of the online API documentation of Unity, to be formatted with a version folder, e.g.
-    /// <c>6000.0</c> gives <c>https://docs.unity3d.com/6000.0/Documentation/ScriptReference/</c>.
+    /// <c>6000.3</c> gives <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c>.
     /// </summary>
-    public const string DefaultUnityApiUrl = "https://docs.unity3d.com/{0}/Documentation/ScriptReference/";
+    public const string DefaultUnityApiUrl = "https://docs.unity.com/en-us/engine/{0}/script-reference/";
 
     /// <summary>
     /// The default path of the Unity repository.

@@ -53,12 +53,14 @@ internal sealed class BuildCommand : RootCommand
                 "If not set, it will resolve all tags in the repository and generate a xrefmap file for each x.y (examples: 6000.0, 6000.1) based on the most recent patch, " +
                 "except the versions past their end of support date (see --endOfSupportFilePath)."
         };
-        Option<string> apiUrlOption = new("--apiUrl")
+        Option<string?> apiUrlOption = new("--apiUrl")
         {
             Description = "The root path of the Unity editor API documentation or the Unity package. " +
-                "{0} is replaced with the Unity editor short version (example: https://docs.unity3d.com/6000.0/Documentation/ScriptReference/) or " +
-                "the Unity package short version (example: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.0/api/)}) in the case of a package.",
-            DefaultValueFactory = _ => Constants.DefaultUnityApiUrl
+                "{0} is replaced with the Unity editor short version (example: https://docs.unity.com/en-us/engine/6000.3/script-reference/) or " +
+                "the Unity package short version (example: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.0/api/) in the case of a package. " +
+                "Its host picks the href format. Required for a package. " +
+                $"If not set, each Unity editor version gets its documentation site: {UnityApiUrl.DocsUnity3d} with UnityEditor and UnityEngine trimmed " +
+                $"for the versions before 6000.0 and for 6000.1, 6000.2 and 6000.4, {Constants.DefaultUnityApiUrl} for the others."
         };
         Option<string> docFxConfigurationFilePathOption = new("--docFxConfigurationFilePath")
         {
@@ -78,7 +80,9 @@ internal sealed class BuildCommand : RootCommand
         };
         Option<string[]> trimNamespacesOption = new("--trimNamespaces")
         {
-            Description = "Namespaces for trimming."
+            Description = "Namespaces removed from the hrefs of a docs.unity3d.com Unity editor --apiUrl (UnityEditor, UnityEngine). " +
+                "Ignored for docs.unity.com, whose hrefs keep every namespace. " +
+                "If not set while --apiUrl is not set either, the namespaces docs.unity3d.com omits are trimmed."
         };
         Option<string> packageRegexOption = new("--packageRegex")
         {
@@ -110,15 +114,17 @@ internal sealed class BuildCommand : RootCommand
             string repositoryBranch = parseResult.GetRequiredValue(repositoryBranchOption);
             string repositoryPath = parseResult.GetRequiredValue(repositoryPathOption);
             string[]? repositoryTags = parseResult.GetValue(repositoryTagsOption);
-            string apiUrl = parseResult.GetRequiredValue(apiUrlOption);
+            string? apiUrlOverride = parseResult.GetValue(apiUrlOption);
             string docFxFilePath = parseResult.GetRequiredValue(docFxConfigurationFilePathOption);
             string? docFxAdditionalArguments = parseResult.GetValue(docFxAdditionalArgumentsOption);
             string xrefMapsPath = parseResult.GetRequiredValue(xrefMapsPathOption);
-            string[]? trimNamespaces = parseResult.GetValue(trimNamespacesOption);
+            // An empty array when the option is absent: GetResult tells it apart from an explicit value.
+            string[]? trimNamespacesOverride = parseResult.GetResult(trimNamespacesOption) is null ? null : parseResult.GetValue(trimNamespacesOption);
             string packageRegex = parseResult.GetRequiredValue(packageRegexOption);
             string? endOfSupportFilePath = parseResult.GetValue(endOfSupportFilePathOption);
 
-            bool isPackage = Regex.IsMatch(apiUrl, packageRegex);
+            // Without --apiUrl, the build documents the Unity editor.
+            bool isPackage = apiUrlOverride is not null && Regex.IsMatch(apiUrlOverride, packageRegex);
 
             using Stream docFxStream = File.OpenRead(docFxFilePath);
 
@@ -165,7 +171,7 @@ internal sealed class BuildCommand : RootCommand
             // endOfSupport is loaded only when no tag is given.
             string[] tagsToBuild = endOfSupport is null
                 ? repositoryTags ?? []
-                : GetSupportedTags(repository, endOfSupport, apiUrl, isPackage, logger);
+                : GetSupportedTags(repository, endOfSupport, apiUrlOverride ?? Constants.DefaultUnityApiUrl, isPackage, logger);
 
             foreach (string repositoryTag in tagsToBuild)
             {
@@ -270,7 +276,11 @@ internal sealed class BuildCommand : RootCommand
 
                 await Utils.CopyFile(generatedXrefMapPath, xrefMapPath, cancellationToken);
 
-                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References, trimNamespaces ?? [], isPackage)];
+                (string defaultApiUrl, string[] defaultTrimNamespaces) = UnityApiUrl.GetDefault(shortVersion);
+                string apiUrl = apiUrlOverride ?? defaultApiUrl;
+                string[] trimNamespaces = trimNamespacesOverride ?? (apiUrlOverride is null ? defaultTrimNamespaces : []);
+
+                xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References, trimNamespaces, isPackage)];
 
                 await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
             }

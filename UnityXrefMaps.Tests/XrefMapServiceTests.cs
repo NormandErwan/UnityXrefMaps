@@ -120,6 +120,21 @@ references:
         Assert.Contains(logger.Collector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Sample.NoCommentId", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void Process_DocsUnityCom_ReadsNamespacesFromTheReferences()
+    {
+        // TypeCache.MethodCollection.Enumerator is nested twice: docs.unity.com joins the nested type names after the first.
+        XrefMapReference[] references =
+        [
+            new() { Uid = "UnityEditor", CommentId = "N:UnityEditor" },
+            new() { Uid = "UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose", CommentId = "M:UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose" },
+        ];
+
+        XrefMapReference[] processed = [.. new XrefMapService(NullLogger<XrefMapService>.Instance).Process("https://docs.unity.com/en-us/engine/6000.3/script-reference/", references, [], isPackage: false)];
+
+        Assert.Equal("https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/methodcollectionenumerator/dispose", processed[1].Href);
+    }
+
     private static async Task<XrefMap> LoadAsync(string xrefMapText)
     {
         string filePath = Path.GetTempFileName();

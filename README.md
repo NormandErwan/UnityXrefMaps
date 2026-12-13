@@ -59,17 +59,20 @@ You need to provide at least:
 
 - A `docfx.json` file. You can base it on the [docfx.json in the repository](UnityXrefMaps/docfx.json).
 - The version of the Unity editor.
-- Trim `UnityEngine` and `UnityEditor` because Unity omits these namespaces in its documentation links.
 
 Example:
 
 ```bash
 unityXrefMaps \
     --repositoryPath xref/Unity/Repository \
-    --repositoryTags 6000.0.1f1 \
-    --trimNamespaces UnityEditor \
-    --trimNamespaces UnityEngine
+    --repositoryTags 6000.3.0f1
 ```
+
+The hrefs point to the site that documents the version's Scripting API. Unity moved its recent versions to
+`https://docs.unity.com/en-us/engine/{0}/script-reference/`. The versions before 6000.0, and 6000.1, 6000.2 and 6000.4,
+stay on `https://docs.unity3d.com/{0}/Documentation/ScriptReference/`, whose links omit the `UnityEngine` and
+`UnityEditor` namespaces: the tool trims them for these versions. `--apiUrl` replaces this choice for every version, and
+its host picks the href format.
 
 ### Generate documentation for a specific version of a Unity package
 
@@ -77,7 +80,7 @@ You need to provide at least:
 
 - A `docfx.json` file. You can base it on the [docfx.json in the repository](UnityXrefMaps/docfx.json).
 - The package version.
-- The API URL, which will be different for each package.
+- The API URL, which will be different for each package. Without it, the tool builds the hrefs of the Unity editor.
 
 Example:
 
@@ -87,6 +90,9 @@ unityXrefMaps \
     --repositoryTags '1.0.0' \
     --apiUrl "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/"
 ```
+
+An `--apiUrl` that matches `--packageRegex` (default: `https://docs.unity3d.com/Packages/`) documents a package. The tool
+checks it before any other rule, so the package hrefs keep the docs.unity3d.com format.
 
 ### Listing the versions a build would generate
 
