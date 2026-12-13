@@ -38,7 +38,8 @@ Prerequisites, build and test command: `README.md` "Contribute". CI runs the sam
 - `UnityXrefMaps.Tests/`: the tests; `CommandTests` runs the tool end to end. A test needing a git
   repository builds a throwaway one with `TestRepository`.
 - `Directory.Packages.props`: every package version.
-- `.github/workflows/`: `ci.yml` (tests), `tool.yml` (NuGet package, published on a version tag),
+- `.github/workflows/`: `ci.yml` (tests), `tool.yml` (NuGet package and GitHub Release, published on a version tag; release notes from
+  `CHANGELOG.md` and `.github/release-notes.json`),
   `unity-xref-maps.yml` (weekly map generation, deployed to GitHub Pages), `update-end-of-support.yml` (monthly pull
   request updating the editor dates of `endOfSupport.json`).
 
