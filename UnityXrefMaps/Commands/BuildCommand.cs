@@ -123,6 +123,15 @@ internal sealed class BuildCommand : RootCommand
             string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxDestination);
             string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
 
+            // Read before the sync, so that an invalid file fails the build before a long clone.
+            EndOfSupport? endOfSupport = null;
+
+            if ((repositoryTags == null || repositoryTags.Length == 0)
+                && !EndOfSupportOption.TryLoad(endOfSupportFilePath, logger, out endOfSupport))
+            {
+                return 1;
+            }
+
             if (logger.IsEnabled(LogLevel.Information))
             {
                 logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(repositoryPath));
@@ -137,13 +146,8 @@ internal sealed class BuildCommand : RootCommand
                 docFxArguments += ' ' + docFxAdditionalArguments;
             }
 
-            if (repositoryTags == null || repositoryTags.Length == 0)
+            if (endOfSupport is not null)
             {
-                if (!EndOfSupportOption.TryLoad(endOfSupportFilePath, logger, out EndOfSupport? endOfSupport))
-                {
-                    return 1;
-                }
-
                 (IReadOnlyList<(string name, string release)> supported, IReadOnlyList<(string name, string release)> skipped) =
                     endOfSupport.Filter(repository.GetLatestVersions(), apiUrl, DateOnly.FromDateTime(DateTime.UtcNow));
 
