@@ -10,5 +10,6 @@ ILoggerFactory factory = LoggerFactory.Create(builder =>
 
 RootCommand rootCommand = new BuildCommand(factory);
 rootCommand.Subcommands.Add(new TestCommand(factory));
+rootCommand.Subcommands.Add(new VersionsCommand(factory));
 
 return await rootCommand.Parse(args).InvokeAsync();
