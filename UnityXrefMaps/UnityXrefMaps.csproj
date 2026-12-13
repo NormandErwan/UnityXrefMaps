@@ -13,7 +13,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>unityXrefMaps</ToolCommandName>
     <Description>Generates DocFX cross reference maps (xrefmap.yml) for the Unity API and Unity packages, so DocFX links their references to the Unity documentation.</Description>
-    <Authors>Erwan Normand</Authors>
+    <Authors>Erwan Normand, Borja Domínguez</Authors>
     <PackageTags>unity;docfx;xref;xrefmap;documentation</PackageTags>
     <PackageProjectUrl>https://github.com/NormandErwan/UnityXrefMaps</PackageProjectUrl>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
