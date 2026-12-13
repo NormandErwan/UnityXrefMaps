@@ -1,33 +1,10 @@
 using System.Net;
-using System.Net.Sockets;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace UnityXrefMaps.Tests;
 
 public class UtilsTests
 {
-    [Fact]
-    public async Task CopyFile_DestinationWithoutDirectory_CopiesIntoCurrentDirectory()
-    {
-        // `--xrefMapsPath xrefmap.yml` gives a destination without a directory: Path.GetDirectoryName returns "".
-        string sourcePath = Path.GetTempFileName();
-        string destPath = Guid.NewGuid() + ".yml";
-
-        try
-        {
-            await File.WriteAllTextAsync(sourcePath, "content", TestContext.Current.CancellationToken);
-
-            await Utils.CopyFile(sourcePath, destPath, TestContext.Current.CancellationToken);
-
-            Assert.Equal("content", await File.ReadAllTextAsync(destPath, TestContext.Current.CancellationToken));
-        }
-        finally
-        {
-            File.Delete(sourcePath);
-            File.Delete(destPath);
-        }
-    }
-
     private const int RateLimitedRequestCount = 2;
 
     [Theory]
@@ -35,57 +12,24 @@ public class UtilsTests
     [InlineData(RateLimitedRequestCount, false)]
     public async Task TestUriExists_RateLimited_RetriesUpToMaxAttempts(int maxAttempts, bool expected)
     {
-        int port = GetFreePort();
-
-        using var listener = new HttpListener();
-        listener.Prefixes.Add($"http://127.0.0.1:{port}/");
-        listener.Start();
-
-        int requestCount = 0;
-
         // Answers 429 (Retry-After: 0) RateLimitedRequestCount times, then 200.
-        Task server = Task.Run(async () =>
+        await using var server = new LocalHttpServer((response, requestNumber) =>
         {
-            try
+            if (requestNumber <= RateLimitedRequestCount)
             {
-                while (true)
-                {
-                    HttpListenerContext context = await listener.GetContextAsync();
-
-                    if (Interlocked.Increment(ref requestCount) <= RateLimitedRequestCount)
-                    {
-                        context.Response.StatusCode = (int)HttpStatusCode.TooManyRequests;
-                        context.Response.Headers.Add("Retry-After", "0");
-                    }
-
-                    context.Response.Close();
-                }
+                response.StatusCode = (int)HttpStatusCode.TooManyRequests;
+                response.Headers.Add("Retry-After", "0");
             }
-            catch (HttpListenerException)
-            {
-                // Listener stopped.
-            }
-            catch (ObjectDisposedException)
-            {
-                // Listener disposed.
-            }
-            catch (InvalidOperationException)
-            {
-                // Listener stopped before the loop asked for the next request.
-            }
-        }, TestContext.Current.CancellationToken);
+        });
 
         bool exists = await Utils.TestUriExists(
-            $"http://127.0.0.1:{port}/",
+            server.Url,
             maxAttempts,
             NullLogger.Instance,
             TestContext.Current.CancellationToken);
 
-        listener.Stop();
-        await server;
-
         Assert.Equal(expected, exists);
-        Assert.Equal(maxAttempts, requestCount);
+        Assert.Equal(maxAttempts, server.RequestCount);
     }
 
     [Theory]
@@ -148,12 +92,43 @@ public class UtilsTests
             throw new InvalidOperationException();
         }
     }
+}
 
-    private static int GetFreePort()
+/// <summary>
+/// Changes the current directory, so it must not run alongside the tests that resolve relative paths.
+/// </summary>
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class CurrentDirectoryChanging;
+
+[Collection(typeof(CurrentDirectoryChanging))]
+public class UtilsCurrentDirectoryTests
+{
+    [Fact]
+    public async Task CopyFile_DestinationWithoutDirectory_CopiesIntoCurrentDirectory()
     {
-        using var tcpListener = new TcpListener(IPAddress.Loopback, 0);
-        tcpListener.Start();
+        // `--xrefMapsPath xrefmap.yml` gives a destination without a directory: Path.GetDirectoryName returns "".
+        string currentDirectoryPath = Environment.CurrentDirectory;
+        string tempDirectoryPath = TestRepository.NewTempPath();
+        string sourcePath = Path.GetTempFileName();
+        string destPath = Guid.NewGuid() + ".yml";
 
-        return ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+        try
+        {
+            // A temp current directory, so the copy leaves no file in the working directory of the test run.
+            Directory.CreateDirectory(tempDirectoryPath);
+            Environment.CurrentDirectory = tempDirectoryPath;
+
+            await File.WriteAllTextAsync(sourcePath, "content", TestContext.Current.CancellationToken);
+
+            await Utils.CopyFile(sourcePath, destPath, TestContext.Current.CancellationToken);
+
+            Assert.Equal("content", await File.ReadAllTextAsync(Path.Combine(tempDirectoryPath, destPath), TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            Environment.CurrentDirectory = currentDirectoryPath;
+            File.Delete(sourcePath);
+            TestRepository.Delete(tempDirectoryPath);
+        }
     }
 }
