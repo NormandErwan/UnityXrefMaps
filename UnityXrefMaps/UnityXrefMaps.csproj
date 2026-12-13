@@ -10,7 +10,8 @@
     <!-- Pinned: a newer SDK adds rules only when this line changes. -->
     <AnalysisLevel>10.0-recommended</AnalysisLevel>
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
-    <PublishAot>true</PublishAot>
+    <!-- Not published as Native AOT: the analyzers keep the code compatible, so a native binary stays possible. -->
+    <IsAotCompatible>true</IsAotCompatible>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>unityXrefMaps</ToolCommandName>
     <Description>Generates DocFX cross reference maps (xrefmap.yml) for the Unity API and Unity packages, so DocFX links their references to the Unity documentation.</Description>
