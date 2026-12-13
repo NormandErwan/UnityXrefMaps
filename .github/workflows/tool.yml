@@ -11,6 +11,8 @@ on:
 
 jobs:
   build:
+    # A version tag without its CHANGELOG.md section must not reach NuGet.
+    needs: release-notes
     runs-on: ubuntu-latest
 
     permissions:
@@ -53,3 +55,89 @@ jobs:
           dotnet nuget push ${{ runner.temp }}/UnityXrefMaps.${{ env.UNITY_XREF_MAPS_VERSION }}.nupkg \
             --source https://api.nuget.org/v3/index.json \
             --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+
+  release-notes:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+
+    outputs:
+      version: ${{ steps.range.outputs.version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Find the version and the previous tag
+        id: range
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" =~ ^refs/tags/([0-9]+\.[0-9]+\.[0-9]+) ]]; then
+            version="${BASH_REMATCH[1]}"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+            echo "section=$version" >> "$GITHUB_OUTPUT"
+            from=$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname --merged HEAD | grep -vxF "$GITHUB_REF_NAME" | head -n 1 || true)
+          else
+            echo "section=Unreleased" >> "$GITHUB_OUTPUT"
+            from=$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname --merged HEAD | head -n 1 || true)
+          fi
+          echo "from=${from:-$(git rev-list --max-parents=0 HEAD | tail -n 1)}" >> "$GITHUB_OUTPUT"
+
+      - name: Read the CHANGELOG.md section
+        env:
+          SECTION: ${{ steps.range.outputs.section }}
+        run: |
+          if ! .github/scripts/changelog-section.sh "$SECTION" > "$RUNNER_TEMP/changelog.md"; then
+            # Only a version tag requires its section: a pull request may leave Unreleased empty.
+            [[ "$SECTION" == Unreleased ]] || exit 1
+            : > "$RUNNER_TEMP/changelog.md"
+          fi
+
+      - name: List the pull requests
+        id: details
+        uses: mikepenz/release-changelog-builder-action@fd5e5bd95bc816fdb5da704f80acfdb18895aca6 # v6.6.0
+        with:
+          configuration: .github/release-notes.json
+          fromTag: ${{ steps.range.outputs.from }}
+          toTag: ${{ github.sha }}
+          failOnError: true
+          token: ${{ github.token }}
+
+      - name: Write the release notes
+        env:
+          DETAILS: ${{ steps.details.outputs.changelog }}
+        run: |
+          { cat "$RUNNER_TEMP/changelog.md"; [[ -s "$RUNNER_TEMP/changelog.md" ]] && echo; printf '%s\n' "$DETAILS"; } > "$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/release-notes.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the release notes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/release-notes.md
+
+  release:
+    needs: [build, release-notes]
+    if: ${{ needs.release-notes.outputs.version != '' }}
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the release notes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.release-notes.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"

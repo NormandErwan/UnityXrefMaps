@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "title": "### Breaking changes",
+      "rules": [{ "on_property": "title", "pattern": "^[a-z]+(\\([^)]*\\))?!:" }],
+      "consume": true
+    },
+    {
+      "title": "### Features",
+      "rules": [{ "on_property": "title", "pattern": "^feat(\\([^)]*\\))?:" }],
+      "consume": true
+    },
+    {
+      "title": "### Fixes",
+      "rules": [{ "on_property": "title", "pattern": "^fix(\\([^)]*\\))?:" }],
+      "consume": true
+    },
+    {
+      "title": "### Dependencies",
+      "rules": [{ "on_property": "title", "pattern": "^(chore|build)\\(deps\\):" }],
+      "consume": true,
+      "collapsed": true
+    },
+    {
+      "title": "### Other",
+      "rules": [{ "on_property": "title", "pattern": "." }],
+      "consume": true
+    }
+  ],
+  "sort": { "order": "ASC", "on_property": "mergedAt" },
+  "template": "## Details\n\n#{{CHANGELOG}}\n**Full diff**: #{{RELEASE_DIFF}}",
+  "pr_template": "- #{{TITLE}} (##{{NUMBER}})",
+  "empty_template": "## Details\n\nNo pull request since #{{FROM_TAG}}.",
+  "max_pull_requests": 500,
+  "max_back_track_time_days": 3650
+}

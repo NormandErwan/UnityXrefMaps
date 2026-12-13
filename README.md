@@ -162,6 +162,9 @@ unityXrefMaps test \
   [com.unity.inputsystem](https://github.com/needle-mirror/com.unity.inputsystem) and check the generated links
   online, so they run for minutes.
 
+- A change that matters to users adds a line to [`CHANGELOG.md`](CHANGELOG.md) in the same pull request: its header
+  says where and how a release uses it.
+
 - For any question or comment, please [open a new issue](https://github.com/NormandErwan/UnityXrefMaps/issues/new).
 
 - If you'd like to contribute, please [fork the repository](https://github.com/NormandErwan/UnityXrefMaps/fork) and use
