@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
@@ -62,22 +63,26 @@ internal static partial class RepositoryExtensions
     }
 
     /// <summary>
-    /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="unityRepository"/>, newest first.
+    /// Returns the latest tag of each <c>major.minor</c> version of <paramref name="unityRepository"/>: the highest
+    /// patch, and among tags of that patch (<c>6000.7.0b11</c>, <c>6000.7.0f1</c>) the one on the newest commit.
     /// </summary>
     /// <remarks>
     /// Works for Unity editor tags (<c>6000.0.1f1</c> gives <c>6000.0</c>) and package tags (<c>1.11.2</c> gives
     /// <c>1.11</c>). Tags without a <c>major.minor.patch</c> version (<c>latest</c>, <c>1.2</c>) are ignored.
     /// </remarks>
     /// <param name="unityRepository">The <see cref="Repository"/> whose tags are read.</param>
-    /// <returns>The <c>major.minor</c> version and the tag of its newest release, by <see cref="GetTags"/> order.</returns>
+    /// <returns>
+    /// The <c>major.minor</c> version and its latest tag, versions ordered by their newest commit, newest first.
+    /// </returns>
     public static IEnumerable<(string name, string release)> GetLatestVersions(this Repository unityRepository)
     {
         return [.. unityRepository
             .GetTags()
-            .Select(release => (isVersion: TryGetShortVersion(release, out string name), name, release))
+            .Select(release => (isVersion: TryGetVersion(release, out string name, out int patch), name, patch, release))
             .Where(version => version.isVersion)
             .GroupBy(version => version.name)
-            .Select(version => (version.Key, version.First().release))];
+            // OrderByDescending is stable: tags of the same patch keep GetTags' order, newest commit first.
+            .Select(version => (version.Key, version.OrderByDescending(tag => tag.patch).First().release))];
     }
 
     /// <summary>
@@ -88,11 +93,27 @@ internal static partial class RepositoryExtensions
     /// <returns><c>true</c> when the tag contains a <c>major.minor.patch</c> version.</returns>
     public static bool TryGetShortVersion(string repositoryTag, out string shortVersion)
     {
+        return TryGetVersion(repositoryTag, out shortVersion, out _);
+    }
+
+    /// <summary>
+    /// Reads the <c>major.minor</c> version and the patch number from a repository tag.
+    /// </summary>
+    /// <param name="repositoryTag">The tag, e.g. <c>6000.0.1f1</c>.</param>
+    /// <param name="shortVersion">The <c>major.minor</c> version, e.g. <c>6000.0</c>, or empty when the tag has none.</param>
+    /// <param name="patch">The patch number, e.g. <c>1</c>, or <c>0</c> when the tag has none.</param>
+    /// <returns><c>true</c> when the tag contains a <c>major.minor.patch</c> version.</returns>
+    private static bool TryGetVersion(string repositoryTag, out string shortVersion, out int patch)
+    {
         Match versionMatch = VersionRegex().Match(repositoryTag);
 
         shortVersion = versionMatch.Success
             ? $"{versionMatch.Groups["majorVersion"].Value}.{versionMatch.Groups["minorVersion"].Value}"
             : string.Empty;
+
+        patch = versionMatch.Success && int.TryParse(versionMatch.Groups["patchVersion"].ValueSpan, CultureInfo.InvariantCulture, out int value)
+            ? value
+            : 0;
 
         return versionMatch.Success;
     }

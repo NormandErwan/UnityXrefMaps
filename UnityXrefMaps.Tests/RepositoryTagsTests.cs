@@ -52,6 +52,22 @@ public sealed class RepositoryTagsTests : IDisposable
     }
 
     [Fact]
+    public void GetLatestVersions_LowerPatchOnNewerCommit_ReturnsHighestPatch()
+    {
+        using Repository repository = InitTagged("2022.3.63f1", "2022.3.62f1");
+
+        Assert.Equal([("2022.3", "2022.3.63f1")], repository.GetLatestVersions());
+    }
+
+    [Fact]
+    public void GetLatestVersions_SamePatchWithSuffixes_ReturnsNewestCommit()
+    {
+        using Repository repository = InitTagged("6000.7.0b11", "6000.7.0a1", "6000.7.0f1", "6000.7.0b2");
+
+        Assert.Equal([("6000.7", "6000.7.0b2")], repository.GetLatestVersions());
+    }
+
+    [Fact]
     public void GetLatestVersions_TagsWithoutMajorMinorPatch_AreIgnored()
     {
         using Repository repository = InitTagged("1.0.0", "latest", "1.1.0", "1.2");
