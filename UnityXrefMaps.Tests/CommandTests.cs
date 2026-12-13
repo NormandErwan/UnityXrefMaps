@@ -88,8 +88,8 @@ apiRules:
             Output = new CustomStringWriter(logger, LogLevel.Information),
         };
 
-        // Both versions are documented on docs.unity.com, the default --apiUrl: 6000.1 is not.
-        string[] testedVersions = ["6000.0.1f1", "6000.3.0f1"];
+        // Without --apiUrl, 6000.1 links to docs.unity3d.com and 6000.3 to docs.unity.com: both formats are checked online.
+        string[] testedVersions = ["6000.1.1f1", "6000.3.0f1"];
 
         BuildCommand buildCommand = new(loggerFactory);
 
