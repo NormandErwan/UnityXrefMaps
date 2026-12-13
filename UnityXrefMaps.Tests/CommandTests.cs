@@ -237,6 +237,17 @@ apiRules:
 
         string[] testedVersions = ["1.14.0", "1.14.2"];
 
+        // Both versions link to the 1.14 documentation. A type, two overloads of a method and a constructor, whose
+        // anchor is built from its uid.
+        const string ApiUrl = "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/api/";
+        Dictionary<string, string> expectedHrefs = new()
+        {
+            ["UnityEngine.InputSystem.InputActionAsset"] = ApiUrl + "UnityEngine.InputSystem.InputActionAsset.html",
+            ["UnityEngine.InputSystem.InputActionAsset.FindAction(System.Guid)"] = ApiUrl + "UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_FindAction_System_Guid_",
+            ["UnityEngine.InputSystem.InputActionAsset.FindAction(System.String,System.Boolean)"] = ApiUrl + "UnityEngine.InputSystem.InputActionAsset.html#UnityEngine_InputSystem_InputActionAsset_FindAction_System_String_System_Boolean_",
+            ["UnityEngine.InputSystem.InputAction.#ctor"] = ApiUrl + "UnityEngine.InputSystem.InputAction.html#UnityEngine_InputSystem_InputAction__ctor",
+        };
+
         BuildCommand buildCommand = new(loggerFactory);
 
         string xrefDirectoryName = "test";
@@ -289,8 +300,7 @@ apiRules:
 
             XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
-            Assert.NotNull(xrefMap.References);
-            Assert.NotEmpty(xrefMap.References);
+            AssertHrefs(xrefMap, expectedHrefs);
 
             string[] testArgs = [
                 "--xrefPath",
