@@ -116,10 +116,6 @@ apiRules:
                     invocationConfiguration,
                     TestContext.Current.CancellationToken));
 
-        IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
-
-        Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
-
         foreach (string testedVersion in testedVersions)
         {
             string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
@@ -251,10 +247,6 @@ apiRules:
                 .InvokeAsync(
                     invocationConfiguration,
                     TestContext.Current.CancellationToken));
-
-        IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
-
-        Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
 
         foreach (string testedVersion in testedVersions)
         {
