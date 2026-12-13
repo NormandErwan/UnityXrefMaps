@@ -119,7 +119,34 @@ public class XRefHrefFixerTests
         };
 
         // docs.unity.com keeps every namespace in its paths: the namespaces to trim are ignored.
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false, s_namespaces));
+    }
+
+    // The namespaces of the docs.unity.com cases, as the N: references of a map give them.
+    private static readonly HashSet<string> s_namespaces =
+    [
+        "Unity.Collections", "Unity.Collections.LowLevel.Unsafe", "Unity.IntegerTime", "UnityEditor", "UnityEditor.Search",
+        "UnityEngine", "UnityEngine.Experimental.Rendering", "UnityEngine.LowLevelPhysics2D", "UnityEngine.Rendering",
+        "UnityEngine.UIElements",
+    ];
+
+    // Types nested twice or more, each checked online (status 200) on 2026-12-13: docs.unity.com keeps the outermost type
+    // as its own path segment and joins the names of the nested types into the next one.
+    [Theory]
+    [InlineData("T:UnityEngine.LowLevelPhysics2D.PhysicsQuery.TimeOfImpactResult.State", "unityengine/lowlevelphysics2d/physicsquery/timeofimpactresultstate")]
+    [InlineData("F:UnityEngine.LowLevelPhysics2D.PhysicsShape.SurfaceMaterial.MixingMode.Mean", "unityengine/lowlevelphysics2d/physicsshape/surfacematerialmixingmode/mean")]
+    [InlineData("M:UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose", "unityeditor/typecache/methodcollectionenumerator/dispose")]
+    public void Unity_Fix_DocsUnityCom_NestedTwice_JoinsNestedTypeNames(string commentId, string expectedPage)
+    {
+        const string apiUrl = "https://docs.unity.com/en-us/engine/6000.3/script-reference/";
+
+        XrefMapReference xrefMapReference = new()
+        {
+            Name = "name",
+            CommentId = commentId,
+        };
+
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false, s_namespaces));
     }
 
     [Theory]

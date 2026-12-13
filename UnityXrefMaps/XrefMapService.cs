@@ -37,7 +37,14 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     {
         List<XrefMapReference> fixedReferences = [];
 
-        foreach (XrefMapReference reference in references)
+        XrefMapReference[] allReferences = [.. references];
+
+        // A docs.unity.com href needs to know where the namespace of a uid ends.
+        HashSet<string> namespaces = [.. allReferences
+            .Where(reference => reference.CommentId?.StartsWith("N:", StringComparison.Ordinal) == true)
+            .Select(reference => reference.CommentId![2..])];
+
+        foreach (XrefMapReference reference in allReferences)
         {
             if (reference.CommentId is null)
             {
@@ -54,7 +61,7 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
 
             try
             {
-                reference.Href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, isPackage);
+                reference.Href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, isPackage, namespaces);
 
                 fixedReferences.Add(reference);
             }
