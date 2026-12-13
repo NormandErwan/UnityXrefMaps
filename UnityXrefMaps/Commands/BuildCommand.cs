@@ -1,5 +1,6 @@
 using System.CommandLine;
 using System.Globalization;
+using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LibGit2Sharp;
@@ -11,7 +12,9 @@ namespace UnityXrefMaps.Commands;
 
 internal sealed class BuildCommand : RootCommand
 {
+    // The help shows the package description, set once in UnityXrefMaps.csproj.
     public BuildCommand(ILoggerFactory loggerFactory)
+        : base(typeof(BuildCommand).Assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description ?? string.Empty)
     {
         Option<string> repositoryUrlOption = new("--repositoryUrl")
         {
