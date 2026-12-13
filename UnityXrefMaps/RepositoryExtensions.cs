@@ -72,9 +72,9 @@ internal static partial class RepositoryExtensions
     /// </remarks>
     /// <param name="unityRepository">The <see cref="Repository"/> whose tags are read.</param>
     /// <returns>
-    /// The <c>major.minor</c> version and its latest tag, versions ordered by their newest commit, newest first.
+    /// The versions, ordered by their newest commit, newest first.
     /// </returns>
-    public static IEnumerable<(string name, string release)> GetLatestVersions(this Repository unityRepository)
+    public static IEnumerable<UnityVersion> GetLatestVersions(this Repository unityRepository)
     {
         return [.. unityRepository
             .GetTags()
@@ -82,7 +82,7 @@ internal static partial class RepositoryExtensions
             .Where(version => version.isVersion)
             .GroupBy(version => version.name)
             // OrderByDescending is stable: tags of the same patch keep GetTags' order, newest commit first.
-            .Select(version => (version.Key, version.OrderByDescending(tag => tag.patch).First().release))];
+            .Select(version => new UnityVersion(version.Key, version.OrderByDescending(tag => tag.patch).First().release))];
     }
 
     /// <summary>

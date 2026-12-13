@@ -156,6 +156,29 @@ public sealed class BuildCommandTests : IDisposable
     }
 
     [Fact]
+    public async Task RepositoryTags_NotSet_SkipsVersionsPastTheirEndOfSupportDate()
+    {
+        const string unsupportedTag = "1.0.0";
+        const string supportedTag = "1.1.0";
+
+        string sourceRepositoryPath = await CreateSampleRepositoryAsync(unsupportedTag, supportedTag);
+        string docFxFilePath = await WriteSampleDocFxConfigurationAsync();
+        string xrefMapsPath = Path.Combine(_rootPath, "maps", "{0}", "xrefmap.yml");
+        string endOfSupportFilePath = Path.Combine(_rootPath, "endOfSupport.json");
+
+        await File.WriteAllTextAsync(
+            endOfSupportFilePath,
+            """{ "packages": { "com.example": { "1.0": "2000-01-01" } } }""",
+            TestContext.Current.CancellationToken);
+
+        int exitCode = await InvokeBuildWithArgumentsAsync(sourceRepositoryPath, docFxFilePath, xrefMapsPath, ["--endOfSupportFilePath", endOfSupportFilePath]);
+
+        Assert.Equal(0, exitCode);
+        Assert.True(File.Exists(string.Format(CultureInfo.InvariantCulture, xrefMapsPath, supportedTag)));
+        Assert.False(File.Exists(string.Format(CultureInfo.InvariantCulture, xrefMapsPath, unsupportedTag)));
+    }
+
+    [Fact]
     public async Task DocFxConfiguration_SourcesDeclaredOnlyForDebug_GeneratesXrefMap()
     {
         // UnityCsReference 2019.1 and 2019.2 declare every <Compile> item for Debug|AnyCPU only (#97).
@@ -280,7 +303,13 @@ public sealed class BuildCommandTests : IDisposable
     /// <summary>
     /// Runs the build command on the sample repository; no <paramref name="repositoryTags"/> lets it pick the tags.
     /// </summary>
-    private async Task<int> InvokeBuildAsync(string sourceRepositoryPath, string docFxFilePath, string xrefMapsPath, params string[] repositoryTags)
+    private Task<int> InvokeBuildAsync(string sourceRepositoryPath, string docFxFilePath, string xrefMapsPath, params string[] repositoryTags)
+    {
+        return InvokeBuildWithArgumentsAsync(sourceRepositoryPath, docFxFilePath, xrefMapsPath, [], repositoryTags);
+    }
+
+    private async Task<int> InvokeBuildWithArgumentsAsync(
+        string sourceRepositoryPath, string docFxFilePath, string xrefMapsPath, string[] extraArguments, params string[] repositoryTags)
     {
         BuildCommand buildCommand = new(new LoggerFactory());
 
@@ -293,6 +322,7 @@ public sealed class BuildCommandTests : IDisposable
             "--apiUrl", "https://docs.unity3d.com/Packages/com.example@{0}/api/",
             "--docFxConfigurationFilePath", docFxFilePath,
             "--xrefMapsPath", xrefMapsPath,
+            .. extraArguments,
         ];
 
         return await buildCommand.Parse(arguments).InvokeAsync(cancellationToken: TestContext.Current.CancellationToken);

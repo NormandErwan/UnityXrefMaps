@@ -36,7 +36,8 @@ internal sealed class BuildCommand : RootCommand
         {
             Description = "The repository tags to use to generate the xrefmap file. " +
                 "That is, the versions of the Unity editor (6000.0.1f1, 6000.1.1f1) or the versions of the Unity package (1.0.0, 1.1.0). " +
-                "If not set, it will resolve all tags in the repository and generate a xrefmap file for each x.y (examples: 6000.0, 6000.1) based on the most recent patch."
+                "If not set, it will resolve all tags in the repository and generate a xrefmap file for each x.y (examples: 6000.0, 6000.1) based on the most recent patch, " +
+                "except the versions past their end of support date (see --endOfSupportFilePath)."
         };
         Option<string> apiUrlOption = new("--apiUrl")
         {
@@ -71,6 +72,8 @@ internal sealed class BuildCommand : RootCommand
             DefaultValueFactory = _ => Constants.DefaultPackageRegex
         };
 
+        Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create("Used only when --repositoryTags is not set.");
+
         Options.Add(repositoryUrlOption);
         Options.Add(repositoryBranchOption);
         Options.Add(repositoryPathOption);
@@ -81,6 +84,7 @@ internal sealed class BuildCommand : RootCommand
         Options.Add(xrefMapsPathOption);
         Options.Add(trimNamespacesOption);
         Options.Add(packageRegexOption);
+        Options.Add(endOfSupportFilePathOption);
 
         SetAction(async (parseResult, cancellationToken) =>
         {
@@ -98,6 +102,7 @@ internal sealed class BuildCommand : RootCommand
             string xrefMapsPath = parseResult.GetRequiredValue(xrefMapsPathOption);
             string[]? trimNamespaces = parseResult.GetValue(trimNamespacesOption);
             string packageRegex = parseResult.GetRequiredValue(packageRegexOption);
+            string? endOfSupportFilePath = parseResult.GetValue(endOfSupportFilePathOption);
 
             bool isPackage = Regex.IsMatch(apiUrl, packageRegex);
 
@@ -120,6 +125,15 @@ internal sealed class BuildCommand : RootCommand
             string generatedDocsPath = Path.Combine(docFxFileDirectoryPath, docFxDestination);
             string generatedXrefMapPath = Path.Combine(generatedDocsPath, Constants.DefaultXrefMapFileName);
 
+            // Read before the sync, so that an invalid file fails the build before a long clone.
+            EndOfSupport? endOfSupport = null;
+
+            if ((repositoryTags == null || repositoryTags.Length == 0)
+                && !EndOfSupportOption.TryLoad(endOfSupportFilePath, logger, out endOfSupport))
+            {
+                return 1;
+            }
+
             if (logger.IsEnabled(LogLevel.Information))
             {
                 logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(repositoryPath));
@@ -134,12 +148,12 @@ internal sealed class BuildCommand : RootCommand
                 docFxArguments += ' ' + docFxAdditionalArguments;
             }
 
-            if (repositoryTags == null || repositoryTags.Length == 0)
-            {
-                repositoryTags = [.. repository.GetLatestVersions().Select(v => v.release)];
-            }
+            // endOfSupport is loaded only when no tag is given.
+            string[] tagsToBuild = endOfSupport is null
+                ? repositoryTags ?? []
+                : GetSupportedTags(repository, endOfSupport, apiUrl, isPackage, logger);
 
-            foreach (string repositoryTag in repositoryTags)
+            foreach (string repositoryTag in tagsToBuild)
             {
                 if (!RepositoryExtensions.TryGetShortVersion(repositoryTag, out string shortVersion))
                 {
@@ -249,5 +263,29 @@ internal sealed class BuildCommand : RootCommand
 
             return result ? 0 : 1;
         });
+    }
+
+    /// <summary>
+    /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="repository"/> that is still
+    /// supported, and logs the skipped versions.
+    /// </summary>
+    private static string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport, string apiUrl, bool isPackage, ILogger logger)
+    {
+        DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
+        List<string> supportedTags = [];
+
+        foreach (UnityVersion version in repository.GetLatestVersions())
+        {
+            if (endOfSupport.IsSupported(version, apiUrl, isPackage, today))
+            {
+                supportedTags.Add(version.Raw);
+            }
+            else if (logger.IsEnabled(LogLevel.Information))
+            {
+                logger.LogInformation("Skipping '{ShortVersion}': past its end of support date", version.ShortVersion);
+            }
+        }
+
+        return [.. supportedTags];
     }
 }

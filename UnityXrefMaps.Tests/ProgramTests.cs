@@ -38,14 +38,15 @@ public sealed class ProgramTests : IDisposable
 
         using (var repository = new Repository(_path))
         {
-            repository.ApplyTag("6000.0.1f1", TestRepository.Commit(repository, "1", DateTimeOffset.UnixEpoch).Sha);
+            // A version absent from the shipped end of support file, so that it is never skipped.
+            repository.ApplyTag("9999.0.1f1", TestRepository.Commit(repository, "1", DateTimeOffset.UnixEpoch).Sha);
         }
 
         (int exitCode, string output) = await RunTool("versions", "--repositoryPath", _path);
 
         // The workflow parses the whole standard output as JSON: a log line there would break it.
         Assert.Equal(0, exitCode);
-        Assert.Equal("""[{"ShortVersion":"6000.0","Raw":"6000.0.1f1"}]""", output.Trim());
+        Assert.Equal("""[{"ShortVersion":"9999.0","Raw":"9999.0.1f1"}]""", output.Trim());
         Assert.Equal(JsonValueKind.Array, JsonDocument.Parse(output).RootElement.ValueKind);
     }
 
