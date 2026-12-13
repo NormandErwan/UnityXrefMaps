@@ -16,10 +16,15 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
     /// </summary>
     private const int TestMaxAttempts = 8;
 
-    private readonly string _repositoryDirectoryPath = Guid.NewGuid().ToString();
-    private readonly string _xrefDirectoryPath = Guid.NewGuid().ToString();
-    private readonly string _docFxFilePath = Guid.NewGuid().ToString() + "_config.json";
-    private readonly string _docFxFilterFilePath = Guid.NewGuid().ToString() + "_filter_config.yml";
+    // DocFX resolves the paths of its configuration file relative to this file: keep them next to it.
+    private const string RepositoryDirectoryName = "repository";
+    private const string DocFxFilterFileName = "filter_config.yml";
+
+    private readonly string _workingDirectoryPath = TestRepository.NewTempPath();
+    private string _repositoryDirectoryPath = null!;
+    private string _xrefDirectoryPath = null!;
+    private string _docFxFilePath = null!;
+    private string _docFxFilterFilePath = null!;
 
     private sealed class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
     {
@@ -39,8 +44,8 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
     {
         string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
 
-        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
-        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", RepositoryDirectoryName + '/');
+        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", DocFxFilterFileName);
 
         await File.WriteAllTextAsync(_docFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
 
@@ -171,8 +176,8 @@ apiRules:
         string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
 
         docFxFileContent = docFxFileContent.Replace("UnityCsReference/Projects/CSharp/*.csproj", "UnityCsReference/InputSystem/**/*.cs");
-        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
-        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", RepositoryDirectoryName + '/');
+        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", DocFxFilterFileName);
 
         await File.WriteAllTextAsync(_docFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
 
@@ -297,30 +302,15 @@ apiRules:
         }
     }
 
-    // https://stackoverflow.com/a/1702920
-    private static void DeleteDirectory(string targetDir)
-    {
-        File.SetAttributes(targetDir, FileAttributes.Normal);
-
-        string[] files = Directory.GetFiles(targetDir);
-        string[] dirs = Directory.GetDirectories(targetDir);
-
-        foreach (string file in files)
-        {
-            File.SetAttributes(file, FileAttributes.Normal);
-            File.Delete(file);
-        }
-
-        foreach (string dir in dirs)
-        {
-            DeleteDirectory(dir);
-        }
-
-        Directory.Delete(targetDir, false);
-    }
-
     public ValueTask InitializeAsync()
     {
+        _repositoryDirectoryPath = Path.Combine(_workingDirectoryPath, RepositoryDirectoryName);
+        _xrefDirectoryPath = Path.Combine(_workingDirectoryPath, "xref");
+        _docFxFilePath = Path.Combine(_workingDirectoryPath, "config.json");
+        _docFxFilterFilePath = Path.Combine(_workingDirectoryPath, DocFxFilterFileName);
+
+        Directory.CreateDirectory(_workingDirectoryPath);
+
         return ValueTask.CompletedTask;
     }
 
@@ -333,14 +323,10 @@ apiRules:
 
     protected virtual async ValueTask DisposeAsyncCore()
     {
-        File.Delete(_docFxFilePath);
-        File.Delete(_docFxFilterFilePath);
-
         const int maxRetries = 3;
         const int delay = 500;
 
-        await DeleteDirectoryWithRetries(_repositoryDirectoryPath, maxRetries, delay);
-        await DeleteDirectoryWithRetries(_xrefDirectoryPath, maxRetries, delay);
+        await DeleteDirectoryWithRetries(_workingDirectoryPath, maxRetries, delay);
     }
 
     private async Task DeleteDirectoryWithRetries(string directoryPath, int maxRetries, int delay)
@@ -353,7 +339,7 @@ apiRules:
             {
                 output.WriteLine($"Trying to delete directory: {directoryPath}");
 
-                DeleteDirectory(directoryPath);
+                TestRepository.Delete(directoryPath);
 
                 output.WriteLine($"Directory deleted: {directoryPath}");
 
