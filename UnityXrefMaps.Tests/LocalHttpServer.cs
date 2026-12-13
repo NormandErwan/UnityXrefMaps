@@ -33,9 +33,10 @@ internal sealed class LocalHttpServer : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        _listener.Stop();
+        // A single Close(): Dispose() after Stop() binds the port freed by Stop() again, to unregister the prefixes
+        // a second time, and throws when a parallel test holds that port (#85).
+        _listener.Close();
         await _serverLoop;
-        ((IDisposable)_listener).Dispose();
     }
 
     private async Task RunAsync()
