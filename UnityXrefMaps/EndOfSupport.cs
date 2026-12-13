@@ -48,34 +48,41 @@ internal sealed partial class EndOfSupport
     /// <exception cref="JsonException">The file is not valid JSON, or a date is not <c>yyyy-MM-dd</c>.</exception>
     public static EndOfSupport Load(Stream stream)
     {
-        return JsonSerializer.Deserialize(stream, EndOfSupportJsonSerializerContext.Default.EndOfSupport)
+        EndOfSupport endOfSupport = JsonSerializer.Deserialize(stream, EndOfSupportJsonSerializerContext.Default.EndOfSupport)
             ?? throw new InvalidDataException("The end of support file holds no JSON object");
+
+        // A section set to null in the file is read as an empty one, so that both are never null.
+        return new EndOfSupport
+        {
+            Editor = endOfSupport.Editor ?? [],
+            Packages = endOfSupport.Packages ?? []
+        };
     }
 
     /// <summary>
-    /// Splits <paramref name="versions"/> into the supported ones and the ones past their end of support date.
+    /// Tells whether <paramref name="version"/> is supported on <paramref name="today"/>: it is not past its end of
+    /// support date, or it has none.
     /// </summary>
-    /// <param name="versions">The <c>major.minor</c> versions and their tag, as given by
-    /// <see cref="RepositoryExtensions.GetLatestVersions"/>.</param>
+    /// <param name="version">The version, as given by <see cref="RepositoryExtensions.GetLatestVersions"/>.</param>
     /// <param name="apiUrl">The documentation URL of the build: a package URL (<c>…/com.unity.inputsystem@{0}/…</c>)
     /// selects the dates of that package, any other URL the Unity editor dates.</param>
-    /// <param name="today">The date to compare the end of support dates with.</param>
-    /// <returns>Both lists, each in the order of <paramref name="versions"/>.</returns>
-    public (IReadOnlyList<(string name, string release)> supported, IReadOnlyList<(string name, string release)> skipped) Filter(
-        IEnumerable<(string name, string release)> versions,
-        string apiUrl,
-        DateOnly today)
+    /// <param name="today">The date to compare the end of support date with.</param>
+    public bool IsSupported(UnityVersion version, string apiUrl, DateOnly today)
+    {
+        Dictionary<string, DateOnly>? dates = GetDates(apiUrl);
+
+        return dates is null || !dates.TryGetValue(version.ShortVersion, out DateOnly endOfSupport) || today < endOfSupport;
+    }
+
+    /// <summary>
+    /// Returns the dates of the package <paramref name="apiUrl"/> documents, or the Unity editor dates when it
+    /// documents no package. <c>null</c> for a package absent from the file.
+    /// </summary>
+    private Dictionary<string, DateOnly>? GetDates(string apiUrl)
     {
         Match packageMatch = PackageNameRegex().Match(apiUrl);
 
-        Dictionary<string, DateOnly>? dates = packageMatch.Success
-            ? Packages?.GetValueOrDefault(packageMatch.Groups["name"].Value)
-            : Editor;
-
-        ILookup<bool, (string name, string release)> isSupported = versions.ToLookup(
-            version => dates is null || !dates.TryGetValue(version.name, out DateOnly endOfSupport) || today < endOfSupport);
-
-        return ([.. isSupported[true]], [.. isSupported[false]]);
+        return packageMatch.Success ? Packages.GetValueOrDefault(packageMatch.Groups["name"].Value) : Editor;
     }
 
     // The path segment before '@' names the package: https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/

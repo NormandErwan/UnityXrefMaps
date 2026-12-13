@@ -69,8 +69,7 @@ internal sealed class BuildCommand : RootCommand
             DefaultValueFactory = _ => Constants.DefaultPackageRegex
         };
 
-        Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create();
-        endOfSupportFilePathOption.Description += " Used only when --repositoryTags is not set.";
+        Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create("Used only when --repositoryTags is not set.");
 
         Options.Add(repositoryUrlOption);
         Options.Add(repositoryBranchOption);
@@ -146,23 +145,12 @@ internal sealed class BuildCommand : RootCommand
                 docFxArguments += ' ' + docFxAdditionalArguments;
             }
 
-            if (endOfSupport is not null)
-            {
-                (IReadOnlyList<(string name, string release)> supported, IReadOnlyList<(string name, string release)> skipped) =
-                    endOfSupport.Filter(repository.GetLatestVersions(), apiUrl, DateOnly.FromDateTime(DateTime.UtcNow));
+            // endOfSupport is loaded only when no tag is given.
+            string[] tagsToBuild = endOfSupport is null
+                ? repositoryTags ?? []
+                : GetSupportedTags(repository, endOfSupport, apiUrl, logger);
 
-                foreach ((string name, _) in skipped)
-                {
-                    if (logger.IsEnabled(LogLevel.Information))
-                    {
-                        logger.LogInformation("Skipping '{ShortVersion}': past its end of support date", name);
-                    }
-                }
-
-                repositoryTags = [.. supported.Select(v => v.release)];
-            }
-
-            foreach (string repositoryTag in repositoryTags)
+            foreach (string repositoryTag in tagsToBuild)
             {
                 if (!RepositoryExtensions.TryGetShortVersion(repositoryTag, out string shortVersion))
                 {
@@ -272,5 +260,29 @@ internal sealed class BuildCommand : RootCommand
 
             return result ? 0 : 1;
         });
+    }
+
+    /// <summary>
+    /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="repository"/> that is still
+    /// supported, and logs the skipped versions.
+    /// </summary>
+    private static string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport, string apiUrl, ILogger logger)
+    {
+        DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
+        List<string> supportedTags = [];
+
+        foreach (UnityVersion version in repository.GetLatestVersions())
+        {
+            if (endOfSupport.IsSupported(version, apiUrl, today))
+            {
+                supportedTags.Add(version.Raw);
+            }
+            else if (logger.IsEnabled(LogLevel.Information))
+            {
+                logger.LogInformation("Skipping '{ShortVersion}': past its end of support date", version.ShortVersion);
+            }
+        }
+
+        return [.. supportedTags];
     }
 }

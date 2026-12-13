@@ -60,11 +60,10 @@ internal sealed class VersionsCommand : Command
 
             using Repository repository = new(repositoryPath);
 
-            // The skipped versions are not logged: the console logger writes to the standard output, which holds the JSON.
-            (IReadOnlyList<(string name, string release)> supported, _) =
-                endOfSupport.Filter(repository.GetLatestVersions(), apiUrl, DateOnly.FromDateTime(DateTime.UtcNow));
+            DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
 
-            UnityVersion[] versions = [.. supported.Select(v => new UnityVersion(v.name, v.release))];
+            // The skipped versions are not logged: the console logger writes to the standard output, which holds the JSON.
+            UnityVersion[] versions = [.. repository.GetLatestVersions().Where(version => endOfSupport.IsSupported(version, apiUrl, today))];
 
             parseResult.InvocationConfiguration.Output.WriteLine(JsonSerializer.Serialize(versions, VersionsJsonSerializerContext.Default.UnityVersionArray));
 
@@ -72,13 +71,6 @@ internal sealed class VersionsCommand : Command
         });
     }
 }
-
-/// <summary>
-/// A <c>major.minor</c> version and the tag of its newest release.
-/// </summary>
-/// <param name="ShortVersion">The <c>major.minor</c> version, e.g. <c>6000.0</c>.</param>
-/// <param name="Raw">The tag, e.g. <c>6000.0.1f1</c>.</param>
-internal sealed record UnityVersion(string ShortVersion, string Raw);
 
 [JsonSerializable(typeof(UnityVersion[]))]
 internal sealed partial class VersionsJsonSerializerContext : JsonSerializerContext

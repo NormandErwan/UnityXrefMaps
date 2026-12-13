@@ -12,13 +12,16 @@ namespace UnityXrefMaps.Commands;
 /// </summary>
 internal static class EndOfSupportOption
 {
-    public static Option<string?> Create()
+    /// <param name="usage">A sentence appended to the description, telling when the command reads the file.</param>
+    public static Option<string?> Create(string? usage = null)
     {
+        string description = "The JSON file of the end of support date of each major.minor version, of the Unity editor " +
+            "and of Unity packages: a version is skipped from its date on, a version absent from the file is kept. " +
+            $"If not set, the {EndOfSupport.DefaultFileName} shipped with the tool is used.";
+
         return new Option<string?>("--endOfSupportFilePath")
         {
-            Description = "The JSON file of the end of support date of each major.minor version, of the Unity editor " +
-                "and of Unity packages: a version is skipped from its date on, a version absent from the file is kept. " +
-                $"If not set, the {EndOfSupport.DefaultFileName} shipped with the tool is used."
+            Description = usage is null ? description : $"{description} {usage}"
         };
     }
 

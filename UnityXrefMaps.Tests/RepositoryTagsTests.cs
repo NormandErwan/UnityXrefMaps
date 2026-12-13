@@ -40,7 +40,7 @@ public sealed class RepositoryTagsTests : IDisposable
     {
         using Repository repository = InitTagged("1.10.0", "1.10.1", "1.11.0-preview.1", "1.11.0");
 
-        Assert.Equal([("1.11", "1.11.0"), ("1.10", "1.10.1")], repository.GetLatestVersions());
+        Assert.Equal([new UnityVersion("1.11", "1.11.0"), new UnityVersion("1.10", "1.10.1")], repository.GetLatestVersions());
     }
 
     [Fact]
@@ -48,7 +48,7 @@ public sealed class RepositoryTagsTests : IDisposable
     {
         using Repository repository = InitTagged("2022.3.0f1", "2022.3.1f1", "6000.0.0f1", "6000.0.1f1", "6000.1.0b2");
 
-        Assert.Equal([("6000.1", "6000.1.0b2"), ("6000.0", "6000.0.1f1"), ("2022.3", "2022.3.1f1")], repository.GetLatestVersions());
+        Assert.Equal([new UnityVersion("6000.1", "6000.1.0b2"), new UnityVersion("6000.0", "6000.0.1f1"), new UnityVersion("2022.3", "2022.3.1f1")], repository.GetLatestVersions());
     }
 
     [Fact]
@@ -56,7 +56,7 @@ public sealed class RepositoryTagsTests : IDisposable
     {
         using Repository repository = InitTagged("2022.3.63f1", "2022.3.62f1");
 
-        Assert.Equal([("2022.3", "2022.3.63f1")], repository.GetLatestVersions());
+        Assert.Equal([new UnityVersion("2022.3", "2022.3.63f1")], repository.GetLatestVersions());
     }
 
     [Fact]
@@ -64,7 +64,7 @@ public sealed class RepositoryTagsTests : IDisposable
     {
         using Repository repository = InitTagged("6000.7.0b11", "6000.7.0a1", "6000.7.0f1", "6000.7.0b2");
 
-        Assert.Equal([("6000.7", "6000.7.0b2")], repository.GetLatestVersions());
+        Assert.Equal([new UnityVersion("6000.7", "6000.7.0b2")], repository.GetLatestVersions());
     }
 
     [Fact]
@@ -72,7 +72,7 @@ public sealed class RepositoryTagsTests : IDisposable
     {
         using Repository repository = InitTagged("1.0.0", "latest", "1.1.0", "1.2");
 
-        Assert.Equal([("1.1", "1.1.0"), ("1.0", "1.0.0")], repository.GetLatestVersions());
+        Assert.Equal([new UnityVersion("1.1", "1.1.0"), new UnityVersion("1.0", "1.0.0")], repository.GetLatestVersions());
     }
 
     /// <summary>
