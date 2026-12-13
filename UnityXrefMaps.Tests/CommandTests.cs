@@ -57,6 +57,10 @@ apiRules:
       uidRegex: ^UnityEngine\.Vector2$
   - include:
       uidRegex: ^UnityEngine\.Vector3$
+  - include:
+      uidRegex: ^UnityEngine\.Vector3\.Lerp\(
+  - include:
+      uidRegex: ^UnityEngine\.Vector3\.#ctor
   - exclude:
       uidRegex: .*
 """;
@@ -89,7 +93,26 @@ apiRules:
         };
 
         // Without --apiUrl, 6000.1 links to docs.unity3d.com and 6000.3 to docs.unity.com: both formats are checked online.
-        string[] testedVersions = ["6000.1.1f1", "6000.3.0f1"];
+        // A type, a method and the two overloads of a constructor; only docs.unity3d.com trims UnityEngine from the href.
+        Dictionary<string, Dictionary<string, string>> expectedHrefs = new()
+        {
+            ["6000.1.1f1"] = new()
+            {
+                ["UnityEngine.Vector3"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3.html",
+                ["UnityEngine.Vector3.Lerp(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3.Lerp.html",
+                ["UnityEngine.Vector3.#ctor(System.Single,System.Single)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3-ctor.html",
+                ["UnityEngine.Vector3.#ctor(System.Single,System.Single,System.Single)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3-ctor.html",
+            },
+            ["6000.3.0f1"] = new()
+            {
+                ["UnityEngine.Vector3"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3",
+                ["UnityEngine.Vector3.Lerp(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/lerp",
+                ["UnityEngine.Vector3.#ctor(System.Single,System.Single)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/ctor",
+                ["UnityEngine.Vector3.#ctor(System.Single,System.Single,System.Single)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/ctor",
+            },
+        };
+
+        string[] testedVersions = [.. expectedHrefs.Keys];
 
         BuildCommand buildCommand = new(loggerFactory);
 
@@ -139,12 +162,7 @@ apiRules:
 
             XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
-            Assert.NotNull(xrefMap.References);
-            Assert.Equal(3, xrefMap.References.Length);
-
-            Assert.Equal("UnityEngine", xrefMap.References[0].Uid);
-            Assert.Equal("UnityEngine.Vector2", xrefMap.References[1].Uid);
-            Assert.Equal("UnityEngine.Vector3", xrefMap.References[2].Uid);
+            AssertHrefs(xrefMap, expectedHrefs[testedVersion]);
 
             string[] testArgs = [
                 "--xrefPath",
@@ -290,6 +308,21 @@ apiRules:
                         TestContext.Current.CancellationToken));
 
             Assert.Equal(0, fakeLogCollector.Count);
+        }
+    }
+
+    /// <summary>
+    /// Asserts that <paramref name="xrefMap"/> holds each uid of <paramref name="expectedHrefs"/> once, with its href.
+    /// </summary>
+    private static void AssertHrefs(XrefMap xrefMap, Dictionary<string, string> expectedHrefs)
+    {
+        Assert.NotNull(xrefMap.References);
+
+        foreach ((string uid, string href) in expectedHrefs)
+        {
+            XrefMapReference reference = Assert.Single(xrefMap.References, r => r.Uid == uid);
+
+            Assert.Equal(href, reference.Href);
         }
     }
 
