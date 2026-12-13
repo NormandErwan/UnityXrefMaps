@@ -11,20 +11,9 @@ namespace UnityXrefMaps.Tests;
 
 public sealed class BuildCommandTests : IDisposable
 {
-    private readonly string _rootPath = Path.Combine(Path.GetTempPath(), "UnityXrefMaps.Tests", Guid.NewGuid().ToString());
+    private readonly string _rootPath = TestRepository.NewTempPath();
 
-    public void Dispose()
-    {
-        if (Directory.Exists(_rootPath))
-        {
-            foreach (string filePath in Directory.EnumerateFiles(_rootPath, "*", SearchOption.AllDirectories))
-            {
-                File.SetAttributes(filePath, FileAttributes.Normal);
-            }
-
-            Directory.Delete(_rootPath, recursive: true);
-        }
-    }
+    public void Dispose() => TestRepository.Delete(_rootPath);
 
     [Fact]
     public void TrimNamespaces_NotSet_IsEmpty()
@@ -81,8 +70,7 @@ public sealed class BuildCommandTests : IDisposable
 
         using (Repository sourceRepository = new(sourceRepositoryPath))
         {
-            Signature signature = new("test", "test@example.com", DateTimeOffset.Now);
-            Commit commit = sourceRepository.Commit("init", signature, signature, new CommitOptions { AllowEmptyCommit = true });
+            Commit commit = TestRepository.Commit(sourceRepository, "init", DateTimeOffset.Now);
             sourceRepository.Refs.UpdateTarget("HEAD", $"refs/heads/{branch}");
             sourceRepository.Branches.Add(branch, commit, allowOverwrite: true);
             sourceRepository.ApplyTag(invalidTag);
@@ -216,8 +204,7 @@ public sealed class BuildCommandTests : IDisposable
         using (Repository sourceRepository = new(sourceRepositoryPath))
         {
             LibGit2Sharp.Commands.Stage(sourceRepository, "*");
-            Signature signature = new("test", "test@example.com", DateTimeOffset.Now);
-            Commit commit = sourceRepository.Commit("init", signature, signature);
+            Commit commit = TestRepository.Commit(sourceRepository, "init", DateTimeOffset.Now);
             sourceRepository.Refs.UpdateTarget("HEAD", $"refs/heads/{SampleBranch}");
             sourceRepository.Branches.Add(SampleBranch, commit, allowOverwrite: true);
             sourceRepository.ApplyTag(tag);
@@ -271,8 +258,7 @@ public sealed class BuildCommandTests : IDisposable
 
         using Repository sourceRepository = new(sourceRepositoryPath);
         LibGit2Sharp.Commands.Stage(sourceRepository, "Greeter.cs");
-        Signature signature = new("test", "test@example.com", DateTimeOffset.Now);
-        Commit commit = sourceRepository.Commit("init", signature, signature);
+        Commit commit = TestRepository.Commit(sourceRepository, "init", DateTimeOffset.Now);
         sourceRepository.Refs.UpdateTarget("HEAD", $"refs/heads/{SampleBranch}");
         sourceRepository.Branches.Add(SampleBranch, commit, allowOverwrite: true);
 
