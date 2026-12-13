@@ -3,15 +3,27 @@ using YamlDotNet.Serialization;
 
 namespace UnityXrefMaps;
 
+/// <summary>
+/// Reads, fixes and writes the xref map files DocFX generates.
+/// </summary>
+/// <param name="logger">The logger of the references that are skipped.</param>
 internal sealed class XrefMapService(ILogger<XrefMapService> logger)
 {
+    /// <summary>
+    /// The YAML reader of the xref maps.
+    /// </summary>
     private readonly Deserializer _deserializer = new();
+
+    /// <summary>
+    /// The YAML writer of the xref maps.
+    /// </summary>
     private readonly Serializer _serializer = new();
 
     /// <summary>
     /// Loads a <see cref="XrefMap"/> from a file.
     /// </summary>
     /// <param name="filePath">The path of the file.</param>
+    /// <param name="cancellationToken">The token to cancel the read.</param>
     /// <returns>The loaded <see cref="XrefMap"/> from <paramref name="filePath"/>.</returns>
     /// <exception cref="InvalidDataException">The file holds no reference: empty, header only, or no or empty <c>references</c>.</exception>
     public async Task<XrefMap> Load(string filePath, CancellationToken cancellationToken = default)
@@ -30,9 +42,21 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     }
 
     /// <summary>
-    /// Fix the <see cref="XrefMapReference.Href"/> of <see cref="References"/> of this <see cref="XrefMap"/>.
+    /// Fixes the <see cref="XrefMapReference.Href"/> of the references with <see cref="XRefHrefFixer.Fix"/>, which
+    /// documents the URL layouts. The references are modified in place.
     /// </summary>
-    /// <param name="apiUrl">The URL of the online API documentation of Unity.</param>
+    /// <param name="apiUrl">
+    /// The URL of the online API documentation of Unity, already formatted with the version: see
+    /// <see cref="XRefHrefFixer.Fix"/>.
+    /// </param>
+    /// <param name="references">The references to fix, e.g. <see cref="XrefMap.References"/>.</param>
+    /// <param name="hrefNamespacesToTrim">The namespaces left out of the Unity page names, see <see cref="XRefHrefFixer.Fix"/>.</param>
+    /// <param name="isPackage"><c>true</c> when <paramref name="apiUrl"/> documents a package.</param>
+    /// <returns>
+    /// The references whose href was fixed. A reference without a comment id (logged as a warning), with an
+    /// <c>Overload:</c> comment id (see <see cref="XrefMapReference.IsValid"/>), or whose href cannot be built (logged
+    /// as a warning) is left out.
+    /// </returns>
     public IEnumerable<XrefMapReference> Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
     {
         List<XrefMapReference> fixedReferences = [];
@@ -75,9 +99,12 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     }
 
     /// <summary>
-    /// Saves this <see cref="XrefMap"/> to a file.
+    /// Saves a <see cref="XrefMap"/> to a YAML file, starting with the <c>### YamlMime:XRefMap</c> header DocFX
+    /// expects. An existing file is overwritten; its folder must exist.
     /// </summary>
     /// <param name="filePath">The path of the file.</param>
+    /// <param name="xrefMap">The map to save.</param>
+    /// <param name="cancellationToken">The token to cancel the write.</param>
     public async Task Save(string filePath, XrefMap xrefMap, CancellationToken cancellationToken = default)
     {
         string xrefMapText = "### YamlMime:XRefMap\n" + _serializer.Serialize(xrefMap);

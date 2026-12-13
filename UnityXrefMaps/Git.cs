@@ -4,6 +4,9 @@ using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps;
 
+/// <summary>
+/// Gets a local clone of a Git repository (the Unity repository or a package one), kept in sync with its remote.
+/// </summary>
 internal static class Git
 {
     /// <summary>
@@ -13,7 +16,20 @@ internal static class Git
     /// <param name="sourceUrl">The url of the repository.</param>
     /// <param name="path">The directory path where to find/clone the repository.</param>
     /// <param name="branch">The branch use on the repository.</param>
-    /// <returns>The synced repository on the latest commit of the specified branch.</returns>
+    /// <param name="logger">The logger of the clone, fetch and checkout steps and of the files deleted by the reset.</param>
+    /// <returns>
+    /// The synced repository on the latest commit of the specified branch, detached from <c>origin/{branch}</c>. The
+    /// caller owns it and disposes it.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">
+    /// <paramref name="path"/> is a non-empty folder that is not a clone of <paramref name="sourceUrl"/>: see
+    /// <see cref="PrepareCloneDirectory"/> and <see cref="EnsureOriginIs"/>. An existing repository is never reset in
+    /// this case.
+    /// </exception>
+    /// <remarks>
+    /// An existing clone is hard reset (its local changes are lost), fetched, then checked out on the remote branch:
+    /// no local branch is created or updated.
+    /// </remarks>
     public static Repository GetSyncRepository(string sourceUrl, string path, string branch, ILogger logger)
     {
         // Clone this repository to the specified branch if it doesn't exist or is not a valid repository
@@ -139,6 +155,10 @@ internal static class Git
         DeleteDirectory(path);
     }
 
+    /// <summary>
+    /// Deletes a folder and its content, including the read-only files.
+    /// </summary>
+    /// <param name="path">The directory path to delete.</param>
     private static void DeleteDirectory(string path)
     {
         // Git object files are read-only on some platforms, which blocks the deletion.

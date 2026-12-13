@@ -1,6 +1,4 @@
 using System.CommandLine;
-using System.Net;
-using System.Net.Sockets;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Testing;
@@ -13,38 +11,7 @@ public class TestCommandTests
     [Fact]
     public async Task Test_EmptyHref_ReportsInvalidAndContinuesUnderOwnCategory()
     {
-        int port = GetFreePort();
-
-        using var listener = new HttpListener();
-        listener.Prefixes.Add($"http://localhost:{port}/");
-        listener.Start();
-
-        int requestCount = 0;
-
-        Task server = Task.Run(async () =>
-        {
-            try
-            {
-                while (true)
-                {
-                    HttpListenerContext context = await listener.GetContextAsync();
-                    Interlocked.Increment(ref requestCount);
-                    context.Response.Close();
-                }
-            }
-            catch (HttpListenerException)
-            {
-                // Listener stopped.
-            }
-            catch (ObjectDisposedException)
-            {
-                // Listener disposed.
-            }
-            catch (InvalidOperationException)
-            {
-                // Listener stopped before the loop asked for the next request.
-            }
-        }, TestContext.Current.CancellationToken);
+        await using var server = new LocalHttpServer();
 
         string xrefPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".yml");
 
@@ -58,7 +25,7 @@ public class TestCommandTests
                 - uid: Empty
                   href: ''
                 - uid: Valid
-                  href: http://localhost:{port}/
+                  href: {server.Url}
                 """,
                 TestContext.Current.CancellationToken);
 
@@ -75,11 +42,8 @@ public class TestCommandTests
                 .Parse(["test", "--xrefPath", xrefPath])
                 .InvokeAsync(cancellationToken: TestContext.Current.CancellationToken);
 
-            listener.Stop();
-            await server;
-
             Assert.Equal(1, exitCode);
-            Assert.Equal(1, requestCount);
+            Assert.Equal(1, server.RequestCount);
 
             FakeLogRecord warning = Assert.Single(fakeLogCollector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Invalid URL", StringComparison.Ordinal));
             Assert.Equal(typeof(TestCommand).FullName, warning.Category);
@@ -117,13 +81,5 @@ public class TestCommandTests
         {
             File.Delete(xrefPath);
         }
-    }
-
-    private static int GetFreePort()
-    {
-        using var tcpListener = new TcpListener(IPAddress.Loopback, 0);
-        tcpListener.Start();
-
-        return ((IPEndPoint)tcpListener.LocalEndpoint).Port;
     }
 }

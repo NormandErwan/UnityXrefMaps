@@ -5,6 +5,9 @@ using Microsoft.Extensions.Logging.Console;
 
 namespace UnityXrefMaps;
 
+/// <summary>
+/// Configures the console logger the commands write to.
+/// </summary>
 internal static class ConsoleLogging
 {
     /// <summary>
@@ -16,7 +19,10 @@ internal static class ConsoleLogging
     /// Adds the console logger, writing warnings and errors as annotations when running on GitHub Actions.
     /// </summary>
     /// <param name="builder">The logging builder to add the console logger to.</param>
-    /// <param name="gitHubActions">The value of <see cref="GitHubActionsVariable"/>.</param>
+    /// <param name="gitHubActions">
+    /// The value of <see cref="GitHubActionsVariable"/>, <c>null</c> when it is not set. Only <c>true</c> (in lower
+    /// case) selects <see cref="GitHubActionsConsoleFormatter"/>; any other value keeps the default console format.
+    /// </param>
     public static void AddConsole(ILoggingBuilder builder, string? gitHubActions)
     {
         if (gitHubActions != "true")

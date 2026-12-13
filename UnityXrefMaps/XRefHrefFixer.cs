@@ -2,10 +2,84 @@ using System.Text.RegularExpressions;
 
 namespace UnityXrefMaps;
 
+/// <summary>
+/// Builds the <see cref="XrefMapReference.Href"/> of the references of a DocFX xref map, the core of the tool. DocFX
+/// generates an href that points to its own site layout; this class replaces it by the URL of the matching page of the
+/// online documentation, whose layout depends on the kind of documentation: the Unity Scripting API (the Unity
+/// repository, <c>isPackage</c> false), on docs.unity.com or on docs.unity3d.com, or the API site of a Unity package
+/// (<c>isPackage</c> true).
+/// </summary>
+/// <remarks>
+/// The href is deduced from the <see cref="XrefMapReference.CommentId"/> only, never from the DocFX href, the name or
+/// the uid of the reference. A comment id is <c>&lt;type&gt;:&lt;uid&gt;</c>, where the type is one of <c>N</c>
+/// (namespace), <c>T</c> (type), <c>M</c> (method, constructor, operator), <c>P</c> (property, indexer), <c>F</c>
+/// (field), <c>E</c> (event) or <c>Overload</c>.
+/// </remarks>
 internal static partial class XRefHrefFixer
 {
-    /// <param name="namespaces">The namespaces of the map, which tell a docs.unity.com href where the namespace of a uid
-    /// ends. Ignored for the other URLs.</param>
+    /// <summary>
+    /// Returns the URL of the online documentation page of a reference.
+    /// </summary>
+    /// <param name="apiUrl">
+    /// The root URL of the online API documentation, ending with a slash, e.g.
+    /// <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c> or
+    /// <c>https://docs.unity3d.com/6000.0/Documentation/ScriptReference/</c> for Unity, whose host picks the URL layout, or
+    /// <c>https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/</c> for a package.
+    /// </param>
+    /// <param name="xrefMapReference">The reference to build the href of; only its comment id is read.</param>
+    /// <param name="hrefNamespacesToTrim">
+    /// The namespaces the Unity Scripting API on docs.unity3d.com leaves out of its page names (e.g. <c>UnityEngine</c>).
+    /// Ignored for docs.unity.com and for a package.
+    /// </param>
+    /// <param name="isPackage"><c>true</c> to follow the URL layout of a package, <c>false</c> the one of Unity.</param>
+    /// <param name="namespaces">
+    /// The namespaces of the map, which tell a docs.unity.com href where the namespace of a uid ends. Ignored for the
+    /// other URLs.
+    /// </param>
+    /// <returns>
+    /// The absolute URL of the page, with an anchor for a package member. For Unity, a namespace, a type and a member
+    /// each have their own page. For a package, a member has the page of its declaring type.
+    /// </returns>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="xrefMapReference"/> has no comment id. <see cref="XrefMapService"/> catches it and skips the
+    /// reference.
+    /// </exception>
+    /// <exception cref="IndexOutOfRangeException">
+    /// The comment id holds no colon. <see cref="XrefMapService"/> catches it and skips the reference.
+    /// </exception>
+    /// <example>
+    /// Unity on docs.unity.com, with an <paramref name="apiUrl"/> of
+    /// <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c>:
+    /// <list type="table">
+    /// <listheader><term>Comment id</term><description>Href</description></listheader>
+    /// <item><term><c>N:UnityEngine.UIElements</c></term><description><c>.../script-reference/unityengine/uielements</c></description></item>
+    /// <item>
+    /// <term><c>M:UnityEngine.Vector3.op_Inequality(UnityEngine.Vector3,UnityEngine.Vector3)</c></term>
+    /// <description><c>.../script-reference/unityengine/vector3/op-inequality</c></description>
+    /// </item>
+    /// </list>
+    /// Unity on docs.unity3d.com, with <paramref name="hrefNamespacesToTrim"/> <c>["UnityEngine"]</c> and an <paramref name="apiUrl"/>
+    /// of <c>https://docs.unity3d.com/6000.0/Documentation/ScriptReference/</c>:
+    /// <list type="table">
+    /// <listheader><term>Comment id</term><description>Href</description></listheader>
+    /// <item><term><c>N:UnityEngine</c></term><description><c>.../ScriptReference/index.html</c></description></item>
+    /// <item><term><c>T:UnityEngine.GameObject</c></term><description><c>.../ScriptReference/GameObject.html</c></description></item>
+    /// <item>
+    /// <term><c>M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])</c></term>
+    /// <description><c>.../ScriptReference/TerrainData.SetHoles.html</c></description>
+    /// </item>
+    /// </list>
+    /// Package, with an <paramref name="apiUrl"/> of
+    /// <c>https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/</c>:
+    /// <list type="table">
+    /// <listheader><term>Comment id</term><description>Href</description></listheader>
+    /// <item><term><c>N:UnityEngine.InputSystem</c></term><description><c>.../api/UnityEngine.InputSystem.html</c></description></item>
+    /// <item>
+    /// <term><c>M:UnityEngine.InputSystem.InputActionMap.#ctor(System.String)</c></term>
+    /// <description><c>.../api/UnityEngine.InputSystem.InputActionMap.html#UnityEngine_InputSystem_InputActionMap__ctor_System_String_</c></description>
+    /// </item>
+    /// </list>
+    /// </example>
     public static string Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, bool isPackage,
         IReadOnlySet<string>? namespaces = null)
     {
@@ -154,6 +228,56 @@ internal static partial class XRefHrefFixer
         return memberNameStart < 0 ? string.Empty : memberFullName[..memberNameStart];
     }
 
+    /// <summary>
+    /// Returns the href of a Unity Scripting API entry, following the page names of
+    /// <c>docs.unity3d.com/&lt;version&gt;/Documentation/ScriptReference/</c>.
+    /// </summary>
+    /// <remarks>
+    /// Unity has no page per namespace and no anchor: each member has its own page, named after the uid rewritten as
+    /// follows, in this order:
+    /// <list type="number">
+    /// <item><description>A namespace (<c>N</c>) points to <c>index</c>, whatever its uid.</description></item>
+    /// <item><description>A method that is an operator is renamed by <see cref="ReplaceOperatorName"/>.</description></item>
+    /// <item>
+    /// <description>
+    /// Every namespace of <paramref name="hrefNamespacesToTrim"/>, followed by a dot, is removed wherever it appears in
+    /// the uid, in the order given: <c>UnityEngine.Rendering.ShaderTagId</c> becomes <c>Rendering.ShaderTagId</c> with
+    /// <c>["UnityEngine"]</c>. A namespace not listed stays in the page name, as <c>Unity.IntegerTime.DiscreteTime</c>.
+    /// </description>
+    /// </item>
+    /// <item><description>A constructor <c>.#ctor</c> becomes <c>-ctor</c>.</description></item>
+    /// <item>
+    /// <description>
+    /// The generic parameters of a method (<c>``0</c>) are removed and the backtick of a generic type
+    /// (<c>List`1</c>) becomes an underscore (<c>List_1</c>).
+    /// </description>
+    /// </item>
+    /// <item>
+    /// <description>
+    /// A trailing <c>*</c> (pointer parameter) and the parameter list <c>(...)</c> are removed, so that the overloads
+    /// of a method share one page.
+    /// </description>
+    /// </item>
+    /// <item>
+    /// <description>
+    /// For a field, method or property, the first member whose name starts with a lowercase letter is joined to its
+    /// type with a dash instead of a dot, as Unity names the pages of its lowercase members, static or not
+    /// (<c>Type-member</c>).
+    /// </description>
+    /// </item>
+    /// </list>
+    /// The result is appended to <paramref name="apiUrl"/>, followed by <c>.html</c>.
+    /// </remarks>
+    /// <param name="apiUrl">The root URL of the Unity Scripting API, ending with a slash.</param>
+    /// <param name="type">The kind of entry: the comment id prefix.</param>
+    /// <param name="uid">The uid of the entry, without the comment id prefix.</param>
+    /// <param name="hrefNamespacesToTrim">The namespaces to remove from the page name.</param>
+    /// <returns>The URL of the page, without an anchor.</returns>
+    /// <example>
+    /// <c>T:UnityEngine.GameObject</c> with <c>["UnityEngine"]</c> gives <c>{apiUrl}GameObject.html</c>;
+    /// <c>M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])</c> gives
+    /// <c>{apiUrl}TerrainData.SetHoles.html</c>.
+    /// </example>
     private static string FixUnity(string apiUrl, string type, string uid, IEnumerable<string> hrefNamespacesToTrim)
     {
         string href;
@@ -297,27 +421,54 @@ internal static partial class XRefHrefFixer
         return isGeneric ? typeName + "T" : typeName;
     }
 
+    /// <summary>
+    /// Matches the uid of an operator: <c>type</c> is its declaring type, <c>name</c> its metadata name without
+    /// <c>op_</c>, and <c>target</c> the return type of a conversion operator (after <c>~</c>), absent otherwise.
+    /// </summary>
     [GeneratedRegex(@"^(?<type>.+)\.op_(?<name>\w+)(\(.*\))?(~(?<target>.+))?$")]
     private static partial Regex OperatorUidRegex();
 
+    /// <summary>
+    /// Matches a type parameter of a generic type or method, e.g. <c>`0</c> or <c>``0</c>.
+    /// </summary>
     [GeneratedRegex(@"^`+\d+$")]
     private static partial Regex TypeParameterRegex();
 
+    /// <summary>
+    /// Matches an innermost generic argument list: <c>{System.Int32}</c> but not the outer braces of
+    /// <c>{A{B}}</c>.
+    /// </summary>
     [GeneratedRegex(@"\{[^{}]*\}")]
     private static partial Regex GenericArgumentsRegex();
 
+    /// <summary>
+    /// Matches the generic parameter of a method, e.g. <c>``0</c>.
+    /// </summary>
     [GeneratedRegex(@"`{2}\d")]
     private static partial Regex GenericHrefRegex();
 
+    /// <summary>
+    /// Matches the trailing <c>*</c> of a pointer.
+    /// </summary>
     [GeneratedRegex(@"\*$")]
     private static partial Regex MethodHrefPointerRegex();
 
+    /// <summary>
+    /// Matches the parameter list of a method, from the first <c>(</c> to the last <c>)</c>.
+    /// </summary>
     [GeneratedRegex(@"\(.*\)")]
     private static partial Regex MethodHrefRegex();
 
+    /// <summary>
+    /// Matches the first dot followed by a lowercase letter, up to the end: a member whose name starts with a
+    /// lowercase letter, captured without its dot.
+    /// </summary>
     [GeneratedRegex(@"\.([a-z].*)$")]
     private static partial Regex PropertyHrefRegex();
 
+    /// <summary>
+    /// Matches a character that is not a letter, a digit or an underscore; it becomes <c>_</c> in a package anchor.
+    /// </summary>
     [GeneratedRegex(@"\W")]
     private static partial Regex NonWordCharRegex();
 

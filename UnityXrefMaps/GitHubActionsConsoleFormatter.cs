@@ -23,10 +23,22 @@ internal sealed class GitHubActionsConsoleFormatter : ConsoleFormatter
     /// </summary>
     private const string MessagePadding = "      ";
 
+    /// <summary>
+    /// Creates the formatter, selectable by <see cref="FormatterName"/>.
+    /// </summary>
     public GitHubActionsConsoleFormatter() : base(FormatterName)
     {
     }
 
+    /// <summary>
+    /// Writes a log entry. A warning becomes <c>::warning::&lt;message&gt;</c>, an error or critical
+    /// <c>::error::&lt;message&gt;</c> (newlines and <c>%</c> escaped, so the annotation stays on one line); any other
+    /// level is written in the layout of the default console formatter. An exception is appended to the message. An
+    /// entry with neither a message nor an exception writes nothing.
+    /// </summary>
+    /// <param name="logEntry">The entry to write.</param>
+    /// <param name="scopeProvider">The log scopes, not written by this formatter.</param>
+    /// <param name="textWriter">The writer of the console logger.</param>
     public override void Write<TState>(in LogEntry<TState> logEntry, IExternalScopeProvider? scopeProvider, TextWriter textWriter)
     {
         string? message = logEntry.Formatter?.Invoke(logEntry.State, logEntry.Exception);
@@ -86,6 +98,10 @@ internal sealed class GitHubActionsConsoleFormatter : ConsoleFormatter
         }
     }
 
+    /// <summary>
+    /// Returns the four-letter prefix the default console formatter gives a log level, e.g. <c>warn</c>.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The level is <see cref="LogLevel.None"/> or not a defined one.</exception>
     private static string GetLevelPrefix(LogLevel logLevel) => logLevel switch
     {
         LogLevel.Trace => "trce",

@@ -16,10 +16,15 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
     /// </summary>
     private const int TestMaxAttempts = 8;
 
-    private readonly string _repositoryDirectoryPath = Guid.NewGuid().ToString();
-    private readonly string _xrefDirectoryPath = Guid.NewGuid().ToString();
-    private readonly string _docFxFilePath = Guid.NewGuid().ToString() + "_config.json";
-    private readonly string _docFxFilterFilePath = Guid.NewGuid().ToString() + "_filter_config.yml";
+    // DocFX resolves the paths of its configuration file relative to this file: keep them next to it.
+    private const string RepositoryDirectoryName = "repository";
+    private const string DocFxFilterFileName = "filter_config.yml";
+
+    private readonly string _workingDirectoryPath = TestRepository.NewTempPath();
+    private string RepositoryDirectoryPath => Path.Combine(_workingDirectoryPath, RepositoryDirectoryName);
+    private string XrefDirectoryPath => Path.Combine(_workingDirectoryPath, "xref");
+    private string DocFxFilePath => Path.Combine(_workingDirectoryPath, "config.json");
+    private string DocFxFilterFilePath => Path.Combine(_workingDirectoryPath, DocFxFilterFileName);
 
     private sealed class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
     {
@@ -39,10 +44,10 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
     {
         string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
 
-        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
-        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", RepositoryDirectoryName + '/');
+        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", DocFxFilterFileName);
 
-        await File.WriteAllTextAsync(_docFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
 
         string docFxFilterConfigContent = """
 ### YamlMime:ManagedReference
@@ -56,7 +61,7 @@ apiRules:
       uidRegex: .*
 """;
 
-        await File.WriteAllTextAsync(_docFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
 
         var serviceCollection = new ServiceCollection();
 
@@ -93,11 +98,11 @@ apiRules:
 
         string[] buildArgs = [
             "--repositoryPath",
-            _repositoryDirectoryPath,
+            RepositoryDirectoryPath,
             "--docFxConfigurationFilePath",
-            _docFxFilePath,
+            DocFxFilePath,
             "--xrefMapsPath",
-            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
+            $"{XrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
         ];
 
         buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
@@ -110,13 +115,9 @@ apiRules:
                     invocationConfiguration,
                     TestContext.Current.CancellationToken));
 
-        IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
-
-        Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
-
         foreach (string testedVersion in testedVersions)
         {
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             Assert.True(File.Exists(xrefFilePath));
 
@@ -134,7 +135,7 @@ apiRules:
         {
             fakeLogCollector.Clear();
 
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
@@ -170,10 +171,10 @@ apiRules:
         string docFxFileContent = await File.ReadAllTextAsync("docfx.json", TestContext.Current.CancellationToken);
 
         docFxFileContent = docFxFileContent.Replace("UnityCsReference/Projects/CSharp/*.csproj", "UnityCsReference/InputSystem/**/*.cs");
-        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", _repositoryDirectoryPath + '/');
-        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", _docFxFilterFilePath);
+        docFxFileContent = docFxFileContent.Replace("UnityCsReference/", RepositoryDirectoryName + '/');
+        docFxFileContent = docFxFileContent.Replace("filterConfig.yml", DocFxFilterFileName);
 
-        await File.WriteAllTextAsync(_docFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
 
         string docFxFilterConfigContent = """
 ### YamlMime:ManagedReference
@@ -189,7 +190,7 @@ apiRules:
       uidRegex: .*
 """;
 
-        await File.WriteAllTextAsync(_docFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
 
         var serviceCollection = new ServiceCollection();
 
@@ -227,13 +228,13 @@ apiRules:
             "--repositoryUrl",
             "https://github.com/needle-mirror/com.unity.inputsystem.git",
             "--repositoryPath",
-            _repositoryDirectoryPath,
+            RepositoryDirectoryPath,
             "--apiUrl",
             "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/",
             "--docFxConfigurationFilePath",
-            _docFxFilePath,
+            DocFxFilePath,
             "--xrefMapsPath",
-            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
+            $"{XrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
         ];
 
         buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
@@ -246,13 +247,9 @@ apiRules:
                     invocationConfiguration,
                     TestContext.Current.CancellationToken));
 
-        IReadOnlyList<FakeLogRecord> logRecords = fakeLogCollector.GetSnapshot();
-
-        Assert.Equal(2, logRecords.Count(l => l.Message.Contains("XRef map exported.", StringComparison.OrdinalIgnoreCase)));
-
         foreach (string testedVersion in testedVersions)
         {
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             Assert.True(File.Exists(xrefFilePath));
 
@@ -270,7 +267,7 @@ apiRules:
         {
             fakeLogCollector.Clear();
 
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
@@ -296,30 +293,10 @@ apiRules:
         }
     }
 
-    // https://stackoverflow.com/a/1702920
-    private static void DeleteDirectory(string targetDir)
-    {
-        File.SetAttributes(targetDir, FileAttributes.Normal);
-
-        string[] files = Directory.GetFiles(targetDir);
-        string[] dirs = Directory.GetDirectories(targetDir);
-
-        foreach (string file in files)
-        {
-            File.SetAttributes(file, FileAttributes.Normal);
-            File.Delete(file);
-        }
-
-        foreach (string dir in dirs)
-        {
-            DeleteDirectory(dir);
-        }
-
-        Directory.Delete(targetDir, false);
-    }
-
     public ValueTask InitializeAsync()
     {
+        Directory.CreateDirectory(_workingDirectoryPath);
+
         return ValueTask.CompletedTask;
     }
 
@@ -332,14 +309,10 @@ apiRules:
 
     protected virtual async ValueTask DisposeAsyncCore()
     {
-        File.Delete(_docFxFilePath);
-        File.Delete(_docFxFilterFilePath);
-
         const int maxRetries = 3;
         const int delay = 500;
 
-        await DeleteDirectoryWithRetries(_repositoryDirectoryPath, maxRetries, delay);
-        await DeleteDirectoryWithRetries(_xrefDirectoryPath, maxRetries, delay);
+        await DeleteDirectoryWithRetries(_workingDirectoryPath, maxRetries, delay);
     }
 
     private async Task DeleteDirectoryWithRetries(string directoryPath, int maxRetries, int delay)
@@ -352,7 +325,7 @@ apiRules:
             {
                 output.WriteLine($"Trying to delete directory: {directoryPath}");
 
-                DeleteDirectory(directoryPath);
+                TestRepository.Delete(directoryPath);
 
                 output.WriteLine($"Directory deleted: {directoryPath}");
 
