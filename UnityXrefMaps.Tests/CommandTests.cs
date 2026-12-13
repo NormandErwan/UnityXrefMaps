@@ -21,10 +21,10 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
     private const string DocFxFilterFileName = "filter_config.yml";
 
     private readonly string _workingDirectoryPath = TestRepository.NewTempPath();
-    private string _repositoryDirectoryPath = null!;
-    private string _xrefDirectoryPath = null!;
-    private string _docFxFilePath = null!;
-    private string _docFxFilterFilePath = null!;
+    private string RepositoryDirectoryPath => Path.Combine(_workingDirectoryPath, RepositoryDirectoryName);
+    private string XrefDirectoryPath => Path.Combine(_workingDirectoryPath, "xref");
+    private string DocFxFilePath => Path.Combine(_workingDirectoryPath, "config.json");
+    private string DocFxFilterFilePath => Path.Combine(_workingDirectoryPath, DocFxFilterFileName);
 
     private sealed class CustomStringWriter(ILogger logger, LogLevel logLevel) : StringWriter
     {
@@ -47,7 +47,7 @@ public class CommandTests(ITestOutputHelper output) : IAsyncLifetime, IAsyncDisp
         docFxFileContent = docFxFileContent.Replace("UnityCsReference/", RepositoryDirectoryName + '/');
         docFxFileContent = docFxFileContent.Replace("filterConfig.yml", DocFxFilterFileName);
 
-        await File.WriteAllTextAsync(_docFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
 
         string docFxFilterConfigContent = """
 ### YamlMime:ManagedReference
@@ -61,7 +61,7 @@ apiRules:
       uidRegex: .*
 """;
 
-        await File.WriteAllTextAsync(_docFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
 
         var serviceCollection = new ServiceCollection();
 
@@ -97,11 +97,11 @@ apiRules:
 
         string[] buildArgs = [
             "--repositoryPath",
-            _repositoryDirectoryPath,
+            RepositoryDirectoryPath,
             "--docFxConfigurationFilePath",
-            _docFxFilePath,
+            DocFxFilePath,
             "--xrefMapsPath",
-            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}",
+            $"{XrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}",
             "--trimNamespaces",
             "UnityEngine"
         ];
@@ -122,7 +122,7 @@ apiRules:
 
         foreach (string testedVersion in testedVersions)
         {
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             Assert.True(File.Exists(xrefFilePath));
 
@@ -140,7 +140,7 @@ apiRules:
         {
             fakeLogCollector.Clear();
 
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
@@ -179,7 +179,7 @@ apiRules:
         docFxFileContent = docFxFileContent.Replace("UnityCsReference/", RepositoryDirectoryName + '/');
         docFxFileContent = docFxFileContent.Replace("filterConfig.yml", DocFxFilterFileName);
 
-        await File.WriteAllTextAsync(_docFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilePath, docFxFileContent, TestContext.Current.CancellationToken);
 
         string docFxFilterConfigContent = """
 ### YamlMime:ManagedReference
@@ -195,7 +195,7 @@ apiRules:
       uidRegex: .*
 """;
 
-        await File.WriteAllTextAsync(_docFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(DocFxFilterFilePath, docFxFilterConfigContent, TestContext.Current.CancellationToken);
 
         var serviceCollection = new ServiceCollection();
 
@@ -233,13 +233,13 @@ apiRules:
             "--repositoryUrl",
             "https://github.com/needle-mirror/com.unity.inputsystem.git",
             "--repositoryPath",
-            _repositoryDirectoryPath,
+            RepositoryDirectoryPath,
             "--apiUrl",
             "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/",
             "--docFxConfigurationFilePath",
-            _docFxFilePath,
+            DocFxFilePath,
             "--xrefMapsPath",
-            $"{_xrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
+            $"{XrefDirectoryPath}/{xrefDirectoryName}/{{0}}/{xrefFileName}"
         ];
 
         buildArgs = [.. buildArgs, .. testedVersions.SelectMany(v => new string[] { "--repositoryTags", v })];
@@ -258,7 +258,7 @@ apiRules:
 
         foreach (string testedVersion in testedVersions)
         {
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             Assert.True(File.Exists(xrefFilePath));
 
@@ -276,7 +276,7 @@ apiRules:
         {
             fakeLogCollector.Clear();
 
-            string xrefFilePath = $"{_xrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
+            string xrefFilePath = $"{XrefDirectoryPath}/{xrefDirectoryName}/{testedVersion}/{xrefFileName}";
 
             XrefMap xrefMap = await xrefMapService.Load(xrefFilePath, TestContext.Current.CancellationToken);
 
@@ -304,11 +304,6 @@ apiRules:
 
     public ValueTask InitializeAsync()
     {
-        _repositoryDirectoryPath = Path.Combine(_workingDirectoryPath, RepositoryDirectoryName);
-        _xrefDirectoryPath = Path.Combine(_workingDirectoryPath, "xref");
-        _docFxFilePath = Path.Combine(_workingDirectoryPath, "config.json");
-        _docFxFilterFilePath = Path.Combine(_workingDirectoryPath, DocFxFilterFileName);
-
         Directory.CreateDirectory(_workingDirectoryPath);
 
         return ValueTask.CompletedTask;
