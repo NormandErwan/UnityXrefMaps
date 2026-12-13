@@ -33,7 +33,8 @@ internal sealed class BuildCommand : RootCommand
         {
             Description = "The repository tags to use to generate the xrefmap file. " +
                 "That is, the versions of the Unity editor (6000.0.1f1, 6000.1.1f1) or the versions of the Unity package (1.0.0, 1.1.0). " +
-                "If not set, it will resolve all tags in the repository and generate a xrefmap file for each x.y (examples: 6000.0, 6000.1) based on the most recent patch."
+                "If not set, it will resolve all tags in the repository and generate a xrefmap file for each x.y (examples: 6000.0, 6000.1) based on the most recent patch, " +
+                "except the versions past their end of support date (see --endOfSupportFilePath)."
         };
         Option<string> apiUrlOption = new("--apiUrl")
         {
@@ -68,6 +69,9 @@ internal sealed class BuildCommand : RootCommand
             DefaultValueFactory = _ => Constants.DefaultPackageRegex
         };
 
+        Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create();
+        endOfSupportFilePathOption.Description += " Used only when --repositoryTags is not set.";
+
         Options.Add(repositoryUrlOption);
         Options.Add(repositoryBranchOption);
         Options.Add(repositoryPathOption);
@@ -78,6 +82,7 @@ internal sealed class BuildCommand : RootCommand
         Options.Add(xrefMapsPathOption);
         Options.Add(trimNamespacesOption);
         Options.Add(packageRegexOption);
+        Options.Add(endOfSupportFilePathOption);
 
         SetAction(async (parseResult, cancellationToken) =>
         {
@@ -95,6 +100,7 @@ internal sealed class BuildCommand : RootCommand
             string xrefMapsPath = parseResult.GetRequiredValue(xrefMapsPathOption);
             string[]? trimNamespaces = parseResult.GetValue(trimNamespacesOption);
             string packageRegex = parseResult.GetRequiredValue(packageRegexOption);
+            string? endOfSupportFilePath = parseResult.GetValue(endOfSupportFilePathOption);
 
             bool isPackage = Regex.IsMatch(apiUrl, packageRegex);
 
@@ -133,7 +139,23 @@ internal sealed class BuildCommand : RootCommand
 
             if (repositoryTags == null || repositoryTags.Length == 0)
             {
-                repositoryTags = [.. repository.GetLatestVersions().Select(v => v.release)];
+                if (!EndOfSupportOption.TryLoad(endOfSupportFilePath, logger, out EndOfSupport? endOfSupport))
+                {
+                    return 1;
+                }
+
+                (IReadOnlyList<(string name, string release)> supported, IReadOnlyList<(string name, string release)> skipped) =
+                    endOfSupport.Filter(repository.GetLatestVersions(), apiUrl, DateOnly.FromDateTime(DateTime.UtcNow));
+
+                foreach ((string name, _) in skipped)
+                {
+                    if (logger.IsEnabled(LogLevel.Information))
+                    {
+                        logger.LogInformation("Skipping '{ShortVersion}': past its end of support date", name);
+                    }
+                }
+
+                repositoryTags = [.. supported.Select(v => v.release)];
             }
 
             foreach (string repositoryTag in repositoryTags)

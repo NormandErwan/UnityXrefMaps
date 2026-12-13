@@ -90,9 +90,10 @@ unityXrefMaps \
 
 ### Listing the versions a build would generate
 
-Without `--repositoryTags`, the build generates a map for the newest tag of each `major.minor` version. The `versions`
-command prints these tags as JSON for an already cloned repository, without fetching or resetting it. Tags without a
-`major.minor.patch` version are ignored.
+Without `--repositoryTags`, the build generates a map for the newest tag of each supported `major.minor` version. The
+`versions` command prints these tags as JSON for an already cloned repository, without fetching or resetting it. Tags
+without a `major.minor.patch` version are ignored. Give it the build's `--apiUrl` for a package, so that it skips the
+same versions.
 
 Example:
 
@@ -101,7 +102,26 @@ unityXrefMaps versions \
     --repositoryPath xref/Unity/Repository
 ```
 
-Output: `[{"ShortVersion":"6000.0","Raw":"6000.0.1f1"},{"ShortVersion":"2022.3","Raw":"2022.3.76f1"}]`.
+Output: `[{"ShortVersion":"6000.7","Raw":"6000.7.0f1"},{"ShortVersion":"6000.3","Raw":"6000.3.30f1"}]`.
+
+### Skipping versions past their end of support
+
+Both commands skip a version from its end of support date on. The dates come from
+[endOfSupport.json](UnityXrefMaps/endOfSupport.json), shipped with the tool; `--endOfSupportFilePath` replaces it:
+
+```json
+{
+  "editor": { "6000.0": "2026-10-16" },
+  "packages": { "com.unity.inputsystem": { "1.7": "2025-06-30" } }
+}
+```
+
+- `editor`: the Unity editor dates, by `major.minor` version.
+- `packages`: the dates of each package, by the package name in `--apiUrl`, then by `major.minor` version.
+- A version, or a package, absent from the file is kept.
+
+In this repository, a monthly workflow updates the `editor` dates from [endoflife.date](https://endoflife.date/unity)
+and opens a pull request. Package dates are written by hand: no source publishes them.
 
 ### Testing that links are generated correctly
 
