@@ -35,9 +35,11 @@ internal static partial class XRefHrefFixer
     /// each have their own page. For a package, a member has the page of its declaring type.
     /// </returns>
     /// <exception cref="ArgumentException">
-    /// <paramref name="xrefMapReference"/> has no comment id. Its comment id is also expected to hold a colon: without
-    /// one, an <see cref="IndexOutOfRangeException"/> is thrown. <see cref="XrefMapService"/> catches both and skips
-    /// the reference.
+    /// <paramref name="xrefMapReference"/> has no comment id. <see cref="XrefMapService"/> catches it and skips the
+    /// reference.
+    /// </exception>
+    /// <exception cref="IndexOutOfRangeException">
+    /// The comment id holds no colon. <see cref="XrefMapService"/> catches it and skips the reference.
     /// </exception>
     /// <example>
     /// Unity, with <paramref name="hrefNamespacesToTrim"/> <c>["UnityEngine"]</c> and an <paramref name="apiUrl"/>
@@ -161,7 +163,8 @@ internal static partial class XRefHrefFixer
     /// <item>
     /// <description>
     /// For a field, method or property, the first member whose name starts with a lowercase letter is joined to its
-    /// type with a dash instead of a dot, as Unity names the pages of its static members (<c>Type-member</c>).
+    /// type with a dash instead of a dot, as Unity names the pages of its lowercase members, static or not
+    /// (<c>Type-member</c>).
     /// </description>
     /// </item>
     /// </list>
