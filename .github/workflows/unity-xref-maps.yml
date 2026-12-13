@@ -20,6 +20,9 @@ jobs:
       unityVersions: ${{ steps.set-unity-repository-versions.outputs.versions }}
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
       - name: Clone UnityCsReference repository
         shell: pwsh
         id: clone-unity-cs-reference-repository
@@ -30,70 +33,27 @@ jobs:
 
           Write-Output "repositoryPath=$repositoryPath" >> $env:GITHUB_OUTPUT
 
-      - name: Get UnityCsReference repository tags
-        shell: pwsh
-        id: get-unity-repository-tags
-        env:
-          REPOSITORY_PATH: ${{ steps.clone-unity-cs-reference-repository.outputs.repositoryPath }}
-        run: |
-          Push-Location $env:REPOSITORY_PATH
+      - name: Build
+        run: dotnet build --configuration Release --output ${{ runner.temp }}/UnityXrefMaps
+        working-directory: UnityXrefMaps
 
-          $sortedRepositoryTagObjects = git tag
-            | ForEach-Object {
-              $match = [regex]::Match($_, '(?<Version>(?<ShortVersion>(\d+)\.(\d+))\.(\d+))')
-
-              @{
-                Raw = $_
-                Version = New-Object System.Version ($match.Groups['Version'].Value)
-              }
-            }
-            | Sort-Object -Property Version -Descending
-
-          Write-Output "tags=$($sortedRepositoryTagObjects | Select-Object -ExpandProperty Raw | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
-
-      - name: Get Unity repository versions and filter
+      # The tool picks the tags, so that this matrix and a build without --repositoryTags agree.
+      - name: Get Unity repository versions
         shell: pwsh
         id: set-unity-repository-versions
         env:
-          TAGS: ${{ steps.get-unity-repository-tags.outputs.tags }}
+          REPOSITORY_PATH: ${{ steps.clone-unity-cs-reference-repository.outputs.repositoryPath }}
         run: |
-          $tagsString = $env:TAGS | ConvertFrom-Json
+          $versionsJson = dotnet ${{ runner.temp }}/UnityXrefMaps/UnityXrefMaps.dll versions --repositoryPath $env:REPOSITORY_PATH
 
-          $repositoryVersions = $tagsString
-            | ForEach-Object {
-              $match = [regex]::Match($_, '(?<Version>(?<ShortVersion>(\d+)\.(\d+))\.(\d+))')
-
-              @{
-                RawString = $_
-                VersionString = $match.Groups['Version'].Value
-                ShortVersionString = $match.Groups['ShortVersion'].Value
-                Version = New-Object System.Version ($match.Groups['Version'].Value)
-              }
-            }
-            | Group-Object -Property ShortVersionString
-            | ForEach-Object {
-              [array] $sortedVersions = $_.Group | Sort-Object -Property Version -Descending
-
-              @{
-                ShortVersion = New-Object System.Version ($_.Name)
-                RawString = $sortedVersions[0].RawString
-                VersionString = $sortedVersions[0].VersionString
-                ShortVersionString = $sortedVersions[0].ShortVersionString
-              }
-            }
-            | Sort-Object -Property ShortVersion -Descending
-            | ForEach-Object {
-              @{
-                Raw = $_.RawString
-                ShortVersion = $_.ShortVersionString
-              }
-            }
+          # On failure, the output holds the tool's error annotation: print it.
+          if ($LASTEXITCODE -ne 0) { Write-Output $versionsJson; exit $LASTEXITCODE }
 
           # -InputObject keeps a one-item list a JSON array, which the matrix requires.
-          $shortVersions = @($repositoryVersions | ForEach-Object { $_.ShortVersion })
+          $shortVersions = @($versionsJson | ConvertFrom-Json | ForEach-Object { $_.ShortVersion })
 
           Write-Output "shortVersions=$(ConvertTo-Json -InputObject $shortVersions -Compress)" >> $env:GITHUB_OUTPUT
-          Write-Output "versions=$(ConvertTo-Json -InputObject @($repositoryVersions) -Compress)" >> $env:GITHUB_OUTPUT
+          Write-Output "versions=$versionsJson" >> $env:GITHUB_OUTPUT
 
   generate-xref-maps:
     name: Generate Unity Xref Maps

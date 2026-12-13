@@ -88,6 +88,21 @@ unityXrefMaps \
     --apiUrl "https://docs.unity3d.com/Packages/com.unity.inputsystem@{0}/api/"
 ```
 
+### Listing the versions a build would generate
+
+Without `--repositoryTags`, the build generates a map for the newest tag of each `major.minor` version. The `versions`
+command prints these tags as JSON for an already cloned repository, without fetching or resetting it. Tags without a
+`major.minor.patch` version are ignored.
+
+Example:
+
+```bash
+unityXrefMaps versions \
+    --repositoryPath xref/Unity/Repository
+```
+
+Output: `[{"ShortVersion":"6000.0","Raw":"6000.0.1f1"},{"ShortVersion":"2022.3","Raw":"2022.3.76f1"}]`.
+
 ### Testing that links are generated correctly
 
 Providing an `xrefmap.yml` file will check each `href` element to see if it is a valid URL.
