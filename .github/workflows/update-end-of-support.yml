@@ -26,7 +26,7 @@ jobs:
         env:
           END_OF_SUPPORT_FILE_PATH: UnityXrefMaps/endOfSupport.json
         run: |
-          $endOfSupport = Get-Content $env:END_OF_SUPPORT_FILE_PATH -Raw | ConvertFrom-Json -AsHashtable -DateKind String
+          $endOfSupport = Get-Content $env:END_OF_SUPPORT_FILE_PATH -Raw | ConvertFrom-Json -AsHashtable
 
           $releases = (Invoke-RestMethod 'https://endoflife.date/api/v1/products/unity').result.releases
 
