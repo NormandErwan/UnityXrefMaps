@@ -16,6 +16,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A normal run takes about 5 min; a hang would otherwise last until GitHub's 6 h default.
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -25,4 +27,9 @@ jobs:
         run: dotnet tool install --global docfx
 
       - name: Build & test (Release)
-        run: dotnet test -c Release
+        # A hang past 10 min stops the run and writes the running tests to a *_hang.log file.
+        run: dotnet test -c Release --hangdump --hangdump-timeout 10m --hangdump-type None
+
+      - name: Show hung tests
+        if: failure()
+        run: find . -name '*_hang.log' -exec cat {} +
