@@ -28,7 +28,7 @@ the release fails when the tagged version has no section.
 
 ### Highlights
 
-- The links of the 6000.x maps no longer answer 404.
+- The 6000.x maps link to the site that documents each version: their operator links no longer answer 404.
 - New `versions` command, listing the tags a build would generate.
 - New options: `--packageRegex`, `--endOfSupportFilePath` and `test --maxAttempts`. `--repositoryTags` is now
   optional. No option was removed or renamed.
