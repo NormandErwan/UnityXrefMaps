@@ -18,11 +18,17 @@ the release fails when the tagged version has no section.
   with `--repositoryTags`.
 - `build` now exits with an error when an xref map has no references, when `docfx.json` has no `build.dest`, and when
   `--repositoryPath` holds a clone of another repository (0.0.4 reset it).
+- Without `--apiUrl`, each Unity editor version links to the site that documents it: docs.unity.com for 6000.0, 6000.3
+  and later, docs.unity3d.com for the older versions and for 6000.1, 6000.2 and 6000.4, with `UnityEngine` and
+  `UnityEditor` trimmed. Passing `--trimNamespaces` is no longer needed for these versions. 0.0.4 linked every version
+  to docs.unity3d.com, where the 6000.x operator pages answer 404. A docs.unity.com `--apiUrl` ignores
+  `--trimNamespaces`.
 - Xref maps changed: operator hrefs now point to their Unity Scripting API page, multidimensional array uids keep their
   bounds, and package member hrefs are taken from their uid.
 
 ### Highlights
 
+- The links of the 6000.x maps no longer answer 404.
 - New `versions` command, listing the tags a build would generate.
 - New options: `--packageRegex`, `--endOfSupportFilePath` and `test --maxAttempts`. `--repositoryTags` is now
   optional. No option was removed or renamed.
