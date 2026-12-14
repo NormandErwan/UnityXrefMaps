@@ -3,6 +3,11 @@ name: Unity xref maps
 
 on:
   workflow_dispatch:
+    inputs:
+      ignoreEndOfSupport:
+        description: Build every major.minor version, including those past their end of support date
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -43,8 +48,18 @@ jobs:
         id: set-unity-repository-versions
         env:
           REPOSITORY_PATH: ${{ steps.clone-unity-cs-reference-repository.outputs.repositoryPath }}
+          IGNORE_END_OF_SUPPORT: ${{ inputs.ignoreEndOfSupport }}
         run: |
-          $versionsJson = dotnet ${{ runner.temp }}/UnityXrefMaps/UnityXrefMaps.dll versions --repositoryPath $env:REPOSITORY_PATH
+          # A file with no date keeps every version; push and schedule runs have no input and keep the shipped dates.
+          $endOfSupportArguments = @()
+          if ($env:IGNORE_END_OF_SUPPORT -eq 'true')
+          {
+            $endOfSupportFilePath = '${{ runner.temp }}/endOfSupport.json'
+            Set-Content -Path $endOfSupportFilePath -Value '{}'
+            $endOfSupportArguments = '--endOfSupportFilePath', $endOfSupportFilePath
+          }
+
+          $versionsJson = dotnet ${{ runner.temp }}/UnityXrefMaps/UnityXrefMaps.dll versions --repositoryPath $env:REPOSITORY_PATH @endOfSupportArguments
 
           # On failure, the output holds the tool's error annotation: print it.
           if ($LASTEXITCODE -ne 0) { Write-Output $versionsJson; exit $LASTEXITCODE }
