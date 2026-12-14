@@ -72,7 +72,8 @@ internal static class Git
             }
 
             Remote remote = repository.Network.Remotes["origin"];
-            LibGit2Sharp.Commands.Fetch(repository, remote.Name, [], null, null); // WTF is this API libgit2sharp?
+            // No refspec: the remote's default ones; no options and no reflog message.
+            LibGit2Sharp.Commands.Fetch(repository, remote.Name, [], null, null);
 
             if (logger.IsEnabled(LogLevel.Information))
             {

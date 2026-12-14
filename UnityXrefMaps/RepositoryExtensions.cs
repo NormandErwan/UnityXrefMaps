@@ -61,7 +61,7 @@ internal static partial class RepositoryExtensions
     {
         try
         {
-            logger.LogInformation($"Removing untracked files");
+            logger.LogInformation("Removing untracked files");
 
             repository.RemoveUntrackedFiles();
         }
