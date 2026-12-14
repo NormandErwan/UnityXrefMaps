@@ -72,10 +72,7 @@ internal sealed class TestCommand : Command
                 {
                     result = false;
 
-                    if (logger.IsEnabled(LogLevel.Warning))
-                    {
-                        logger.LogWarning("Invalid URL {Href} for {Uid} uid", reference.Href, reference.Uid);
-                    }
+                    logger.LogWarning("Invalid URL {Href} for {Uid} uid", reference.Href, reference.Uid);
                 }
             }
 

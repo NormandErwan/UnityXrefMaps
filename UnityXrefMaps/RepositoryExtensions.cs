@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps;
 
@@ -41,10 +40,7 @@ internal static partial class RepositoryExtensions
     /// </remarks>
     public static void HardReset(this Repository repository, string commit, ILogger logger)
     {
-        if (logger.IsEnabled(LogLevel.Information))
-        {
-            logger.LogInformation("Hard reset to {Commit}", commit);
-        }
+        logger.LogInformation("Hard reset to {Commit}", commit);
 
         repository.Reset(ResetMode.Hard, commit);
 
@@ -67,10 +63,7 @@ internal static partial class RepositoryExtensions
         }
         catch (Exception exception)
         {
-            if (logger.IsEnabled(LogLevel.Warning))
-            {
-                logger.LogWarning(exception, "Failed to remove untracked files");
-            }
+            logger.LogWarning(exception, "Failed to remove untracked files");
         }
     }
 

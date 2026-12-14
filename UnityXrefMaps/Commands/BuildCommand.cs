@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
 using UnityXrefMaps.DocFX;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps.Commands;
 
@@ -187,10 +186,7 @@ internal sealed class BuildCommand : RootCommand
             return 1;
         }
 
-        if (logger.IsEnabled(LogLevel.Information))
-        {
-            logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(settings.RepositoryPath));
-        }
+        logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(settings.RepositoryPath));
 
         using Repository repository = Git.GetSyncRepository(settings.RepositoryUrl, settings.RepositoryPath, settings.RepositoryBranch, logger);
 
@@ -247,34 +243,22 @@ internal sealed class BuildCommand : RootCommand
     {
         if (!RepositoryExtensions.TryGetShortVersion(repositoryTag, out string shortVersion))
         {
-            if (logger.IsEnabled(LogLevel.Error))
-            {
-                logger.LogError("Skipping '{RepositoryTag}': it does not contain a major.minor.patch version", repositoryTag);
-            }
+            logger.LogError("Skipping '{RepositoryTag}': it does not contain a major.minor.patch version", repositoryTag);
 
             return false;
         }
 
-        if (logger.IsEnabled(LogLevel.Information))
-        {
-            logger.LogInformation("Generating Unity '{ShortVersion}' xref map", shortVersion);
-        }
+        logger.LogInformation("Generating Unity '{ShortVersion}' xref map", shortVersion);
 
         repository.HardReset(repositoryTag, logger);
 
-        if (logger.IsEnabled(LogLevel.Information))
-        {
-            logger.LogInformation("Running DocFX on '{RepositoryTag}'", repositoryTag);
-        }
+        logger.LogInformation("Running DocFX on '{RepositoryTag}'", repositoryTag);
 
         int exitCode = await RunDocFx(settings.DocFxArguments, logger, cancellationToken);
 
         if (exitCode != 0)
         {
-            if (logger.IsEnabled(LogLevel.Error))
-            {
-                logger.LogError("DocFX exited with code {ExitCode} for Unity '{RepositoryTag}'", exitCode, repositoryTag);
-            }
+            logger.LogError("DocFX exited with code {ExitCode} for Unity '{RepositoryTag}'", exitCode, repositoryTag);
 
             return false;
         }
@@ -293,20 +277,14 @@ internal sealed class BuildCommand : RootCommand
             {
                 if (!string.IsNullOrEmpty(value))
                 {
-                    if (logger.IsEnabled(LogLevel.Information))
-                    {
-                        logger.LogInformation("{Message}", value);
-                    }
+                    logger.LogInformation("{Message}", value);
                 }
             },
             value =>
             {
                 if (!string.IsNullOrEmpty(value))
                 {
-                    if (logger.IsEnabled(LogLevel.Error))
-                    {
-                        logger.LogError("{Message}", value);
-                    }
+                    logger.LogError("{Message}", value);
                 }
             },
             logger,
@@ -321,20 +299,14 @@ internal sealed class BuildCommand : RootCommand
     {
         if (!File.Exists(generatedXrefMapPath))
         {
-            if (logger.IsEnabled(LogLevel.Error))
-            {
-                logger.LogError("Error: '{XrefMapFilePath}' for Unity '{RepositoryTag}' not generated", generatedXrefMapPath, repositoryTag);
-            }
+            logger.LogError("Error: '{XrefMapFilePath}' for Unity '{RepositoryTag}' not generated", generatedXrefMapPath, repositoryTag);
 
             return false;
         }
 
         string xrefMapPath = string.Format(CultureInfo.InvariantCulture, settings.XrefMapsPath, repositoryTag); // ./<version>/xrefmap.yml
 
-        if (logger.IsEnabled(LogLevel.Information))
-        {
-            logger.LogInformation("Fixing hrefs in '{XrefMapFilePath}'", Path.GetFullPath(xrefMapPath));
-        }
+        logger.LogInformation("Fixing hrefs in '{XrefMapFilePath}'", Path.GetFullPath(xrefMapPath));
 
         XrefMap xrefMap;
 
@@ -345,10 +317,7 @@ internal sealed class BuildCommand : RootCommand
         }
         catch (InvalidDataException e)
         {
-            if (logger.IsEnabled(LogLevel.Error))
-            {
-                logger.LogError("Error: {Reason} (Unity '{RepositoryTag}')", e.Message, repositoryTag);
-            }
+            logger.LogError("Error: {Reason} (Unity '{RepositoryTag}')", e.Message, repositoryTag);
 
             return false;
         }
@@ -387,7 +356,7 @@ internal sealed class BuildCommand : RootCommand
             {
                 supportedTags.Add(version.Raw);
             }
-            else if (logger.IsEnabled(LogLevel.Information))
+            else
             {
                 logger.LogInformation("Skipping '{ShortVersion}': past its end of support date", version.ShortVersion);
             }

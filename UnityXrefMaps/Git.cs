@@ -1,6 +1,5 @@
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps;
 
@@ -39,10 +38,7 @@ internal static class Git
         {
             PrepareCloneDirectory(path, logger);
 
-            if (logger.IsEnabled(LogLevel.Information))
-            {
-                logger.LogInformation("Cloning {SourceUrl} to {Path}", sourceUrl, path);
-            }
+            logger.LogInformation("Cloning {SourceUrl} to {Path}", sourceUrl, path);
 
             var options = new CloneOptions() { BranchName = branch };
             Repository.Clone(sourceUrl, path, options);
@@ -66,19 +62,13 @@ internal static class Git
             // An untracked file that cannot be deleted is logged as a warning, as for each tag's reset.
             repository.HardReset("HEAD", logger);
 
-            if (logger.IsEnabled(LogLevel.Information))
-            {
-                logger.LogInformation("Fetching changes from 'origin' in '{Path}'", path);
-            }
+            logger.LogInformation("Fetching changes from 'origin' in '{Path}'", path);
 
             Remote remote = repository.Network.Remotes["origin"];
             // No refspec: the remote's default ones; no options and no reflog message.
             LibGit2Sharp.Commands.Fetch(repository, remote.Name, [], null, null);
 
-            if (logger.IsEnabled(LogLevel.Information))
-            {
-                logger.LogInformation("Checking out '{Path}' to '{Branch}' branch", path, branch);
-            }
+            logger.LogInformation("Checking out '{Path}' to '{Branch}' branch", path, branch);
 
             string remoteBranch = $"origin/{branch}";
             LibGit2Sharp.Commands.Checkout(repository, remoteBranch);
@@ -148,10 +138,7 @@ internal static class Git
                 $"'{path}' is not empty and is not a Git repository. Delete it or choose another repository path.");
         }
 
-        if (logger.IsEnabled(LogLevel.Warning))
-        {
-            logger.LogWarning("'{Path}' holds a broken Git repository, deleting it", path);
-        }
+        logger.LogWarning("'{Path}' holds a broken Git repository, deleting it", path);
 
         DeleteDirectory(path);
     }

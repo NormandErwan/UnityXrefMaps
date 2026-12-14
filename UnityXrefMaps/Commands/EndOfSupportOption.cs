@@ -2,7 +2,6 @@ using System.CommandLine;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps.Commands;
 
@@ -58,10 +57,7 @@ internal static class EndOfSupportOption
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
-            if (logger.IsEnabled(LogLevel.Error))
-            {
-                logger.LogError("Error: cannot read the end of support file '{FilePath}': {Reason}", filePath ?? EndOfSupport.DefaultFileName, exception.Message);
-            }
+            logger.LogError("Error: cannot read the end of support file '{FilePath}': {Reason}", filePath ?? EndOfSupport.DefaultFileName, exception.Message);
 
             endOfSupport = null;
 
