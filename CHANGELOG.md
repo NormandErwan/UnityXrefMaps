@@ -24,9 +24,9 @@ the release fails when the tagged version has no section.
   to docs.unity3d.com, where the 6000.x operator pages answer 404. A docs.unity.com `--apiUrl` ignores
   `--trimNamespaces`.
 - Xref maps changed: operator hrefs now point to their Unity Scripting API page, multidimensional array uids keep their
-  bounds, and package member hrefs are taken from their uid. On docs.unity3d.com, an event's page is joined to its
-  type with a dash (`Application-unloading`), and a conversion operator's page is named after its source type when
-  implicit, its target type when explicit, as Unity names them.
+  bounds, and package member hrefs are taken from their uid. On docs.unity3d.com, an event's page is joined to its type
+  with a dash (`Application-unloading`), an indexer's page is `Type.Index_operator`, and a conversion operator's page is
+  named after its source type when implicit, its target type when explicit, as Unity names them.
 
 ### Highlights
 

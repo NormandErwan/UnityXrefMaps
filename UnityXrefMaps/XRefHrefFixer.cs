@@ -155,7 +155,13 @@ internal static partial class XRefHrefFixer
         }
         else
         {
-            href = type == "M" ? ReplaceOperatorName(uid) : uid;
+            href = type switch
+            {
+                "M" => ReplaceOperatorName(uid),
+                // An indexer's metadata name is Item; Unity names its page Index_operator.
+                "P" => IndexerUidRegex().Replace(uid, ".Index_operator("),
+                _ => uid,
+            };
 
             foreach (string hrefNamespaceToTrim in hrefNamespacesToTrim)
             {
@@ -297,6 +303,10 @@ internal static partial class XRefHrefFixer
     /// </summary>
     [GeneratedRegex(@"^(?<type>.+)\.op_(?<name>\w+)(\((?<parameter>.*)\))?(~(?<target>.+))?$")]
     private static partial Regex OperatorUidRegex();
+
+    // The member name of an indexer, up to its parameter list: `.Item(`.
+    [GeneratedRegex(@"\.Item\(")]
+    private static partial Regex IndexerUidRegex();
 
     // A type parameter of a generic type or method: `0 or ``0.
     [GeneratedRegex(@"^`+\d+$")]

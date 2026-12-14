@@ -23,6 +23,11 @@ public class XRefHrefFixerTests
         "unloading",
         "E:UnityEngine.Application.unloading",
         "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Application-unloading.html")]
+    [InlineData(
+        "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/",
+        "this[int]",
+        "P:UnityEngine.Vector3.Item(System.Int32)",
+        "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3.Index_operator.html")]
     public void Unity_Fix(string apiUrl, string name, string commentId, string expected)
     {
         XrefMapReference xrefMapReference = new()
