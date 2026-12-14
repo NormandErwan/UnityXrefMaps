@@ -16,7 +16,6 @@ internal sealed class TestCommand : Command
     /// <summary>
     /// Creates the command, its options and its action.
     /// </summary>
-    /// <param name="loggerFactory">The factory of the loggers of the command and of the services it uses.</param>
     public TestCommand(ILoggerFactory loggerFactory) : base("test", $"Check that the links in the {Constants.DefaultXrefMapFileName} file are valid.")
     {
         Option<string> xrefPathOption = new("--xrefPath")
@@ -72,10 +71,7 @@ internal sealed class TestCommand : Command
                 {
                     result = false;
 
-                    if (logger.IsEnabled(LogLevel.Warning))
-                    {
-                        logger.LogWarning("Invalid URL {Href} for {Uid} uid", reference.Href, reference.Uid);
-                    }
+                    logger.LogWarning("Invalid URL {Href} for {Uid} uid", reference.Href, reference.Uid);
                 }
             }
 

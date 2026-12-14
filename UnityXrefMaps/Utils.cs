@@ -9,9 +9,6 @@ namespace UnityXrefMaps;
 /// </summary>
 internal static class Utils
 {
-    /// <summary>
-    /// Client for send HTTP requests and receiving HTTP responses.
-    /// </summary>
     private static readonly HttpClient s_httpClient = new();
 
     /// <summary>
@@ -37,9 +34,6 @@ internal static class Utils
     /// <summary>
     /// Copy a source file to a destination file. Intermediate folders will be automatically created.
     /// </summary>
-    /// <param name="sourcePath">The path of the source file to copy.</param>
-    /// <param name="destPath">The destination path of the copied file; an existing file is overwritten.</param>
-    /// <param name="cancellationToken">The token to cancel the copy.</param>
     /// <exception cref="FileNotFoundException"><paramref name="sourcePath"/> does not exist.</exception>
     public static async Task CopyFile(string sourcePath, string destPath, CancellationToken cancellationToken = default)
     {
@@ -60,19 +54,11 @@ internal static class Utils
     /// <summary>
     /// Runs a command in a hidden window, streaming its output lines to callbacks, and waits for it to exit.
     /// </summary>
-    /// <param name="command">The command to run.</param>
-    /// <param name="arguments">The arguments of the command.</param>
-    /// <param name="output">The function to call with the output data of the command.</param>
-    /// <param name="error">The function to call with the error data of the command.</param>
-    /// <param name="logger">The logger warned when the command's process tree cannot be killed on cancellation.</param>
-    /// <param name="cancellationToken">
-    /// The token to cancel the command: its process and the processes it started are killed, then the
-    /// <see cref="OperationCanceledException"/> is rethrown.
-    /// </param>
     /// <returns>The exit code of the command; the caller decides if a non-zero one is an error.</returns>
     /// <remarks>
     /// <paramref name="output"/> and <paramref name="error"/> are called once per line, from another thread, and with
-    /// <c>null</c> when the stream ends.
+    /// <c>null</c> when the stream ends. On cancellation, the process and its children are killed, then the
+    /// <see cref="OperationCanceledException"/> is rethrown.
     /// </remarks>
     public static async Task<int> RunCommand(string command, string arguments, Action<string?> output, Action<string?> error, ILogger logger, CancellationToken cancellationToken = default)
     {
@@ -115,10 +101,6 @@ internal static class Utils
     /// <see cref="AggregateException"/> means some processes of the tree could not be killed: they are logged as a
     /// warning, not thrown, so the caller's cancellation still propagates.
     /// </remarks>
-    /// <param name="process">The process to kill, started by <see cref="RunCommand"/>.</param>
-    /// <param name="logger">The logger warned when part of the tree could not be killed.</param>
-    /// <param name="kill">Kills the process tree; tests pass a failing one.</param>
-    /// <param name="exitTimeout">How long to wait for the process to exit after <paramref name="kill"/>.</param>
     internal static void KillProcessTree(Process process, ILogger logger, Action<Process> kill, TimeSpan exitTimeout)
     {
         if (process.HasExited)
@@ -146,10 +128,6 @@ internal static class Utils
     /// range 200-299. Rate-limited (429) or unavailable (503) responses are retried, honoring Retry-After or
     /// backing off exponentially.
     /// </summary>
-    /// <param name="uri">The URI to request.</param>
-    /// <param name="maxAttempts">The maximum number of requests sent when the server answers 429 or 503.</param>
-    /// <param name="logger">The logger of the errors: an invalid URI, a failing request, a status other than 404.</param>
-    /// <param name="cancellationToken">The token to cancel the requests, and the waits between them.</param>
     /// <returns>
     /// <c>true</c> if the response status code is in the range 200-299; <c>false</c> otherwise, including for an
     /// invalid URI, a network error, a timeout and a transient status still answered after
@@ -166,11 +144,6 @@ internal static class Utils
     /// Requests the specified URI with <paramref name="httpClient"/>: see
     /// <see cref="TestUriExists(string?, int, ILogger, CancellationToken)"/> for the retries and the result.
     /// </summary>
-    /// <param name="uri">The URI to request.</param>
-    /// <param name="maxAttempts">The maximum number of requests sent when the server answers 429 or 503.</param>
-    /// <param name="logger">The logger of the errors.</param>
-    /// <param name="cancellationToken">The token to cancel the requests, and the waits between them.</param>
-    /// <param name="httpClient">The client sending the requests; tests pass one that fakes the server.</param>
     internal static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, HttpClient httpClient, CancellationToken cancellationToken = default)
     {
         if (!IsHttpUri(uri))
@@ -230,9 +203,6 @@ internal static class Utils
         Uri.TryCreate(uri, UriKind.Absolute, out Uri? absoluteUri)
         && (absoluteUri.Scheme == Uri.UriSchemeHttp || absoluteUri.Scheme == Uri.UriSchemeHttps);
 
-    /// <summary>
-    /// Returns if a response asks to retry later: 429 (too many requests) or 503 (service unavailable).
-    /// </summary>
     private static bool IsTransient(System.Net.HttpStatusCode statusCode) =>
         statusCode is System.Net.HttpStatusCode.TooManyRequests or System.Net.HttpStatusCode.ServiceUnavailable;
 
