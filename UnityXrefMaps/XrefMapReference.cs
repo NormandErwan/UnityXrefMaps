@@ -74,10 +74,9 @@ public sealed class XrefMapReference
     public string? NameWithTypeVb { get; set; }
 
     /// <summary>
-    /// Gets if an href can be built for this <see cref="XrefMapReference"/>: <c>true</c> when it has a
-    /// <see cref="CommentId"/> that is not an <c>Overload:</c> one. An overload group has no page of its own, its
-    /// members each have one.
+    /// Gets if this <see cref="XrefMapReference"/> is an overload group (<c>Overload:</c> comment id), which has no page
+    /// of its own: its members each have one.
     /// </summary>
     [YamlIgnore]
-    public bool IsValid => CommentId is not null && !CommentId.Contains("Overload:");
+    public bool IsOverload => CommentId?.Contains("Overload:") == true;
 }

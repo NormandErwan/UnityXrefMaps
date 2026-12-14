@@ -5,9 +5,8 @@ namespace UnityXrefMaps;
 /// <summary>
 /// Builds the <see cref="XrefMapReference.Href"/> of the references of a DocFX xref map, the core of the tool. DocFX
 /// generates an href that points to its own site layout; this class replaces it by the URL of the matching page of the
-/// online documentation, whose layout depends on the kind of documentation: the Unity Scripting API (the Unity
-/// repository, <c>isPackage</c> false), on docs.unity.com or on docs.unity3d.com, or the API site of a Unity package
-/// (<c>isPackage</c> true).
+/// online documentation, whose <see cref="HrefLayout"/> depends on the kind of documentation: the Unity Scripting API
+/// (the Unity repository), on docs.unity.com or on docs.unity3d.com, or the API site of a Unity package.
 /// </summary>
 /// <remarks>
 /// The href is deduced from the <see cref="XrefMapReference.CommentId"/> only, never from the DocFX href, the name or
@@ -31,22 +30,16 @@ internal static partial class XRefHrefFixer
     /// The namespaces the Unity Scripting API on docs.unity3d.com leaves out of its page names (e.g. <c>UnityEngine</c>).
     /// Ignored for docs.unity.com and for a package.
     /// </param>
-    /// <param name="isPackage"><c>true</c> to follow the URL layout of a package, <c>false</c> the one of Unity.</param>
+    /// <param name="layout">The URL layout of <paramref name="apiUrl"/>, from <see cref="GetLayout"/>.</param>
     /// <param name="namespaces">
     /// The namespaces of the map, which tell a docs.unity.com href where the namespace of a uid ends. Ignored for the
     /// other URLs.
     /// </param>
     /// <returns>
     /// The absolute URL of the page, with an anchor for a package member. For Unity, a namespace, a type and a member
-    /// each have their own page. For a package, a member has the page of its declaring type.
+    /// each have their own page. For a package, a member has the page of its declaring type. <c>null</c> when the
+    /// reference has no comment id of the form <c>&lt;type&gt;:&lt;uid&gt;</c>.
     /// </returns>
-    /// <exception cref="ArgumentException">
-    /// <paramref name="xrefMapReference"/> has no comment id. <see cref="XrefMapService"/> catches it and skips the
-    /// reference.
-    /// </exception>
-    /// <exception cref="IndexOutOfRangeException">
-    /// The comment id holds no colon. <see cref="XrefMapService"/> catches it and skips the reference.
-    /// </exception>
     /// <example>
     /// Unity on docs.unity.com, with an <paramref name="apiUrl"/> of
     /// <c>https://docs.unity.com/en-us/engine/6000.3/script-reference/</c>:
@@ -80,28 +73,41 @@ internal static partial class XRefHrefFixer
     /// </item>
     /// </list>
     /// </example>
-    public static string Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, bool isPackage,
+    public static string? Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, HrefLayout layout,
         IReadOnlySet<string>? namespaces = null)
     {
         // A comment id is `<type>:<uid>`; the uid can hold colons, e.g. multidimensional array bounds `[0:,0:]`.
-        string commentId = xrefMapReference.CommentId
-            ?? throw new ArgumentException("The reference has no comment id.", nameof(xrefMapReference));
-        string[] parts = commentId.Split(':', 2);
-        string type = parts[0];
-        string uid = parts[1];
+        string[]? parts = xrefMapReference.CommentId?.Split(':', 2);
 
+        if (parts is not [string type, string uid])
+        {
+            return null;
+        }
+
+        return layout switch
+        {
+            HrefLayout.Package => FixPackage(apiUrl, type, uid),
+            HrefLayout.DocsUnityCom => FixUnityDocs(apiUrl, type, uid, namespaces ?? new HashSet<string>()),
+            HrefLayout.DocsUnity3d => FixUnity(apiUrl, type, uid, hrefNamespacesToTrim),
+            _ => throw new ArgumentOutOfRangeException(nameof(layout), layout, null),
+        };
+    }
+
+    /// <summary>
+    /// Returns the URL layout of <paramref name="apiUrl"/>: <see cref="HrefLayout.Package"/> when
+    /// <paramref name="isPackage"/>, otherwise picked by its host.
+    /// </summary>
+    public static HrefLayout GetLayout(string apiUrl, bool isPackage)
+    {
         if (isPackage)
         {
-            return FixPackage(apiUrl, type, uid);
+            return HrefLayout.Package;
         }
-        else if (IsDocsUnityCom(apiUrl))
-        {
-            return FixUnityDocs(apiUrl, type, uid, namespaces ?? new HashSet<string>());
-        }
-        else
-        {
-            return FixUnity(apiUrl, type, uid, hrefNamespacesToTrim);
-        }
+
+        return Uri.TryCreate(apiUrl, UriKind.Absolute, out Uri? uri)
+            && string.Equals(uri.Host, DocsUnityComHost, StringComparison.OrdinalIgnoreCase)
+            ? HrefLayout.DocsUnityCom
+            : HrefLayout.DocsUnity3d;
     }
 
     /// <summary>
@@ -109,12 +115,6 @@ internal static partial class XRefHrefFixer
     /// with another URL layout.
     /// </summary>
     private const string DocsUnityComHost = "docs.unity.com";
-
-    private static bool IsDocsUnityCom(string apiUrl)
-    {
-        return Uri.TryCreate(apiUrl, UriKind.Absolute, out Uri? uri)
-            && string.Equals(uri.Host, DocsUnityComHost, StringComparison.OrdinalIgnoreCase);
-    }
 
     /// <summary>
     /// Returns the href of a Unity Scripting API entry on docs.unity.com, where every entry has its own page, namespaces

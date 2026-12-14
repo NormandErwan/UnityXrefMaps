@@ -104,20 +104,34 @@ references:
         }
     }
 
-    [Fact]
-    public void Process_ReferenceWithoutCommentId_IsSkippedWithWarning()
+    [Theory]
+    [InlineData(null)]
+    [InlineData("Sample.NoColon")]
+    public void Process_ReferenceWithoutValidCommentId_IsSkippedWithWarning(string? commentId)
     {
         FakeLogger<XrefMapService> logger = new();
         XrefMapReference[] references =
         [
-            new() { Uid = "Sample.NoCommentId", Href = "a.html" },
+            new() { Uid = "Sample.Invalid", Href = "a.html", CommentId = commentId },
             new() { Uid = "Sample.Clock", Href = "b.html", CommentId = "T:Sample.Clock" },
         ];
 
         XrefMapReference[] processed = [.. new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false)];
 
         Assert.Equal("Sample.Clock", Assert.Single(processed).Uid);
-        Assert.Contains(logger.Collector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Sample.NoCommentId", StringComparison.Ordinal));
+        Assert.Contains(logger.Collector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Sample.Invalid", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Process_OverloadReference_IsSkippedWithoutWarning()
+    {
+        FakeLogger<XrefMapService> logger = new();
+        XrefMapReference[] references = [new() { Uid = "Sample.Clock.Tick*", CommentId = "Overload:Sample.Clock.Tick" }];
+
+        XrefMapReference[] processed = [.. new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false)];
+
+        Assert.Empty(processed);
+        Assert.Empty(logger.Collector.GetSnapshot());
     }
 
     [Fact]

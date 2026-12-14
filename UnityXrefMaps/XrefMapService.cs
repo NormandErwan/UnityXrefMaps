@@ -53,9 +53,9 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     /// <param name="hrefNamespacesToTrim">The namespaces left out of the Unity page names, see <see cref="XRefHrefFixer.Fix"/>.</param>
     /// <param name="isPackage"><c>true</c> when <paramref name="apiUrl"/> documents a package.</param>
     /// <returns>
-    /// The references whose href was fixed. A reference without a comment id (logged as a warning), with an
-    /// <c>Overload:</c> comment id (see <see cref="XrefMapReference.IsValid"/>), or whose href cannot be built (logged
-    /// as a warning) is left out.
+    /// The references whose href was fixed. A reference with an <c>Overload:</c> comment id (see
+    /// <see cref="XrefMapReference.IsOverload"/>) is left out, and so is one without a <c>&lt;type&gt;:&lt;uid&gt;</c>
+    /// comment id, logged as a warning.
     /// </returns>
     public IEnumerable<XrefMapReference> Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
     {
@@ -68,31 +68,27 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
             .Where(reference => reference.CommentId?.StartsWith("N:", StringComparison.Ordinal) == true)
             .Select(reference => reference.CommentId![2..])];
 
+        HrefLayout layout = XRefHrefFixer.GetLayout(apiUrl, isPackage);
+
         foreach (XrefMapReference reference in allReferences)
         {
-            if (reference.CommentId is null)
-            {
-                // The href is built from the comment id: without one, it cannot be fixed.
-                logger.LogWarning("Reference without commentId skipped: {Uid}", reference.Uid);
-
-                continue;
-            }
-
-            if (!reference.IsValid)
+            if (reference.IsOverload)
             {
                 continue;
             }
 
-            try
-            {
-                reference.Href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, isPackage, namespaces);
+            string? href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, layout, namespaces);
 
-                fixedReferences.Add(reference);
-            }
-            catch (Exception e)
+            if (href is null)
             {
-                logger.LogWarning(e, "Error fixing href: {Uid}", reference.Uid);
+                // The href is built from the comment id: without a valid one, it cannot be fixed.
+                logger.LogWarning("Reference without a <type>:<uid> commentId skipped: {Uid}", reference.Uid);
+
+                continue;
             }
+
+            reference.Href = href;
+            fixedReferences.Add(reference);
         }
 
         return fixedReferences;
