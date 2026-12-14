@@ -4,7 +4,6 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps.Commands;
 
@@ -22,7 +21,6 @@ internal sealed class VersionsCommand : Command
     /// <summary>
     /// Creates the command, its options and its action.
     /// </summary>
-    /// <param name="loggerFactory">The factory of the logger of the command.</param>
     public VersionsCommand(ILoggerFactory loggerFactory) : base(
         "versions",
         "Print as JSON the newest tag of each supported major.minor version of a cloned repository: the tags the build command uses when --repositoryTags is not set.")
@@ -63,10 +61,7 @@ internal sealed class VersionsCommand : Command
 
             if (!Repository.IsValid(repositoryPath))
             {
-                if (logger.IsEnabled(LogLevel.Error))
-                {
-                    logger.LogError("Error: '{RepositoryPath}' is not a Git repository", repositoryPath);
-                }
+                logger.LogError("Error: '{RepositoryPath}' is not a Git repository", repositoryPath);
 
                 return 1;
             }

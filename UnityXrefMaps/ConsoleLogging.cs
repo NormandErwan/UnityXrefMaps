@@ -16,13 +16,9 @@ internal static class ConsoleLogging
     public const string GitHubActionsVariable = "GITHUB_ACTIONS";
 
     /// <summary>
-    /// Adds the console logger, writing warnings and errors as annotations when running on GitHub Actions.
+    /// Adds the console logger, writing warnings and errors as annotations when <paramref name="gitHubActions"/>, the
+    /// value of <see cref="GitHubActionsVariable"/>, is exactly <c>true</c>.
     /// </summary>
-    /// <param name="builder">The logging builder to add the console logger to.</param>
-    /// <param name="gitHubActions">
-    /// The value of <see cref="GitHubActionsVariable"/>, <c>null</c> when it is not set. Only <c>true</c> (in lower
-    /// case) selects <see cref="GitHubActionsConsoleFormatter"/>; any other value keeps the default console format.
-    /// </param>
     public static void AddConsole(ILoggingBuilder builder, string? gitHubActions)
     {
         if (gitHubActions != "true")

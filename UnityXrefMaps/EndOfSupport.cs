@@ -46,7 +46,6 @@ internal sealed partial class EndOfSupport
     /// Loads a file in the format of <see cref="DefaultFileName"/>: an <c>editor</c> object and a <c>packages</c>
     /// object of dates, e.g. <c>{"editor": {"6000.0": "2026-10-16"}}</c> (a date is <c>yyyy-MM-dd</c>).
     /// </summary>
-    /// <param name="stream">The JSON content.</param>
     /// <returns>The dates; a missing or <c>null</c> section is empty.</returns>
     /// <exception cref="InvalidDataException">The file holds no JSON object.</exception>
     /// <exception cref="JsonException">The file is not valid JSON, or a date is not <c>yyyy-MM-dd</c>.</exception>
@@ -67,18 +66,10 @@ internal sealed partial class EndOfSupport
     /// Tells whether <paramref name="version"/> is supported on <paramref name="today"/>: it is not past its end of
     /// support date, or it has none.
     /// </summary>
-    /// <param name="version">The version, as given by <see cref="RepositoryExtensions.GetLatestVersions"/>.</param>
-    /// <param name="apiUrl">The documentation URL of the build. For a package, the path segment before <c>@</c> names it
-    /// (<c>…/com.unity.inputsystem@{0}/…</c>).</param>
-    /// <param name="isPackage">Whether <paramref name="apiUrl"/> documents a package, as the build's
-    /// <c>--packageRegex</c> tells: a package uses its own dates, never the Unity editor ones.</param>
-    /// <param name="today">
-    /// The date to compare the end of support date with. A version is unsupported on its end of support date itself:
-    /// with <c>6000.0</c> ending <c>2026-10-16</c>, it is supported on <c>2026-10-15</c> and not on <c>2026-10-16</c>.
-    /// </param>
     /// <returns>
     /// <c>true</c> when the version has no date, or its date is after <paramref name="today"/>. A package absent from
-    /// the file, or whose name <paramref name="apiUrl"/> does not give, is always supported.
+    /// the file, or whose name <paramref name="apiUrl"/> does not give (the path segment before <c>@</c>), is always
+    /// supported.
     /// </returns>
     public bool IsSupported(UnityVersion version, string apiUrl, bool isPackage, DateOnly today)
     {
