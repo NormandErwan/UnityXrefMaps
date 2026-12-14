@@ -6,14 +6,13 @@ using Microsoft.Extensions.Logging;
 namespace UnityXrefMaps;
 
 /// <summary>
-/// Extension methods for <see cref="Repository"/>.
+/// Reads the version tags of a <see cref="Repository"/> and resets it to one of them.
 /// </summary>
 internal static partial class RepositoryExtensions
 {
     /// <summary>
     /// Returns every tag name of a <see cref="Repository"/>, the one on the newest commit first.
     /// </summary>
-    /// <param name="repository">The <see cref="Repository"/> to use.</param>
     /// <returns>
     /// The tag names (<c>6000.0.1f1</c>), ordered by the author date of the commit they point to, newest first. Both
     /// lightweight and annotated tags are ordered by their commit. A tag that does not point to a commit sorts last.
@@ -29,11 +28,6 @@ internal static partial class RepositoryExtensions
     /// <summary>
     /// Hard resets the specified <see cref="Repository"/> to the specified commit.
     /// </summary>
-    /// <param name="repository">The <see cref="Repository"/> to hard reset to <paramref name="commit"/>.</param>
-    /// <param name="commit">
-    /// The name of the commit where to reset <paramref name="repository"/>: <c>HEAD</c>, a tag or any revision.
-    /// </param>
-    /// <param name="logger">The logger of the reset and of the warning when untracked files cannot be removed.</param>
     /// <remarks>
     /// Tracked files are restored, then the untracked files are removed. A failure to remove them is logged as a
     /// warning and does not throw.
@@ -51,8 +45,6 @@ internal static partial class RepositoryExtensions
     /// Removes the untracked files of <paramref name="repository"/>. A failure is logged as a warning, not thrown:
     /// leftover untracked files do not stop the build.
     /// </summary>
-    /// <param name="repository">The repository to clean.</param>
-    /// <param name="logger">The logger of the removal and of its failure.</param>
     private static void TryRemoveUntrackedFiles(Repository repository, ILogger logger)
     {
         try
@@ -75,7 +67,6 @@ internal static partial class RepositoryExtensions
     /// Works for Unity editor tags (<c>6000.0.1f1</c> gives <c>6000.0</c>) and package tags (<c>1.11.2</c> gives
     /// <c>1.11</c>). Tags without a <c>major.minor.patch</c> version (<c>latest</c>, <c>1.2</c>) are ignored.
     /// </remarks>
-    /// <param name="unityRepository">The <see cref="Repository"/> whose tags are read.</param>
     /// <returns>
     /// One <see cref="UnityVersion"/> per <c>major.minor</c> version, ordered by the commit of its first tag, newest
     /// first. For tags <c>6000.0.1f1</c> and <c>6000.0.2f1</c>, it holds <c>("6000.0", "6000.0.2f1")</c>.
@@ -94,21 +85,12 @@ internal static partial class RepositoryExtensions
     /// <summary>
     /// Reads the <c>major.minor</c> version from a repository tag.
     /// </summary>
-    /// <param name="repositoryTag">The tag, e.g. <c>6000.0.1f1</c> for the Unity editor or <c>1.11.2</c> for a package.</param>
-    /// <param name="shortVersion">The <c>major.minor</c> version, e.g. <c>6000.0</c>, or empty when the tag has none.</param>
     /// <returns><c>true</c> when the tag contains a <c>major.minor.patch</c> version.</returns>
     public static bool TryGetShortVersion(string repositoryTag, out string shortVersion)
     {
         return TryGetVersion(repositoryTag, out shortVersion, out _);
     }
 
-    /// <summary>
-    /// Reads the <c>major.minor</c> version and the patch number from a repository tag.
-    /// </summary>
-    /// <param name="repositoryTag">The tag, e.g. <c>6000.0.1f1</c>.</param>
-    /// <param name="shortVersion">The <c>major.minor</c> version, e.g. <c>6000.0</c>, or empty when the tag has none.</param>
-    /// <param name="patch">The patch number, e.g. <c>1</c>, or <c>0</c> when the tag has none.</param>
-    /// <returns><c>true</c> when the tag contains a <c>major.minor.patch</c> version.</returns>
     private static bool TryGetVersion(string repositoryTag, out string shortVersion, out int patch)
     {
         Match versionMatch = VersionRegex().Match(repositoryTag);

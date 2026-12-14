@@ -339,11 +339,6 @@ internal sealed class BuildCommand : RootCommand
     /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="repository"/> that is still
     /// supported, and logs the skipped versions.
     /// </summary>
-    /// <param name="repository">The repository whose tags are read.</param>
-    /// <param name="endOfSupport">The end of support dates.</param>
-    /// <param name="apiUrl">The <c>--apiUrl</c>, which names the package for <see cref="EndOfSupport.IsSupported"/>.</param>
-    /// <param name="isPackage">Whether <paramref name="apiUrl"/> documents a package.</param>
-    /// <param name="logger">The logger of the skipped versions.</param>
     /// <returns>The tags, e.g. <c>6000.0.1f1</c>, newest version first; compared with today's date, in UTC.</returns>
     private static string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport, string apiUrl, bool isPackage, ILogger logger)
     {

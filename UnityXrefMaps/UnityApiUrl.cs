@@ -32,7 +32,6 @@ internal static class UnityApiUrl
     /// Returns the URL template of the documentation of <paramref name="shortVersion"/>, and the namespaces to trim
     /// from its hrefs.
     /// </summary>
-    /// <param name="shortVersion">The <c>major.minor</c> editor version, e.g. <c>6000.3</c>.</param>
     /// <returns>
     /// <see cref="DocsUnity3d"/> with <c>UnityEditor</c> and <c>UnityEngine</c> for a version documented on
     /// docs.unity3d.com only, otherwise <see cref="Constants.DefaultUnityApiUrl"/> with no namespace.

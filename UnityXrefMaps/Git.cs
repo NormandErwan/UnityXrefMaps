@@ -9,26 +9,12 @@ namespace UnityXrefMaps;
 internal static class Git
 {
     /// <summary>
-    /// Fetches changes and hard resets the specified repository to the latest commit of a specified branch. If no
-    /// repository is found, it will be cloned before.
+    /// Clones <paramref name="sourceUrl"/> into <paramref name="path"/>, or, for an existing clone, hard resets it
+    /// (local changes are lost), fetches and checks out <c>origin/{branch}</c>, detached. The caller disposes the result.
     /// </summary>
-    /// <param name="sourceUrl">The url of the repository.</param>
-    /// <param name="path">The directory path where to find/clone the repository.</param>
-    /// <param name="branch">The branch use on the repository.</param>
-    /// <param name="logger">The logger of the clone, fetch and checkout steps and of the files deleted by the reset.</param>
-    /// <returns>
-    /// The synced repository on the latest commit of the specified branch, detached from <c>origin/{branch}</c>. The
-    /// caller owns it and disposes it.
-    /// </returns>
     /// <exception cref="InvalidOperationException">
-    /// <paramref name="path"/> is a non-empty folder that is not a clone of <paramref name="sourceUrl"/>: see
-    /// <see cref="PrepareCloneDirectory"/> and <see cref="EnsureOriginIs"/>. An existing repository is never reset in
-    /// this case.
+    /// <paramref name="path"/> is a non-empty folder that is not a clone of <paramref name="sourceUrl"/>; it is left as is.
     /// </exception>
-    /// <remarks>
-    /// An existing clone is hard reset (its local changes are lost), fetched, then checked out on the remote branch:
-    /// no local branch is created or updated.
-    /// </remarks>
     public static Repository GetSyncRepository(string sourceUrl, string path, string branch, ILogger logger)
     {
         // Clone this repository to the specified branch if it doesn't exist or is not a valid repository
@@ -81,9 +67,6 @@ internal static class Git
     /// Checks that an existing repository is a clone of <paramref name="sourceUrl"/> before it is reset, so that a
     /// mistyped path never erases the work in progress of another repository.
     /// </summary>
-    /// <param name="repository">The repository found at <paramref name="path"/>.</param>
-    /// <param name="sourceUrl">The url of the repository to sync.</param>
-    /// <param name="path">The directory path of <paramref name="repository"/>, for the error message.</param>
     /// <exception cref="InvalidOperationException">
     /// <paramref name="repository"/> has no <c>origin</c> remote, or its url is not <paramref name="sourceUrl"/>.
     /// </exception>
@@ -119,8 +102,6 @@ internal static class Git
     /// holds a <c>.git</c> entry is a broken clone (e.g. an interrupted one): it is deleted, with a warning. Any other
     /// non-empty folder throws, so that a mistyped path never erases unrelated files.
     /// </summary>
-    /// <param name="path">The directory path where a repository is about to be cloned.</param>
-    /// <param name="logger">The logger used to warn that a broken clone is deleted.</param>
     /// <exception cref="InvalidOperationException">
     /// <paramref name="path"/> is not empty and holds no <c>.git</c> entry.
     /// </exception>
@@ -146,7 +127,6 @@ internal static class Git
     /// <summary>
     /// Deletes a folder and its content, including the read-only files.
     /// </summary>
-    /// <param name="path">The directory path to delete.</param>
     private static void DeleteDirectory(string path)
     {
         // Git object files are read-only on some platforms, which blocks the deletion.

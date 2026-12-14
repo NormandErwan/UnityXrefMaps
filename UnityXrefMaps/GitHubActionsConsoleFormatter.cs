@@ -36,9 +36,6 @@ internal sealed class GitHubActionsConsoleFormatter : ConsoleFormatter
     /// level is written in the layout of the default console formatter. An exception is appended to the message. An
     /// entry with neither a message nor an exception writes nothing.
     /// </summary>
-    /// <param name="logEntry">The entry to write.</param>
-    /// <param name="scopeProvider">The log scopes, not written by this formatter.</param>
-    /// <param name="textWriter">The writer of the console logger.</param>
     public override void Write<TState>(in LogEntry<TState> logEntry, IExternalScopeProvider? scopeProvider, TextWriter textWriter)
     {
         string? message = logEntry.Formatter?.Invoke(logEntry.State, logEntry.Exception);

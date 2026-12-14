@@ -21,7 +21,6 @@ internal sealed class VersionsCommand : Command
     /// <summary>
     /// Creates the command, its options and its action.
     /// </summary>
-    /// <param name="loggerFactory">The factory of the logger of the command.</param>
     public VersionsCommand(ILoggerFactory loggerFactory) : base(
         "versions",
         "Print as JSON the newest tag of each supported major.minor version of a cloned repository: the tags the build command uses when --repositoryTags is not set.")

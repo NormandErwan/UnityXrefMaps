@@ -14,7 +14,6 @@ internal static class EndOfSupportOption
     /// <summary>
     /// Creates the <c>--endOfSupportFilePath</c> option, whose value is <c>null</c> when it is not given.
     /// </summary>
-    /// <param name="usage">A sentence appended to the description, telling when the command reads the file.</param>
     /// <returns>The option, to add to a command.</returns>
     public static Option<string?> Create(string? usage = null)
     {
@@ -31,9 +30,6 @@ internal static class EndOfSupportOption
     /// <summary>
     /// Loads <paramref name="filePath"/>, or the shipped file when it is <c>null</c>. A failure is logged as an error.
     /// </summary>
-    /// <param name="filePath">The path of the file, or <c>null</c> for the file shipped in the tool.</param>
-    /// <param name="logger">The logger of the error.</param>
-    /// <param name="endOfSupport">The loaded dates, <c>null</c> when this returns <c>false</c>.</param>
     /// <returns>
     /// <c>true</c> when the file was loaded. <c>false</c> when it cannot be read (missing, access denied), is not
     /// valid JSON or holds no JSON object; any other exception is not caught.
