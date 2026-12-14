@@ -1,16 +1,19 @@
 using System.CommandLine;
+using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
 using Microsoft.Extensions.Logging;
 
 namespace UnityXrefMaps.Commands;
 
 /// <summary>
-/// The <c>test</c> command: checks that the href of every reference of an xref map, or of a sample of them, answers a
-/// success status.
+/// The <c>test</c> command: checks that the href of every reference of an xref map, or of its required links only,
+/// answers a success status.
 /// </summary>
 /// <remarks>
 /// Each href is requested once with <see cref="Utils.CheckUri(string?, int, ILogger, CancellationToken)"/>; an
 /// invalid one is logged as a warning and does not stop the others, a redirected one is logged as a warning only. The
-/// exit code is 0 when no href is invalid, 1 when one is or when the map holds no reference.
+/// exit code is 0 when no href is invalid, 1 when one is, when the map holds no reference, or when it holds none of
+/// the required links.
 /// </remarks>
 internal sealed class TestCommand : Command
 {
@@ -39,22 +42,20 @@ internal sealed class TestCommand : Command
             }
         });
 
-        Option<int?> sampleOption = new("--sample")
+        Option<bool> requiredLinksOption = new("--requiredLinks")
         {
-            Description = "Check only up to this number of references of each comment id type (N, T, M, P, F, E), spread over the map, plus every operator. Without it, every reference is checked."
+            Description = $"Check only the required links: one documented member per rule that builds an href, listed in the {RequiredLinks.DefaultFileName} shipped with the tool. A required link absent from the map is skipped. Without it, every reference is checked."
         };
 
-        sampleOption.Validators.Add(result =>
+        Option<string?> requiredLinksFilePathOption = new("--requiredLinksFilePath")
         {
-            if (result.GetValueOrDefault<int?>() < 1)
-            {
-                result.AddError("--sample must be at least 1.");
-            }
-        });
+            Description = $"The JSON file of the required links, replacing the {RequiredLinks.DefaultFileName} shipped with the tool; implies --requiredLinks."
+        };
 
         Options.Add(xrefPathOption);
         Options.Add(maxAttemptsOption);
-        Options.Add(sampleOption);
+        Options.Add(requiredLinksOption);
+        Options.Add(requiredLinksFilePathOption);
 
         SetAction(async (parseResult, cancellationToken) =>
         {
@@ -64,7 +65,8 @@ internal sealed class TestCommand : Command
 
             string xrefPath = parseResult.GetRequiredValue(xrefPathOption);
             int maxAttempts = parseResult.GetValue(maxAttemptsOption);
-            int? sample = parseResult.GetValue(sampleOption);
+            string? requiredLinksFilePath = parseResult.GetValue(requiredLinksFilePathOption);
+            bool checkRequiredLinks = parseResult.GetValue(requiredLinksOption) || requiredLinksFilePath is not null;
 
             XrefMap xrefMap;
 
@@ -79,7 +81,24 @@ internal sealed class TestCommand : Command
                 return 1;
             }
 
-            IReadOnlyList<XrefMapReference> references = sample is int size ? Sample(xrefMap.References, size) : xrefMap.References;
+            IReadOnlyList<XrefMapReference> references = xrefMap.References;
+
+            if (checkRequiredLinks)
+            {
+                if (!TryLoadRequiredLinks(requiredLinksFilePath, logger, out RequiredLinks? requiredLinks))
+                {
+                    return 1;
+                }
+
+                references = SelectRequired(xrefMap.References, requiredLinks, logger);
+
+                if (references.Count == 0)
+                {
+                    logger.LogError("Error: the map '{XrefPath}' holds none of the required links", xrefPath);
+
+                    return 1;
+                }
+            }
 
             // Overloads and operators often share a page: each href is requested once.
             Dictionary<string, UriStatus> statuses = [];
@@ -115,34 +134,53 @@ internal sealed class TestCommand : Command
     }
 
     /// <summary>
-    /// Selects up to <paramref name="size"/> references of each comment id type, evenly spaced in the map, plus every
-    /// operator.
+    /// Loads <paramref name="filePath"/>, or the shipped file when it is <c>null</c>. A failure is logged as an error.
     /// </summary>
-    /// <remarks>
-    /// Evenly spaced rather than random: a map is sorted by uid, so the sample spans its namespaces, and a failing run
-    /// checks the same links again. Operators are all kept: their pages follow the most specific naming rules.
-    /// </remarks>
-    internal static List<XrefMapReference> Sample(IReadOnlyList<XrefMapReference> references, int size)
+    /// <returns><c>true</c> when the file was loaded.</returns>
+    private static bool TryLoadRequiredLinks(string? filePath, ILogger logger, [NotNullWhen(true)] out RequiredLinks? requiredLinks)
     {
-        static bool IsOperator(XrefMapReference reference) =>
-            reference.CommentId?.StartsWith("M:", StringComparison.Ordinal) == true
-            && reference.CommentId.Contains(".op_", StringComparison.Ordinal);
-
-        List<XrefMapReference> sample = [.. references.Where(IsOperator)];
-
-        foreach (IGrouping<string, XrefMapReference> group in references
-            .Where(reference => !IsOperator(reference))
-            .GroupBy(reference => reference.CommentId?.Split(':')[0] ?? ""))
+        try
         {
-            XrefMapReference[] typeReferences = [.. group];
-            int count = Math.Min(size, typeReferences.Length);
-
-            for (int i = 0; i < count; i++)
+            if (filePath is null)
             {
-                sample.Add(typeReferences[(int)((long)i * typeReferences.Length / count)]);
+                requiredLinks = RequiredLinks.LoadDefault();
             }
+            else
+            {
+                using Stream stream = File.OpenRead(filePath);
+
+                requiredLinks = RequiredLinks.Load(stream);
+            }
+
+            return true;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            logger.LogError("Error: cannot read the required links file '{FilePath}': {Reason}", filePath ?? RequiredLinks.DefaultFileName, exception.Message);
+
+            requiredLinks = null;
+
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Returns the references of the required links, in the map's order. The required links absent from the map, e.g.
+    /// a type newer than its version, are logged and skipped.
+    /// </summary>
+    internal static List<XrefMapReference> SelectRequired(IReadOnlyList<XrefMapReference> references, RequiredLinks requiredLinks, ILogger logger)
+    {
+        HashSet<string> uids = [.. requiredLinks.Links.Select(link => link.Uid)];
+
+        List<XrefMapReference> selected = [.. references.Where(reference => reference.Uid is not null && uids.Contains(reference.Uid))];
+
+        string[] absentUids = [.. uids.Except(selected.Select(reference => reference.Uid!))];
+
+        if (absentUids.Length > 0)
+        {
+            logger.LogInformation("{AbsentCount} required links absent from the map, skipped: {AbsentUids}", absentUids.Length, string.Join(", ", absentUids));
         }
 
-        return sample;
+        return selected;
     }
 }

@@ -34,6 +34,7 @@
   <ItemGroup>
     <!-- LogicalName: the resource is read by file name, not by the default namespace-prefixed name. -->
     <EmbeddedResource Include="endOfSupport.json" LogicalName="endOfSupport.json" />
+    <EmbeddedResource Include="requiredLinks.json" LogicalName="requiredLinks.json" />
   </ItemGroup>
 
   <ItemGroup>

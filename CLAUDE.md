@@ -35,6 +35,7 @@ Prerequisites, build and test command: `README.md` "Contribute". CI runs the sam
 - `UnityXrefMaps/`: the tool. `Commands/` holds the `build`, `test` and `versions` commands, `DocFX/` the DocFX configuration
   model; `docfx.json` and `filterConfig.yml` are the only DocFX files, also used by `unity-xref-maps.yml`.
   `endOfSupport.json`: the end of support dates that skip versions, embedded in the tool.
+  `requiredLinks.json`: one documented uid per href rule, checked weekly by `test --requiredLinks`, embedded in the tool.
 - `UnityXrefMaps.Tests/`: the tests; `CommandTests` runs the tool end to end. A test needing a git
   repository builds a throwaway one with `TestRepository`.
 - `Directory.Packages.props`: every package version.
