@@ -168,7 +168,7 @@ internal sealed class TestCommand : Command
     /// Returns the references of the required links, in the map's order. The required links absent from the map, e.g.
     /// a type newer than its version, are logged and skipped.
     /// </summary>
-    internal static List<XrefMapReference> SelectRequired(IReadOnlyList<XrefMapReference> references, RequiredLinks requiredLinks, ILogger logger)
+    private static List<XrefMapReference> SelectRequired(IReadOnlyList<XrefMapReference> references, RequiredLinks requiredLinks, ILogger logger)
     {
         HashSet<string> uids = [.. requiredLinks.Links.Select(link => link.Uid)];
 
