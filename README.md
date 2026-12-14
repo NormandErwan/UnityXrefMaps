@@ -137,6 +137,11 @@ Providing an `xrefmap.yml` file will check each `href` element to see if it is a
 
 Links answering 429 (Too Many Requests) or 503 (Service Unavailable) are retried, waiting as asked by the `Retry-After` header or with an exponential backoff. `--maxAttempts` sets the maximum number of requests per link (default: see `unityXrefMaps test --help`).
 
+Redirects are not followed: a link answering 3xx is reported as a warning naming its target, and does not fail the
+command. A map holds tens of thousands of links: `--sample <n>` checks up to n links of each kind of reference
+(namespace, type, method, property, field, event) plus every operator. This repository's weekly workflow checks each
+published map with `--sample`.
+
 Example:
 
 ```bash

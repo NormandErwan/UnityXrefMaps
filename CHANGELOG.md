@@ -32,6 +32,10 @@ the release fails when the tagged version has no section.
 - New `versions` command, listing the tags a build would generate.
 - New options: `--packageRegex`, `--endOfSupportFilePath` and `test --maxAttempts`. `--repositoryTags` is now
   optional. No option was removed or renamed.
+- New `test --sample <n>` option: checks up to n links of each kind of reference (namespace, type, method, property,
+  field, event) plus every operator, instead of every link. The published maps are now checked this way each week.
+- `test` no longer follows redirects: a link answering 3xx is reported as a warning naming its target, a 404 still
+  fails the command.
 - Warnings and errors are written as GitHub Actions annotations when the tool runs in a workflow.
 
 ## [0.0.4] - 2025-09-26

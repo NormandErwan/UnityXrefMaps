@@ -117,6 +117,29 @@ jobs:
           path: ${{ runner.temp }}/_site
           retention-days: 1
 
+      # After the upload: invalid links fail this job, and the deploy job still publishes the map, as for a failed
+      # version. A redirected link is a warning only.
+      - name: Check a sample of the links
+        shell: pwsh
+        env:
+          SHORT_VERSION: ${{ matrix.shortVersion }}
+        run: |
+          $output = dotnet ${{ runner.temp }}/UnityXrefMaps/UnityXrefMaps.dll test `
+            --xrefPath "${{ runner.temp }}/_site/$env:SHORT_VERSION/xrefmap.yml" `
+            --sample 20
+          $exitCode = $LASTEXITCODE
+
+          # Printed after the run: the warnings and errors are GitHub Actions annotations.
+          $output | Write-Output
+
+          $result = if ($exitCode -eq 0) { 'passed' } else { 'failed' }
+          $counts = $output | Select-String 'references checked' | Select-Object -Last 1
+
+          Write-Output "### Links of ${env:SHORT_VERSION}: $result" >> $env:GITHUB_STEP_SUMMARY
+          if ($counts) { Write-Output $counts.Line.Trim() >> $env:GITHUB_STEP_SUMMARY }
+
+          exit $exitCode
+
   deploy:
     name: Deploy
 

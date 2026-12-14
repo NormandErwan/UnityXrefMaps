@@ -61,6 +61,18 @@ apiRules:
       uidRegex: ^UnityEngine\.Vector3\.Lerp\(
   - include:
       uidRegex: ^UnityEngine\.Vector3\.#ctor
+  - include:
+      uidRegex: ^UnityEngine\.Vector3\.op_Addition\(
+  - include:
+      uidRegex: ^UnityEngine\.Vector3\.zero$
+  - include:
+      uidRegex: ^UnityEngine\.Pool\.ObjectPool`1$
+  - include:
+      uidRegex: ^UnityEditor\.TypeCache$
+  - include:
+      uidRegex: ^UnityEditor\.TypeCache\.MethodCollection$
+  - include:
+      uidRegex: ^UnityEditor\.TypeCache\.MethodCollection\.Enumerator$
   - exclude:
       uidRegex: .*
 """;
@@ -93,7 +105,8 @@ apiRules:
         };
 
         // Without --apiUrl, 6000.1 links to docs.unity3d.com and 6000.3 to docs.unity.com: both formats are checked online.
-        // A type, a method and the two overloads of a constructor; only docs.unity3d.com trims UnityEngine from the href.
+        // A type, a method, the two overloads of a constructor, an operator, a lowercase member, a generic type and a type
+        // nested twice; only docs.unity3d.com trims UnityEngine and UnityEditor from the href.
         Dictionary<string, Dictionary<string, string>> expectedHrefs = new()
         {
             ["6000.1.1f1"] = new()
@@ -102,6 +115,10 @@ apiRules:
                 ["UnityEngine.Vector3.Lerp(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3.Lerp.html",
                 ["UnityEngine.Vector3.#ctor(System.Single,System.Single)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3-ctor.html",
                 ["UnityEngine.Vector3.#ctor(System.Single,System.Single,System.Single)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3-ctor.html",
+                ["UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3-operator_add.html",
+                ["UnityEngine.Vector3.zero"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3-zero.html",
+                ["UnityEngine.Pool.ObjectPool`1"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Pool.ObjectPool_1.html",
+                ["UnityEditor.TypeCache.MethodCollection.Enumerator"] = "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/TypeCache.MethodCollection.Enumerator.html",
             },
             ["6000.3.0f1"] = new()
             {
@@ -109,6 +126,10 @@ apiRules:
                 ["UnityEngine.Vector3.Lerp(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/lerp",
                 ["UnityEngine.Vector3.#ctor(System.Single,System.Single)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/ctor",
                 ["UnityEngine.Vector3.#ctor(System.Single,System.Single,System.Single)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/ctor",
+                ["UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/op-addition",
+                ["UnityEngine.Vector3.zero"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3/zero",
+                ["UnityEngine.Pool.ObjectPool`1"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/pool/objectpool1",
+                ["UnityEditor.TypeCache.MethodCollection.Enumerator"] = "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/methodcollectionenumerator",
             },
         };
 
@@ -179,7 +200,8 @@ apiRules:
                         invocationConfiguration,
                         TestContext.Current.CancellationToken));
 
-            Assert.Equal(0, fakeLogCollector.Count);
+            // The test command logs its counts: any warning or error is a failed check.
+            Assert.DoesNotContain(fakeLogCollector.GetSnapshot(), r => r.Level >= LogLevel.Warning);
         }
     }
 
@@ -317,7 +339,8 @@ apiRules:
                         invocationConfiguration,
                         TestContext.Current.CancellationToken));
 
-            Assert.Equal(0, fakeLogCollector.Count);
+            // The test command logs its counts: any warning or error is a failed check.
+            Assert.DoesNotContain(fakeLogCollector.GetSnapshot(), r => r.Level >= LogLevel.Warning);
         }
     }
 

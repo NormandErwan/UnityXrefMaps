@@ -10,9 +10,10 @@ namespace UnityXrefMaps;
 internal static class Utils
 {
     /// <summary>
-    /// Client for send HTTP requests and receiving HTTP responses.
+    /// Client for send HTTP requests and receiving HTTP responses. It does not follow redirections, so
+    /// <see cref="CheckUri(string?, int, ILogger, CancellationToken)"/> sees them.
     /// </summary>
-    private static readonly HttpClient s_httpClient = new();
+    private static readonly HttpClient s_httpClient = new(new SocketsHttpHandler { AllowAutoRedirect = false });
 
     /// <summary>
     /// Delay waited before the first retry when the server sends no Retry-After header.
@@ -142,42 +143,46 @@ internal static class Utils
     }
 
     /// <summary>
-    /// Requests the specified URI with <see cref="s_httpClient"/> and returns if the response status code is in the
-    /// range 200-299. Rate-limited (429) or unavailable (503) responses are retried, honoring Retry-After or
-    /// backing off exponentially.
+    /// Requests the specified URI with <see cref="s_httpClient"/> and classifies its response status code.
+    /// Rate-limited (429) or unavailable (503) responses are retried, honoring Retry-After or backing off
+    /// exponentially.
     /// </summary>
     /// <param name="uri">The URI to request.</param>
     /// <param name="maxAttempts">The maximum number of requests sent when the server answers 429 or 503.</param>
-    /// <param name="logger">The logger of the errors: an invalid URI, a failing request, a status other than 404.</param>
+    /// <param name="logger">
+    /// The logger of the errors (an invalid URI, a failing request, a status other than 404) and of the redirections.
+    /// </param>
     /// <param name="cancellationToken">The token to cancel the requests, and the waits between them.</param>
     /// <returns>
-    /// <c>true</c> if the response status code is in the range 200-299; <c>false</c> otherwise, including for an
-    /// invalid URI, a network error, a timeout and a transient status still answered after
+    /// <see cref="UriStatus.Valid"/> for a status in the range 200-299; <see cref="UriStatus.Redirected"/> for one in
+    /// the range 300-399, logged as a warning with its target; <see cref="UriStatus.Invalid"/> otherwise, including for
+    /// an invalid URI, a network error, a timeout and a transient status still answered after
     /// <paramref name="maxAttempts"/> requests. A 404 is the expected "does not exist" and is not logged.
     /// </returns>
     /// <remarks>
-    /// The request is a <c>HEAD</c>. The delay before a retry is the Retry-After header (a number of seconds or a
-    /// date) or, without it, 1 s then doubled at each retry; capped at 60 s either way.
+    /// The request is a <c>HEAD</c>. Redirections are not followed, so a link alive only through one is reported. The
+    /// delay before a retry is the Retry-After header (a number of seconds or a date) or, without it, 1 s then doubled
+    /// at each retry; capped at 60 s either way.
     /// </remarks>
-    public static Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default)
-        => TestUriExists(uri, maxAttempts, logger, s_httpClient, cancellationToken);
+    public static Task<UriStatus> CheckUri(string? uri, int maxAttempts, ILogger logger, CancellationToken cancellationToken = default)
+        => CheckUri(uri, maxAttempts, logger, s_httpClient, cancellationToken);
 
     /// <summary>
     /// Requests the specified URI with <paramref name="httpClient"/>: see
-    /// <see cref="TestUriExists(string?, int, ILogger, CancellationToken)"/> for the retries and the result.
+    /// <see cref="CheckUri(string?, int, ILogger, CancellationToken)"/> for the retries and the result.
     /// </summary>
     /// <param name="uri">The URI to request.</param>
     /// <param name="maxAttempts">The maximum number of requests sent when the server answers 429 or 503.</param>
-    /// <param name="logger">The logger of the errors.</param>
+    /// <param name="logger">The logger of the errors and of the redirections.</param>
     /// <param name="cancellationToken">The token to cancel the requests, and the waits between them.</param>
     /// <param name="httpClient">The client sending the requests; tests pass one that fakes the server.</param>
-    internal static async Task<bool> TestUriExists(string? uri, int maxAttempts, ILogger logger, HttpClient httpClient, CancellationToken cancellationToken = default)
+    internal static async Task<UriStatus> CheckUri(string? uri, int maxAttempts, ILogger logger, HttpClient httpClient, CancellationToken cancellationToken = default)
     {
         if (!IsHttpUri(uri))
         {
             logger.LogError("Invalid URI '{Uri}'", uri);
 
-            return false;
+            return UriStatus.Invalid;
         }
 
         try
@@ -194,12 +199,27 @@ internal static class Utils
                     response = await httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
                 }
 
-                if (!response.IsSuccessStatusCode && response.StatusCode != System.Net.HttpStatusCode.NotFound)
+                if (response.IsSuccessStatusCode)
+                {
+                    return UriStatus.Valid;
+                }
+
+                if ((int)response.StatusCode is >= 300 and < 400)
+                {
+                    // The Location header may be relative to the requested URI.
+                    Uri? location = response.Headers.Location is { } header ? new Uri(new Uri(uri!), header) : null;
+
+                    logger.LogWarning("HTTP response code on {Uri} is {StatusCode}, redirecting to {Location}", uri, response.StatusCode, location);
+
+                    return UriStatus.Redirected;
+                }
+
+                if (response.StatusCode != System.Net.HttpStatusCode.NotFound)
                 {
                     logger.LogError("HTTP response code on {Uri} is {StatusCode}", uri, response.StatusCode);
                 }
 
-                return response.IsSuccessStatusCode;
+                return UriStatus.Invalid;
             }
             finally
             {
@@ -210,14 +230,14 @@ internal static class Utils
         {
             logger.LogError(e, "Exception on {Uri}", uri);
 
-            return false;
+            return UriStatus.Invalid;
         }
         catch (TaskCanceledException e) when (!cancellationToken.IsCancellationRequested)
         {
             // HttpClient.Timeout elapsed: the caller did not cancel.
             logger.LogError(e, "Timeout on {Uri}", uri);
 
-            return false;
+            return UriStatus.Invalid;
         }
     }
 

@@ -165,9 +165,10 @@ dotnet_diagnostic.IDE0260.severity = error
 # the level fails the build. Turned off:
 # CA1707: test names follow `Method_Condition_Result`.
 dotnet_diagnostic.CA1707.severity = none
-# CA1848, CA1863: performance rules, negligible next to git, DocFX and network time.
+# CA1848, CA1863, CA1873: performance rules, negligible next to git, DocFX and network time.
 dotnet_diagnostic.CA1848.severity = none
 dotnet_diagnostic.CA1863.severity = none
+dotnet_diagnostic.CA1873.severity = none
 
 # Space preferences
 csharp_space_after_cast = false
