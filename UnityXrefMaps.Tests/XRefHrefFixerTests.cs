@@ -26,7 +26,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], false));
+        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], HrefLayout.DocsUnity3d));
     }
 
     // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05.
@@ -66,7 +66,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false));
+        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], HrefLayout.DocsUnity3d));
     }
 
     // Conversion targets whose generic arguments must be removed from the page name, nested ones included.
@@ -83,7 +83,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false));
+        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.DocsUnity3d));
     }
 
     // Pages of the Unity 6000.3 Scripting API on docs.unity.com, one per kind of entry, each checked online (status 200)
@@ -119,7 +119,7 @@ public class XRefHrefFixerTests
         };
 
         // docs.unity.com keeps every namespace in its paths: the namespaces to trim are ignored.
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], false, s_namespaces));
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], HrefLayout.DocsUnityCom, s_namespaces));
     }
 
     // The namespaces of the docs.unity.com cases, as the N: references of a map give them.
@@ -146,7 +146,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], false, s_namespaces));
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.DocsUnityCom, s_namespaces));
     }
 
     [Theory]
@@ -198,7 +198,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], true));
+        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.Package));
     }
 
     [Theory]
@@ -215,7 +215,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        string href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, [], true);
+        string? href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, [], HrefLayout.Package);
 
         Assert.Equal(expected, href);
     }
@@ -241,6 +241,27 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], true));
+        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.Package));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("UnityEngine.GameObject")]
+    public void Fix_NoTypeAndUidCommentId_ReturnsNull(string? commentId)
+    {
+        XrefMapReference xrefMapReference = new() { CommentId = commentId };
+
+        Assert.Null(XRefHrefFixer.Fix("https://docs.unity3d.com/6000.0/Documentation/ScriptReference/", xrefMapReference, [], HrefLayout.DocsUnity3d));
+    }
+
+    [Theory]
+    [InlineData("https://docs.unity3d.com/6000.0/Documentation/ScriptReference/", false, "DocsUnity3d")]
+    [InlineData("https://DOCS.UNITY.COM/en-us/engine/6000.3/script-reference/", false, "DocsUnityCom")]
+    [InlineData("https://docs.unity.com/en-us/engine/6000.3/script-reference/", true, "Package")]
+    [InlineData("not a url", false, "DocsUnity3d")]
+    public void GetLayout_PicksPackageThenHost(string apiUrl, bool isPackage, string expected)
+    {
+        // A string: HrefLayout is internal, a public test method cannot take it.
+        Assert.Equal(Enum.Parse<HrefLayout>(expected), XRefHrefFixer.GetLayout(apiUrl, isPackage));
     }
 }

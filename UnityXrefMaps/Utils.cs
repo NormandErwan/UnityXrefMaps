@@ -184,20 +184,27 @@ internal static class Utils
         {
             HttpResponseMessage response = await httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
 
-            for (int attempt = 1; attempt < maxAttempts && IsTransient(response.StatusCode); attempt++)
+            try
             {
-                await Task.Delay(GetRetryDelay(response, attempt), cancellationToken);
+                for (int attempt = 1; attempt < maxAttempts && IsTransient(response.StatusCode); attempt++)
+                {
+                    await Task.Delay(GetRetryDelay(response, attempt), cancellationToken);
 
+                    response.Dispose();
+                    response = await httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
+                }
+
+                if (!response.IsSuccessStatusCode && response.StatusCode != System.Net.HttpStatusCode.NotFound)
+                {
+                    logger.LogError("HTTP response code on {Uri} is {StatusCode}", uri, response.StatusCode);
+                }
+
+                return response.IsSuccessStatusCode;
+            }
+            finally
+            {
                 response.Dispose();
-                response = await httpClient.SendAsync(new(HttpMethod.Head, uri), cancellationToken);
             }
-
-            if (!response.IsSuccessStatusCode && response.StatusCode != System.Net.HttpStatusCode.NotFound)
-            {
-                logger.LogError("HTTP response code on {Uri} is {StatusCode}", uri, response.StatusCode);
-            }
-
-            return response.IsSuccessStatusCode;
         }
         catch (HttpRequestException e)
         {
