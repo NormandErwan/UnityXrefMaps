@@ -1514,7 +1514,7 @@ references:
 - uid: Unity.Collections.NativeArray`1.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeArray_1.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeArray_1.Index_operator.html
   commentId: P:Unity.Collections.NativeArray`1.Item(System.Int32)
   isSpec: 
   fullName: Unity.Collections.NativeArray<T>.this[int]
@@ -1564,7 +1564,7 @@ references:
 - uid: Unity.Collections.NativeArray`1.ReadOnly.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeArray_1.ReadOnly.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeArray_1.ReadOnly.Index_operator.html
   commentId: P:Unity.Collections.NativeArray`1.ReadOnly.Item(System.Int32)
   isSpec: 
   fullName: Unity.Collections.NativeArray<T>.ReadOnly.this[int]
@@ -1994,7 +1994,7 @@ references:
 - uid: Unity.Collections.NativeSlice`1.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeSlice_1.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeSlice_1.Index_operator.html
   commentId: P:Unity.Collections.NativeSlice`1.Item(System.Int32)
   isSpec: 
   fullName: Unity.Collections.NativeSlice<T>.this[int]
@@ -2074,7 +2074,7 @@ references:
 - uid: Unity.Collections.NativeSlice`1.op_Implicit(Unity.Collections.NativeArray{`0})~Unity.Collections.NativeSlice{`0}
   name: implicit operator NativeSlice<T>(NativeArray<T>)
   name.vb: CType(NativeArray(Of T))
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeSlice_1-operator_NativeSliceT.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Collections.NativeSlice_1-operator_NativeArrayT.html
   commentId: M:Unity.Collections.NativeSlice`1.op_Implicit(Unity.Collections.NativeArray{`0})~Unity.Collections.NativeSlice{`0}
   isSpec: 
   fullName: Unity.Collections.NativeSlice<T>.implicit operator Unity.Collections.NativeSlice<T>(Unity.Collections.NativeArray<T>)
@@ -5294,7 +5294,7 @@ references:
 - uid: Unity.Profiling.ProfilerCategory.op_Implicit(Unity.Profiling.ProfilerCategory)~System.UInt16
   name: implicit operator ushort(ProfilerCategory)
   name.vb: CType(ProfilerCategory)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Profiling.ProfilerCategory-operator_ushort.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Unity.Profiling.ProfilerCategory-operator_ProfilerCategory.html
   commentId: M:Unity.Profiling.ProfilerCategory.op_Implicit(Unity.Profiling.ProfilerCategory)~System.UInt16
   isSpec: 
   fullName: Unity.Profiling.ProfilerCategory.implicit operator ushort(Unity.Profiling.ProfilerCategory)
@@ -11934,7 +11934,7 @@ references:
 - uid: UnityEditor.AssemblyReloadEvents.afterAssemblyReload
   name: afterAssemblyReload
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssemblyReloadEvents.afterAssemblyReload.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssemblyReloadEvents-afterAssemblyReload.html
   commentId: E:UnityEditor.AssemblyReloadEvents.afterAssemblyReload
   isSpec: 
   fullName: UnityEditor.AssemblyReloadEvents.afterAssemblyReload
@@ -11944,7 +11944,7 @@ references:
 - uid: UnityEditor.AssemblyReloadEvents.beforeAssemblyReload
   name: beforeAssemblyReload
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssemblyReloadEvents.beforeAssemblyReload.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssemblyReloadEvents-beforeAssemblyReload.html
   commentId: E:UnityEditor.AssemblyReloadEvents.beforeAssemblyReload
   isSpec: 
   fullName: UnityEditor.AssemblyReloadEvents.beforeAssemblyReload
@@ -13424,7 +13424,7 @@ references:
 - uid: UnityEditor.AssetDatabase.cacheServerConnectionChanged
   name: cacheServerConnectionChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase.cacheServerConnectionChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase-cacheServerConnectionChanged.html
   commentId: E:UnityEditor.AssetDatabase.cacheServerConnectionChanged
   isSpec: 
   fullName: UnityEditor.AssetDatabase.cacheServerConnectionChanged
@@ -13434,7 +13434,7 @@ references:
 - uid: UnityEditor.AssetDatabase.importPackageCancelled
   name: importPackageCancelled
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase.importPackageCancelled.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase-importPackageCancelled.html
   commentId: E:UnityEditor.AssetDatabase.importPackageCancelled
   isSpec: 
   fullName: UnityEditor.AssetDatabase.importPackageCancelled
@@ -13444,7 +13444,7 @@ references:
 - uid: UnityEditor.AssetDatabase.importPackageCompleted
   name: importPackageCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase.importPackageCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase-importPackageCompleted.html
   commentId: E:UnityEditor.AssetDatabase.importPackageCompleted
   isSpec: 
   fullName: UnityEditor.AssetDatabase.importPackageCompleted
@@ -13454,7 +13454,7 @@ references:
 - uid: UnityEditor.AssetDatabase.importPackageFailed
   name: importPackageFailed
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase.importPackageFailed.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase-importPackageFailed.html
   commentId: E:UnityEditor.AssetDatabase.importPackageFailed
   isSpec: 
   fullName: UnityEditor.AssetDatabase.importPackageFailed
@@ -13464,7 +13464,7 @@ references:
 - uid: UnityEditor.AssetDatabase.importPackageStarted
   name: importPackageStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase.importPackageStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AssetDatabase-importPackageStarted.html
   commentId: E:UnityEditor.AssetDatabase.importPackageStarted
   isSpec: 
   fullName: UnityEditor.AssetDatabase.importPackageStarted
@@ -23634,7 +23634,7 @@ references:
 - uid: UnityEditor.Compilation.AssemblyBuilder.buildFinished
   name: buildFinished
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.AssemblyBuilder.buildFinished.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.AssemblyBuilder-buildFinished.html
   commentId: E:UnityEditor.Compilation.AssemblyBuilder.buildFinished
   isSpec: 
   fullName: UnityEditor.Compilation.AssemblyBuilder.buildFinished
@@ -23644,7 +23644,7 @@ references:
 - uid: UnityEditor.Compilation.AssemblyBuilder.buildStarted
   name: buildStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.AssemblyBuilder.buildStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.AssemblyBuilder-buildStarted.html
   commentId: E:UnityEditor.Compilation.AssemblyBuilder.buildStarted
   isSpec: 
   fullName: UnityEditor.Compilation.AssemblyBuilder.buildStarted
@@ -24294,7 +24294,7 @@ references:
 - uid: UnityEditor.Compilation.CompilationPipeline.assemblyCompilationFinished
   name: assemblyCompilationFinished
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline.assemblyCompilationFinished.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline-assemblyCompilationFinished.html
   commentId: E:UnityEditor.Compilation.CompilationPipeline.assemblyCompilationFinished
   isSpec: 
   fullName: UnityEditor.Compilation.CompilationPipeline.assemblyCompilationFinished
@@ -24304,7 +24304,7 @@ references:
 - uid: UnityEditor.Compilation.CompilationPipeline.assemblyCompilationStarted
   name: assemblyCompilationStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline.assemblyCompilationStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline-assemblyCompilationStarted.html
   commentId: E:UnityEditor.Compilation.CompilationPipeline.assemblyCompilationStarted
   isSpec: 
   fullName: UnityEditor.Compilation.CompilationPipeline.assemblyCompilationStarted
@@ -24324,7 +24324,7 @@ references:
 - uid: UnityEditor.Compilation.CompilationPipeline.codeOptimizationChanged
   name: codeOptimizationChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline.codeOptimizationChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline-codeOptimizationChanged.html
   commentId: E:UnityEditor.Compilation.CompilationPipeline.codeOptimizationChanged
   isSpec: 
   fullName: UnityEditor.Compilation.CompilationPipeline.codeOptimizationChanged
@@ -24334,7 +24334,7 @@ references:
 - uid: UnityEditor.Compilation.CompilationPipeline.compilationFinished
   name: compilationFinished
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline.compilationFinished.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline-compilationFinished.html
   commentId: E:UnityEditor.Compilation.CompilationPipeline.compilationFinished
   isSpec: 
   fullName: UnityEditor.Compilation.CompilationPipeline.compilationFinished
@@ -24344,7 +24344,7 @@ references:
 - uid: UnityEditor.Compilation.CompilationPipeline.compilationStarted
   name: compilationStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline.compilationStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Compilation.CompilationPipeline-compilationStarted.html
   commentId: E:UnityEditor.Compilation.CompilationPipeline.compilationStarted
   isSpec: 
   fullName: UnityEditor.Compilation.CompilationPipeline.compilationStarted
@@ -25444,7 +25444,7 @@ references:
 - uid: UnityEditor.DeviceSimulation.DeviceSimulator.touchScreenInput
   name: touchScreenInput
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/DeviceSimulation.DeviceSimulator.touchScreenInput.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/DeviceSimulation.DeviceSimulator-touchScreenInput.html
   commentId: E:UnityEditor.DeviceSimulation.DeviceSimulator.touchScreenInput
   isSpec: 
   fullName: UnityEditor.DeviceSimulation.DeviceSimulator.touchScreenInput
@@ -26634,7 +26634,7 @@ references:
 - uid: UnityEditor.Editor.finishedDefaultHeaderGUI
   name: finishedDefaultHeaderGUI
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Editor.finishedDefaultHeaderGUI.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Editor-finishedDefaultHeaderGUI.html
   commentId: E:UnityEditor.Editor.finishedDefaultHeaderGUI
   isSpec: 
   fullName: UnityEditor.Editor.finishedDefaultHeaderGUI
@@ -27224,7 +27224,7 @@ references:
 - uid: UnityEditor.EditorApplication.hierarchyChanged
   name: hierarchyChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication.hierarchyChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication-hierarchyChanged.html
   commentId: E:UnityEditor.EditorApplication.hierarchyChanged
   isSpec: 
   fullName: UnityEditor.EditorApplication.hierarchyChanged
@@ -27344,7 +27344,7 @@ references:
 - uid: UnityEditor.EditorApplication.pauseStateChanged
   name: pauseStateChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication.pauseStateChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication-pauseStateChanged.html
   commentId: E:UnityEditor.EditorApplication.pauseStateChanged
   isSpec: 
   fullName: UnityEditor.EditorApplication.pauseStateChanged
@@ -27354,7 +27354,7 @@ references:
 - uid: UnityEditor.EditorApplication.playModeStateChanged
   name: playModeStateChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication.playModeStateChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication-playModeStateChanged.html
   commentId: E:UnityEditor.EditorApplication.playModeStateChanged
   isSpec: 
   fullName: UnityEditor.EditorApplication.playModeStateChanged
@@ -27374,7 +27374,7 @@ references:
 - uid: UnityEditor.EditorApplication.projectChanged
   name: projectChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication.projectChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication-projectChanged.html
   commentId: E:UnityEditor.EditorApplication.projectChanged
   isSpec: 
   fullName: UnityEditor.EditorApplication.projectChanged
@@ -27404,7 +27404,7 @@ references:
 - uid: UnityEditor.EditorApplication.quitting
   name: quitting
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication.quitting.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication-quitting.html
   commentId: E:UnityEditor.EditorApplication.quitting
   isSpec: 
   fullName: UnityEditor.EditorApplication.quitting
@@ -27454,7 +27454,7 @@ references:
 - uid: UnityEditor.EditorApplication.wantsToQuit
   name: wantsToQuit
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication.wantsToQuit.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorApplication-wantsToQuit.html
   commentId: E:UnityEditor.EditorApplication.wantsToQuit
   isSpec: 
   fullName: UnityEditor.EditorApplication.wantsToQuit
@@ -27544,7 +27544,7 @@ references:
 - uid: UnityEditor.EditorBuildSettings.sceneListChanged
   name: sceneListChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorBuildSettings.sceneListChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorBuildSettings-sceneListChanged.html
   commentId: E:UnityEditor.EditorBuildSettings.sceneListChanged
   isSpec: 
   fullName: UnityEditor.EditorBuildSettings.sceneListChanged
@@ -34624,7 +34624,7 @@ references:
 - uid: UnityEditor.EditorSnapSettings.gridSnapEnabledChanged
   name: gridSnapEnabledChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorSnapSettings.gridSnapEnabledChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorSnapSettings-gridSnapEnabledChanged.html
   commentId: E:UnityEditor.EditorSnapSettings.gridSnapEnabledChanged
   isSpec: 
   fullName: UnityEditor.EditorSnapSettings.gridSnapEnabledChanged
@@ -35414,7 +35414,7 @@ references:
 - uid: UnityEditor.EditorTools.EditorTools.activeToolChanged
   name: activeToolChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.EditorTools.activeToolChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.EditorTools-activeToolChanged.html
   commentId: E:UnityEditor.EditorTools.EditorTools.activeToolChanged
   isSpec: 
   fullName: UnityEditor.EditorTools.EditorTools.activeToolChanged
@@ -35424,7 +35424,7 @@ references:
 - uid: UnityEditor.EditorTools.EditorTools.activeToolChanging
   name: activeToolChanging
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.EditorTools.activeToolChanging.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.EditorTools-activeToolChanging.html
   commentId: E:UnityEditor.EditorTools.EditorTools.activeToolChanging
   isSpec: 
   fullName: UnityEditor.EditorTools.EditorTools.activeToolChanging
@@ -35564,7 +35564,7 @@ references:
 - uid: UnityEditor.EditorTools.ToolManager.activeContextChanged
   name: activeContextChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager.activeContextChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager-activeContextChanged.html
   commentId: E:UnityEditor.EditorTools.ToolManager.activeContextChanged
   isSpec: 
   fullName: UnityEditor.EditorTools.ToolManager.activeContextChanged
@@ -35574,7 +35574,7 @@ references:
 - uid: UnityEditor.EditorTools.ToolManager.activeContextChanging
   name: activeContextChanging
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager.activeContextChanging.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager-activeContextChanging.html
   commentId: E:UnityEditor.EditorTools.ToolManager.activeContextChanging
   isSpec: 
   fullName: UnityEditor.EditorTools.ToolManager.activeContextChanging
@@ -35594,7 +35594,7 @@ references:
 - uid: UnityEditor.EditorTools.ToolManager.activeToolChanged
   name: activeToolChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager.activeToolChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager-activeToolChanged.html
   commentId: E:UnityEditor.EditorTools.ToolManager.activeToolChanged
   isSpec: 
   fullName: UnityEditor.EditorTools.ToolManager.activeToolChanged
@@ -35604,7 +35604,7 @@ references:
 - uid: UnityEditor.EditorTools.ToolManager.activeToolChanging
   name: activeToolChanging
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager.activeToolChanging.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/EditorTools.ToolManager-activeToolChanging.html
   commentId: E:UnityEditor.EditorTools.ToolManager.activeToolChanging
   isSpec: 
   fullName: UnityEditor.EditorTools.ToolManager.activeToolChanging
@@ -39174,7 +39174,7 @@ references:
 - uid: UnityEditor.Experimental.AssetDatabaseExperimental.cacheServerConnectionChanged
   name: cacheServerConnectionChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.AssetDatabaseExperimental.cacheServerConnectionChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.AssetDatabaseExperimental-cacheServerConnectionChanged.html
   commentId: E:UnityEditor.Experimental.AssetDatabaseExperimental.cacheServerConnectionChanged
   isSpec: 
   fullName: UnityEditor.Experimental.AssetDatabaseExperimental.cacheServerConnectionChanged
@@ -46514,7 +46514,7 @@ references:
 - uid: UnityEditor.Experimental.Lightmapping.additionalBakedProbesCompleted
   name: additionalBakedProbesCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Lightmapping.additionalBakedProbesCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Lightmapping-additionalBakedProbesCompleted.html
   commentId: E:UnityEditor.Experimental.Lightmapping.additionalBakedProbesCompleted
   isSpec: 
   fullName: UnityEditor.Experimental.Lightmapping.additionalBakedProbesCompleted
@@ -47234,7 +47234,7 @@ references:
 - uid: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaved
   name: prefabSaved
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage.prefabSaved.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage-prefabSaved.html
   commentId: E:UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaved
   isSpec: 
   fullName: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaved
@@ -47244,7 +47244,7 @@ references:
 - uid: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaving
   name: prefabSaving
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage.prefabSaving.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage-prefabSaving.html
   commentId: E:UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaving
   isSpec: 
   fullName: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaving
@@ -47254,7 +47254,7 @@ references:
 - uid: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageClosing
   name: prefabStageClosing
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage.prefabStageClosing.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage-prefabStageClosing.html
   commentId: E:UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageClosing
   isSpec: 
   fullName: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageClosing
@@ -47264,7 +47264,7 @@ references:
 - uid: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageDirtied
   name: prefabStageDirtied
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage.prefabStageDirtied.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage-prefabStageDirtied.html
   commentId: E:UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageDirtied
   isSpec: 
   fullName: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageDirtied
@@ -47274,7 +47274,7 @@ references:
 - uid: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageOpened
   name: prefabStageOpened
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage.prefabStageOpened.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.SceneManagement.PrefabStage-prefabStageOpened.html
   commentId: E:UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageOpened
   isSpec: 
   fullName: UnityEditor.Experimental.SceneManagement.PrefabStage.prefabStageOpened
@@ -49654,7 +49654,7 @@ references:
 - uid: UnityEditor.HandleUtility.pickGameObjectCustomPasses
   name: pickGameObjectCustomPasses
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/HandleUtility.pickGameObjectCustomPasses.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/HandleUtility-pickGameObjectCustomPasses.html
   commentId: E:UnityEditor.HandleUtility.pickGameObjectCustomPasses
   isSpec: 
   fullName: UnityEditor.HandleUtility.pickGameObjectCustomPasses
@@ -49664,7 +49664,7 @@ references:
 - uid: UnityEditor.HandleUtility.placeObjectCustomPasses
   name: placeObjectCustomPasses
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/HandleUtility.placeObjectCustomPasses.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/HandleUtility-placeObjectCustomPasses.html
   commentId: E:UnityEditor.HandleUtility.placeObjectCustomPasses
   isSpec: 
   fullName: UnityEditor.HandleUtility.placeObjectCustomPasses
@@ -53304,7 +53304,7 @@ references:
 - uid: UnityEditor.IMGUI.Controls.MultiColumnHeader.sortingChanged
   name: sortingChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/IMGUI.Controls.MultiColumnHeader.sortingChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/IMGUI.Controls.MultiColumnHeader-sortingChanged.html
   commentId: E:UnityEditor.IMGUI.Controls.MultiColumnHeader.sortingChanged
   isSpec: 
   fullName: UnityEditor.IMGUI.Controls.MultiColumnHeader.sortingChanged
@@ -53324,7 +53324,7 @@ references:
 - uid: UnityEditor.IMGUI.Controls.MultiColumnHeader.visibleColumnsChanged
   name: visibleColumnsChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/IMGUI.Controls.MultiColumnHeader.visibleColumnsChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/IMGUI.Controls.MultiColumnHeader-visibleColumnsChanged.html
   commentId: E:UnityEditor.IMGUI.Controls.MultiColumnHeader.visibleColumnsChanged
   isSpec: 
   fullName: UnityEditor.IMGUI.Controls.MultiColumnHeader.visibleColumnsChanged
@@ -53974,7 +53974,7 @@ references:
 - uid: UnityEditor.IMGUI.Controls.SearchField.downOrUpArrowKeyPressed
   name: downOrUpArrowKeyPressed
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/IMGUI.Controls.SearchField.downOrUpArrowKeyPressed.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/IMGUI.Controls.SearchField-downOrUpArrowKeyPressed.html
   commentId: E:UnityEditor.IMGUI.Controls.SearchField.downOrUpArrowKeyPressed
   isSpec: 
   fullName: UnityEditor.IMGUI.Controls.SearchField.downOrUpArrowKeyPressed
@@ -58434,7 +58434,7 @@ references:
 - uid: UnityEditor.Lightmapping.bakeCompleted
   name: bakeCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping.bakeCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping-bakeCompleted.html
   commentId: E:UnityEditor.Lightmapping.bakeCompleted
   isSpec: 
   fullName: UnityEditor.Lightmapping.bakeCompleted
@@ -58444,7 +58444,7 @@ references:
 - uid: UnityEditor.Lightmapping.bakeStarted
   name: bakeStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping.bakeStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping-bakeStarted.html
   commentId: E:UnityEditor.Lightmapping.bakeStarted
   isSpec: 
   fullName: UnityEditor.Lightmapping.bakeStarted
@@ -58534,7 +58534,7 @@ references:
 - uid: UnityEditor.Lightmapping.lightingDataAssetCleared
   name: lightingDataAssetCleared
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping.lightingDataAssetCleared.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping-lightingDataAssetCleared.html
   commentId: E:UnityEditor.Lightmapping.lightingDataAssetCleared
   isSpec: 
   fullName: UnityEditor.Lightmapping.lightingDataAssetCleared
@@ -58544,7 +58544,7 @@ references:
 - uid: UnityEditor.Lightmapping.lightingDataCleared
   name: lightingDataCleared
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping.lightingDataCleared.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping-lightingDataCleared.html
   commentId: E:UnityEditor.Lightmapping.lightingDataCleared
   isSpec: 
   fullName: UnityEditor.Lightmapping.lightingDataCleared
@@ -58554,7 +58554,7 @@ references:
 - uid: UnityEditor.Lightmapping.lightingDataUpdated
   name: lightingDataUpdated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping.lightingDataUpdated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping-lightingDataUpdated.html
   commentId: E:UnityEditor.Lightmapping.lightingDataUpdated
   isSpec: 
   fullName: UnityEditor.Lightmapping.lightingDataUpdated
@@ -58604,7 +58604,7 @@ references:
 - uid: UnityEditor.Lightmapping.started
   name: started
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping.started.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Lightmapping-started.html
   commentId: E:UnityEditor.Lightmapping.started
   isSpec: 
   fullName: UnityEditor.Lightmapping.started
@@ -67104,7 +67104,7 @@ references:
 - uid: UnityEditor.ObjectChangeEvents.changesPublished
   name: changesPublished
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ObjectChangeEvents.changesPublished.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ObjectChangeEvents-changesPublished.html
   commentId: E:UnityEditor.ObjectChangeEvents.changesPublished
   isSpec: 
   fullName: UnityEditor.ObjectChangeEvents.changesPublished
@@ -67324,7 +67324,7 @@ references:
 - uid: UnityEditor.ObjectFactory.componentWasAdded
   name: componentWasAdded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ObjectFactory.componentWasAdded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ObjectFactory-componentWasAdded.html
   commentId: E:UnityEditor.ObjectFactory.componentWasAdded
   isSpec: 
   fullName: UnityEditor.ObjectFactory.componentWasAdded
@@ -68084,7 +68084,7 @@ references:
 - uid: UnityEditor.PackageManager.Events.registeredPackages
   name: registeredPackages
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PackageManager.Events.registeredPackages.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PackageManager.Events-registeredPackages.html
   commentId: E:UnityEditor.PackageManager.Events.registeredPackages
   isSpec: 
   fullName: UnityEditor.PackageManager.Events.registeredPackages
@@ -68094,7 +68094,7 @@ references:
 - uid: UnityEditor.PackageManager.Events.registeringPackages
   name: registeringPackages
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PackageManager.Events.registeringPackages.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PackageManager.Events-registeringPackages.html
   commentId: E:UnityEditor.PackageManager.Events.registeringPackages
   isSpec: 
   fullName: UnityEditor.PackageManager.Events.registeringPackages
@@ -70704,7 +70704,7 @@ references:
 - uid: UnityEditor.Playables.Utility.destroyingGraph
   name: destroyingGraph
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.Utility.destroyingGraph.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.Utility-destroyingGraph.html
   commentId: E:UnityEditor.Playables.Utility.destroyingGraph
   isSpec: 
   fullName: UnityEditor.Playables.Utility.destroyingGraph
@@ -70714,7 +70714,7 @@ references:
 - uid: UnityEditor.Playables.Utility.graphCreated
   name: graphCreated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.Utility.graphCreated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.Utility-graphCreated.html
   commentId: E:UnityEditor.Playables.Utility.graphCreated
   isSpec: 
   fullName: UnityEditor.Playables.Utility.graphCreated
@@ -82544,7 +82544,7 @@ references:
 - uid: UnityEditor.Profiling.IProfilerFrameTimeViewSampleSelectionController.selectionChanged
   name: selectionChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Profiling.IProfilerFrameTimeViewSampleSelectionController.selectionChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Profiling.IProfilerFrameTimeViewSampleSelectionController-selectionChanged.html
   commentId: E:UnityEditor.Profiling.IProfilerFrameTimeViewSampleSelectionController.selectionChanged
   isSpec: 
   fullName: UnityEditor.Profiling.IProfilerFrameTimeViewSampleSelectionController.selectionChanged
@@ -85514,7 +85514,7 @@ references:
 - uid: UnityEditor.Progress.added
   name: added
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Progress.added.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Progress-added.html
   commentId: E:UnityEditor.Progress.added
   isSpec: 
   fullName: UnityEditor.Progress.added
@@ -85544,7 +85544,7 @@ references:
 - uid: UnityEditor.Progress.removed
   name: removed
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Progress.removed.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Progress-removed.html
   commentId: E:UnityEditor.Progress.removed
   isSpec: 
   fullName: UnityEditor.Progress.removed
@@ -85564,7 +85564,7 @@ references:
 - uid: UnityEditor.Progress.updated
   name: updated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Progress.updated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Progress-updated.html
   commentId: E:UnityEditor.Progress.updated
   isSpec: 
   fullName: UnityEditor.Progress.updated
@@ -87614,7 +87614,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.activeSceneChangedInEditMode
   name: activeSceneChangedInEditMode
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.activeSceneChangedInEditMode.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-activeSceneChangedInEditMode.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.activeSceneChangedInEditMode
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.activeSceneChangedInEditMode
@@ -87644,7 +87644,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.newSceneCreated
   name: newSceneCreated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.newSceneCreated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-newSceneCreated.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.newSceneCreated
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.newSceneCreated
@@ -87684,7 +87684,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneClosed
   name: sceneClosed
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneClosed.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneClosed.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneClosed
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneClosed
@@ -87694,7 +87694,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneClosing
   name: sceneClosing
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneClosing.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneClosing.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneClosing
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneClosing
@@ -87704,7 +87704,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneDirtied
   name: sceneDirtied
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneDirtied.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneDirtied.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneDirtied
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneDirtied
@@ -87714,7 +87714,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneOpened
   name: sceneOpened
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneOpened.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneOpened.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneOpened
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneOpened
@@ -87724,7 +87724,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneOpening
   name: sceneOpening
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneOpening.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneOpening.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneOpening
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneOpening
@@ -87734,7 +87734,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneSaved
   name: sceneSaved
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneSaved.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneSaved.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneSaved
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneSaved
@@ -87744,7 +87744,7 @@ references:
 - uid: UnityEditor.SceneManagement.EditorSceneManager.sceneSaving
   name: sceneSaving
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager.sceneSaving.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.EditorSceneManager-sceneSaving.html
   commentId: E:UnityEditor.SceneManagement.EditorSceneManager.sceneSaving
   isSpec: 
   fullName: UnityEditor.SceneManagement.EditorSceneManager.sceneSaving
@@ -88314,7 +88314,7 @@ references:
 - uid: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToCreateMenu
   name: addItemsToCreateMenu
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks.addItemsToCreateMenu.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks-addItemsToCreateMenu.html
   commentId: E:UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToCreateMenu
   isSpec: 
   fullName: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToCreateMenu
@@ -88324,7 +88324,7 @@ references:
 - uid: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToGameObjectContextMenu
   name: addItemsToGameObjectContextMenu
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks.addItemsToGameObjectContextMenu.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks-addItemsToGameObjectContextMenu.html
   commentId: E:UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToGameObjectContextMenu
   isSpec: 
   fullName: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToGameObjectContextMenu
@@ -88334,7 +88334,7 @@ references:
 - uid: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToSceneHeaderContextMenu
   name: addItemsToSceneHeaderContextMenu
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks.addItemsToSceneHeaderContextMenu.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks-addItemsToSceneHeaderContextMenu.html
   commentId: E:UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToSceneHeaderContextMenu
   isSpec: 
   fullName: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToSceneHeaderContextMenu
@@ -88344,7 +88344,7 @@ references:
 - uid: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToSubSceneHeaderContextMenu
   name: addItemsToSubSceneHeaderContextMenu
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks.addItemsToSubSceneHeaderContextMenu.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneHierarchyHooks-addItemsToSubSceneHeaderContextMenu.html
   commentId: E:UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToSubSceneHeaderContextMenu
   isSpec: 
   fullName: UnityEditor.SceneManagement.SceneHierarchyHooks.addItemsToSubSceneHeaderContextMenu
@@ -89184,7 +89184,7 @@ references:
 - uid: UnityEditor.SceneTemplate.SceneTemplateService.newSceneTemplateInstantiated
   name: newSceneTemplateInstantiated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneTemplate.SceneTemplateService.newSceneTemplateInstantiated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneTemplate.SceneTemplateService-newSceneTemplateInstantiated.html
   commentId: E:UnityEditor.SceneTemplate.SceneTemplateService.newSceneTemplateInstantiated
   isSpec: 
   fullName: UnityEditor.SceneTemplate.SceneTemplateService.newSceneTemplateInstantiated
@@ -89194,7 +89194,7 @@ references:
 - uid: UnityEditor.SceneTemplate.SceneTemplateService.newSceneTemplateInstantiating
   name: newSceneTemplateInstantiating
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneTemplate.SceneTemplateService.newSceneTemplateInstantiating.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneTemplate.SceneTemplateService-newSceneTemplateInstantiating.html
   commentId: E:UnityEditor.SceneTemplate.SceneTemplateService.newSceneTemplateInstantiating
   isSpec: 
   fullName: UnityEditor.SceneTemplate.SceneTemplateService.newSceneTemplateInstantiating
@@ -90074,7 +90074,7 @@ references:
 - uid: UnityEditor.SceneView.beforeSceneGui
   name: beforeSceneGui
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView.beforeSceneGui.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView-beforeSceneGui.html
   commentId: E:UnityEditor.SceneView.beforeSceneGui
   isSpec: 
   fullName: UnityEditor.SceneView.beforeSceneGui
@@ -90164,7 +90164,7 @@ references:
 - uid: UnityEditor.SceneView.duringSceneGui
   name: duringSceneGui
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView.duringSceneGui.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView-duringSceneGui.html
   commentId: E:UnityEditor.SceneView.duringSceneGui
   isSpec: 
   fullName: UnityEditor.SceneView.duringSceneGui
@@ -90174,7 +90174,7 @@ references:
 - uid: UnityEditor.SceneView.gridVisibilityChanged
   name: gridVisibilityChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView.gridVisibilityChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView-gridVisibilityChanged.html
   commentId: E:UnityEditor.SceneView.gridVisibilityChanged
   isSpec: 
   fullName: UnityEditor.SceneView.gridVisibilityChanged
@@ -90264,7 +90264,7 @@ references:
 - uid: UnityEditor.SceneView.onCameraModeChanged
   name: onCameraModeChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView.onCameraModeChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView-onCameraModeChanged.html
   commentId: E:UnityEditor.SceneView.onCameraModeChanged
   isSpec: 
   fullName: UnityEditor.SceneView.onCameraModeChanged
@@ -90284,7 +90284,7 @@ references:
 - uid: UnityEditor.SceneView.onValidateCameraMode
   name: onValidateCameraMode
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView.onValidateCameraMode.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneView-onValidateCameraMode.html
   commentId: E:UnityEditor.SceneView.onValidateCameraMode
   isSpec: 
   fullName: UnityEditor.SceneView.onValidateCameraMode
@@ -90444,7 +90444,7 @@ references:
 - uid: UnityEditor.SceneViewCameraWindow.additionalSettingsGui
   name: additionalSettingsGui
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneViewCameraWindow.additionalSettingsGui.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneViewCameraWindow-additionalSettingsGui.html
   commentId: E:UnityEditor.SceneViewCameraWindow.additionalSettingsGui
   isSpec: 
   fullName: UnityEditor.SceneViewCameraWindow.additionalSettingsGui
@@ -90804,7 +90804,7 @@ references:
 - uid: UnityEditor.SceneVisibilityManager.pickingChanged
   name: pickingChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneVisibilityManager.pickingChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneVisibilityManager-pickingChanged.html
   commentId: E:UnityEditor.SceneVisibilityManager.pickingChanged
   isSpec: 
   fullName: UnityEditor.SceneVisibilityManager.pickingChanged
@@ -90814,7 +90814,7 @@ references:
 - uid: UnityEditor.SceneVisibilityManager.visibilityChanged
   name: visibilityChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneVisibilityManager.visibilityChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneVisibilityManager-visibilityChanged.html
   commentId: E:UnityEditor.SceneVisibilityManager.visibilityChanged
   isSpec: 
   fullName: UnityEditor.SceneVisibilityManager.visibilityChanged
@@ -91074,7 +91074,7 @@ references:
 - uid: UnityEditor.Scripting.ManagedDebugger.debuggerAttached
   name: debuggerAttached
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Scripting.ManagedDebugger.debuggerAttached.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Scripting.ManagedDebugger-debuggerAttached.html
   commentId: E:UnityEditor.Scripting.ManagedDebugger.debuggerAttached
   isSpec: 
   fullName: UnityEditor.Scripting.ManagedDebugger.debuggerAttached
@@ -93624,7 +93624,7 @@ references:
 - uid: UnityEditor.Search.SearchContext.asyncItemReceived
   name: asyncItemReceived
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Search.SearchContext.asyncItemReceived.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Search.SearchContext-asyncItemReceived.html
   commentId: E:UnityEditor.Search.SearchContext.asyncItemReceived
   isSpec: 
   fullName: UnityEditor.Search.SearchContext.asyncItemReceived
@@ -93764,7 +93764,7 @@ references:
 - uid: UnityEditor.Search.SearchContext.sessionEnded
   name: sessionEnded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Search.SearchContext.sessionEnded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Search.SearchContext-sessionEnded.html
   commentId: E:UnityEditor.Search.SearchContext.sessionEnded
   isSpec: 
   fullName: UnityEditor.Search.SearchContext.sessionEnded
@@ -93774,7 +93774,7 @@ references:
 - uid: UnityEditor.Search.SearchContext.sessionStarted
   name: sessionStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Search.SearchContext.sessionStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Search.SearchContext-sessionStarted.html
   commentId: E:UnityEditor.Search.SearchContext.sessionStarted
   isSpec: 
   fullName: UnityEditor.Search.SearchContext.sessionStarted
@@ -101074,7 +101074,7 @@ references:
 - uid: UnityEditor.ShortcutManagement.IShortcutManager.activeProfileChanged
   name: activeProfileChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ShortcutManagement.IShortcutManager.activeProfileChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ShortcutManagement.IShortcutManager-activeProfileChanged.html
   commentId: E:UnityEditor.ShortcutManagement.IShortcutManager.activeProfileChanged
   isSpec: 
   fullName: UnityEditor.ShortcutManagement.IShortcutManager.activeProfileChanged
@@ -101094,7 +101094,7 @@ references:
 - uid: UnityEditor.ShortcutManagement.IShortcutManager.shortcutBindingChanged
   name: shortcutBindingChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ShortcutManagement.IShortcutManager.shortcutBindingChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ShortcutManagement.IShortcutManager-shortcutBindingChanged.html
   commentId: E:UnityEditor.ShortcutManagement.IShortcutManager.shortcutBindingChanged
   isSpec: 
   fullName: UnityEditor.ShortcutManagement.IShortcutManager.shortcutBindingChanged
@@ -106654,7 +106654,7 @@ references:
 - uid: UnityEditor.Tools.pivotModeChanged
   name: pivotModeChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tools.pivotModeChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tools-pivotModeChanged.html
   commentId: E:UnityEditor.Tools.pivotModeChanged
   isSpec: 
   fullName: UnityEditor.Tools.pivotModeChanged
@@ -106674,7 +106674,7 @@ references:
 - uid: UnityEditor.Tools.pivotRotationChanged
   name: pivotRotationChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tools.pivotRotationChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tools-pivotRotationChanged.html
   commentId: E:UnityEditor.Tools.pivotRotationChanged
   isSpec: 
   fullName: UnityEditor.Tools.pivotRotationChanged
@@ -106714,7 +106714,7 @@ references:
 - uid: UnityEditor.Tools.viewToolChanged
   name: viewToolChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tools.viewToolChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tools-viewToolChanged.html
   commentId: E:UnityEditor.Tools.viewToolChanged
   isSpec: 
   fullName: UnityEditor.Tools.viewToolChanged
@@ -107074,7 +107074,7 @@ references:
 - uid: UnityEditor.TypeCache.FieldInfoCollection.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TypeCache.FieldInfoCollection.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TypeCache.FieldInfoCollection.Index_operator.html
   commentId: P:UnityEditor.TypeCache.FieldInfoCollection.Item(System.Int32)
   isSpec: 
   fullName: UnityEditor.TypeCache.FieldInfoCollection.this[int]
@@ -107324,7 +107324,7 @@ references:
 - uid: UnityEditor.TypeCache.MethodCollection.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TypeCache.MethodCollection.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TypeCache.MethodCollection.Index_operator.html
   commentId: P:UnityEditor.TypeCache.MethodCollection.Item(System.Int32)
   isSpec: 
   fullName: UnityEditor.TypeCache.MethodCollection.this[int]
@@ -107494,7 +107494,7 @@ references:
 - uid: UnityEditor.TypeCache.TypeCollection.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TypeCache.TypeCollection.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TypeCache.TypeCollection.Index_operator.html
   commentId: P:UnityEditor.TypeCache.TypeCollection.Item(System.Int32)
   isSpec: 
   fullName: UnityEditor.TypeCache.TypeCollection.this[int]
@@ -119824,7 +119824,7 @@ references:
 - uid: UnityEngine.ADBannerView.onBannerWasClicked
   name: onBannerWasClicked
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ADBannerView.onBannerWasClicked.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ADBannerView-onBannerWasClicked.html
   commentId: E:UnityEngine.ADBannerView.onBannerWasClicked
   isSpec: 
   fullName: UnityEngine.ADBannerView.onBannerWasClicked
@@ -119834,7 +119834,7 @@ references:
 - uid: UnityEngine.ADBannerView.onBannerWasLoaded
   name: onBannerWasLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ADBannerView.onBannerWasLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ADBannerView-onBannerWasLoaded.html
   commentId: E:UnityEngine.ADBannerView.onBannerWasLoaded
   isSpec: 
   fullName: UnityEngine.ADBannerView.onBannerWasLoaded
@@ -119954,7 +119954,7 @@ references:
 - uid: UnityEngine.ADInterstitialAd.onInterstitialWasLoaded
   name: onInterstitialWasLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ADInterstitialAd.onInterstitialWasLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ADInterstitialAd-onInterstitialWasLoaded.html
   commentId: E:UnityEngine.ADInterstitialAd.onInterstitialWasLoaded
   isSpec: 
   fullName: UnityEngine.ADInterstitialAd.onInterstitialWasLoaded
@@ -123124,7 +123124,7 @@ references:
 - uid: UnityEngine.Analytics.AnalyticsSessionInfo.identityTokenChanged
   name: identityTokenChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Analytics.AnalyticsSessionInfo.identityTokenChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Analytics.AnalyticsSessionInfo-identityTokenChanged.html
   commentId: E:UnityEngine.Analytics.AnalyticsSessionInfo.identityTokenChanged
   isSpec: 
   fullName: UnityEngine.Analytics.AnalyticsSessionInfo.identityTokenChanged
@@ -123184,7 +123184,7 @@ references:
 - uid: UnityEngine.Analytics.AnalyticsSessionInfo.sessionStateChanged
   name: sessionStateChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Analytics.AnalyticsSessionInfo.sessionStateChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Analytics.AnalyticsSessionInfo-sessionStateChanged.html
   commentId: E:UnityEngine.Analytics.AnalyticsSessionInfo.sessionStateChanged
   isSpec: 
   fullName: UnityEngine.Analytics.AnalyticsSessionInfo.sessionStateChanged
@@ -126814,7 +126814,7 @@ references:
 - uid: UnityEngine.Animation.Item(System.String)
   name: this[string]
   name.vb: this[](String)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animation.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animation.Index_operator.html
   commentId: P:UnityEngine.Animation.Item(System.String)
   isSpec: 
   fullName: UnityEngine.Animation.this[string]
@@ -127444,7 +127444,7 @@ references:
 - uid: UnityEngine.AnimationCurve.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AnimationCurve.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AnimationCurve.Index_operator.html
   commentId: P:UnityEngine.AnimationCurve.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.AnimationCurve.this[int]
@@ -128264,7 +128264,7 @@ references:
 - uid: UnityEngine.Animations.AnimationClipPlayable.op_Implicit(UnityEngine.Animations.AnimationClipPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationClipPlayable)
   name.vb: CType(AnimationClipPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationClipPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationClipPlayable-operator_AnimationClipPlayable.html
   commentId: M:UnityEngine.Animations.AnimationClipPlayable.op_Implicit(UnityEngine.Animations.AnimationClipPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationClipPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationClipPlayable)
@@ -128744,7 +128744,7 @@ references:
 - uid: UnityEngine.Animations.AnimationLayerMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationLayerMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationLayerMixerPlayable)
   name.vb: CType(AnimationLayerMixerPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationLayerMixerPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationLayerMixerPlayable-operator_AnimationLayerMixerPlayable.html
   commentId: M:UnityEngine.Animations.AnimationLayerMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationLayerMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationLayerMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationLayerMixerPlayable)
@@ -128814,7 +128814,7 @@ references:
 - uid: UnityEngine.Animations.AnimationMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationMixerPlayable)
   name.vb: CType(AnimationMixerPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationMixerPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationMixerPlayable-operator_AnimationMixerPlayable.html
   commentId: M:UnityEngine.Animations.AnimationMixerPlayable.op_Implicit(UnityEngine.Animations.AnimationMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationMixerPlayable)
@@ -128934,7 +128934,7 @@ references:
 - uid: UnityEngine.Animations.AnimationPlayableOutput.op_Implicit(UnityEngine.Animations.AnimationPlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(AnimationPlayableOutput)
   name.vb: CType(AnimationPlayableOutput)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationPlayableOutput-operator_PlayableOutput.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationPlayableOutput-operator_AnimationPlayableOutput.html
   commentId: M:UnityEngine.Animations.AnimationPlayableOutput.op_Implicit(UnityEngine.Animations.AnimationPlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Animations.AnimationPlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Animations.AnimationPlayableOutput)
@@ -129074,7 +129074,7 @@ references:
 - uid: UnityEngine.Animations.AnimationScriptPlayable.op_Implicit(UnityEngine.Animations.AnimationScriptPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimationScriptPlayable)
   name.vb: CType(AnimationScriptPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationScriptPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimationScriptPlayable-operator_AnimationScriptPlayable.html
   commentId: M:UnityEngine.Animations.AnimationScriptPlayable.op_Implicit(UnityEngine.Animations.AnimationScriptPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimationScriptPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimationScriptPlayable)
@@ -129934,7 +129934,7 @@ references:
 - uid: UnityEngine.Animations.AnimatorControllerPlayable.op_Implicit(UnityEngine.Animations.AnimatorControllerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AnimatorControllerPlayable)
   name.vb: CType(AnimatorControllerPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimatorControllerPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Animations.AnimatorControllerPlayable-operator_AnimatorControllerPlayable.html
   commentId: M:UnityEngine.Animations.AnimatorControllerPlayable.op_Implicit(UnityEngine.Animations.AnimatorControllerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Animations.AnimatorControllerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Animations.AnimatorControllerPlayable)
@@ -133794,7 +133794,7 @@ references:
 - uid: UnityEngine.AnimatorOverrideController.Item(System.String)
   name: this[string]
   name.vb: this[](String)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AnimatorOverrideController.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AnimatorOverrideController.Index_operator.html
   commentId: P:UnityEngine.AnimatorOverrideController.Item(System.String)
   isSpec: 
   fullName: UnityEngine.AnimatorOverrideController.this[string]
@@ -133804,7 +133804,7 @@ references:
 - uid: UnityEngine.AnimatorOverrideController.Item(UnityEngine.AnimationClip)
   name: this[AnimationClip]
   name.vb: this[](AnimationClip)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AnimatorOverrideController.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AnimatorOverrideController.Index_operator.html
   commentId: P:UnityEngine.AnimatorOverrideController.Item(UnityEngine.AnimationClip)
   isSpec: 
   fullName: UnityEngine.AnimatorOverrideController.this[UnityEngine.AnimationClip]
@@ -135144,7 +135144,7 @@ references:
 - uid: UnityEngine.Application.deepLinkActivated
   name: deepLinkActivated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.deepLinkActivated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-deepLinkActivated.html
   commentId: E:UnityEngine.Application.deepLinkActivated
   isSpec: 
   fullName: UnityEngine.Application.deepLinkActivated
@@ -135154,7 +135154,7 @@ references:
 - uid: UnityEngine.Application.focusChanged
   name: focusChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.focusChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-focusChanged.html
   commentId: E:UnityEngine.Application.focusChanged
   isSpec: 
   fullName: UnityEngine.Application.focusChanged
@@ -135344,7 +135344,7 @@ references:
 - uid: UnityEngine.Application.logMessageReceived
   name: logMessageReceived
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.logMessageReceived.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-logMessageReceived.html
   commentId: E:UnityEngine.Application.logMessageReceived
   isSpec: 
   fullName: UnityEngine.Application.logMessageReceived
@@ -135354,7 +135354,7 @@ references:
 - uid: UnityEngine.Application.logMessageReceivedThreaded
   name: logMessageReceivedThreaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.logMessageReceivedThreaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-logMessageReceivedThreaded.html
   commentId: E:UnityEngine.Application.logMessageReceivedThreaded
   isSpec: 
   fullName: UnityEngine.Application.logMessageReceivedThreaded
@@ -135364,7 +135364,7 @@ references:
 - uid: UnityEngine.Application.lowMemory
   name: lowMemory
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.lowMemory.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-lowMemory.html
   commentId: E:UnityEngine.Application.lowMemory
   isSpec: 
   fullName: UnityEngine.Application.lowMemory
@@ -135374,7 +135374,7 @@ references:
 - uid: UnityEngine.Application.onBeforeRender
   name: onBeforeRender
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.onBeforeRender.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-onBeforeRender.html
   commentId: E:UnityEngine.Application.onBeforeRender
   isSpec: 
   fullName: UnityEngine.Application.onBeforeRender
@@ -135414,7 +135414,7 @@ references:
 - uid: UnityEngine.Application.quitting
   name: quitting
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.quitting.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-quitting.html
   commentId: E:UnityEngine.Application.quitting
   isSpec: 
   fullName: UnityEngine.Application.quitting
@@ -135514,7 +135514,7 @@ references:
 - uid: UnityEngine.Application.unloading
   name: unloading
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.unloading.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-unloading.html
   commentId: E:UnityEngine.Application.unloading
   isSpec: 
   fullName: UnityEngine.Application.unloading
@@ -135534,7 +135534,7 @@ references:
 - uid: UnityEngine.Application.wantsToQuit
   name: wantsToQuit
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application.wantsToQuit.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Application-wantsToQuit.html
   commentId: E:UnityEngine.Application.wantsToQuit
   isSpec: 
   fullName: UnityEngine.Application.wantsToQuit
@@ -136734,7 +136734,7 @@ references:
 - uid: UnityEngine.ArticulationJacobian.Item(System.Int32,System.Int32)
   name: this[int, int]
   name.vb: this[](Integer, Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ArticulationJacobian.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ArticulationJacobian.Index_operator.html
   commentId: P:UnityEngine.ArticulationJacobian.Item(System.Int32,System.Int32)
   isSpec: 
   fullName: UnityEngine.ArticulationJacobian.this[int, int]
@@ -136864,7 +136864,7 @@ references:
 - uid: UnityEngine.ArticulationReducedSpace.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ArticulationReducedSpace.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ArticulationReducedSpace.Index_operator.html
   commentId: P:UnityEngine.ArticulationReducedSpace.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.ArticulationReducedSpace.this[int]
@@ -138824,7 +138824,7 @@ references:
 - uid: UnityEngine.AsyncOperation.completed
   name: completed
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AsyncOperation.completed.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/AsyncOperation-completed.html
   commentId: E:UnityEngine.AsyncOperation.completed
   isSpec: 
   fullName: UnityEngine.AsyncOperation.completed
@@ -139024,7 +139024,7 @@ references:
 - uid: UnityEngine.Audio.AudioClipPlayable.op_Implicit(UnityEngine.Audio.AudioClipPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AudioClipPlayable)
   name.vb: CType(AudioClipPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Audio.AudioClipPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Audio.AudioClipPlayable-operator_AudioClipPlayable.html
   commentId: M:UnityEngine.Audio.AudioClipPlayable.op_Implicit(UnityEngine.Audio.AudioClipPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Audio.AudioClipPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Audio.AudioClipPlayable)
@@ -139194,7 +139194,7 @@ references:
 - uid: UnityEngine.Audio.AudioMixerPlayable.op_Implicit(UnityEngine.Audio.AudioMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(AudioMixerPlayable)
   name.vb: CType(AudioMixerPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Audio.AudioMixerPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Audio.AudioMixerPlayable-operator_AudioMixerPlayable.html
   commentId: M:UnityEngine.Audio.AudioMixerPlayable.op_Implicit(UnityEngine.Audio.AudioMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Audio.AudioMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Audio.AudioMixerPlayable)
@@ -139374,7 +139374,7 @@ references:
 - uid: UnityEngine.Audio.AudioPlayableOutput.op_Implicit(UnityEngine.Audio.AudioPlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(AudioPlayableOutput)
   name.vb: CType(AudioPlayableOutput)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Audio.AudioPlayableOutput-operator_PlayableOutput.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Audio.AudioPlayableOutput-operator_AudioPlayableOutput.html
   commentId: M:UnityEngine.Audio.AudioPlayableOutput.op_Implicit(UnityEngine.Audio.AudioPlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Audio.AudioPlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Audio.AudioPlayableOutput)
@@ -147744,7 +147744,7 @@ references:
 - uid: UnityEngine.Canvas.preWillRenderCanvases
   name: preWillRenderCanvases
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Canvas.preWillRenderCanvases.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Canvas-preWillRenderCanvases.html
   commentId: E:UnityEngine.Canvas.preWillRenderCanvases
   isSpec: 
   fullName: UnityEngine.Canvas.preWillRenderCanvases
@@ -147864,7 +147864,7 @@ references:
 - uid: UnityEngine.Canvas.willRenderCanvases
   name: willRenderCanvases
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Canvas.willRenderCanvases.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Canvas-willRenderCanvases.html
   commentId: E:UnityEngine.Canvas.willRenderCanvases
   isSpec: 
   fullName: UnityEngine.Canvas.willRenderCanvases
@@ -148304,7 +148304,7 @@ references:
 - uid: UnityEngine.CanvasRenderer.onRequestRebuild
   name: onRequestRebuild
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CanvasRenderer.onRequestRebuild.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CanvasRenderer-onRequestRebuild.html
   commentId: E:UnityEngine.CanvasRenderer.onRequestRebuild
   isSpec: 
   fullName: UnityEngine.CanvasRenderer.onRequestRebuild
@@ -150844,7 +150844,7 @@ references:
 - uid: UnityEngine.Color.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color.Index_operator.html
   commentId: P:UnityEngine.Color.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Color.this[int]
@@ -151094,7 +151094,7 @@ references:
 - uid: UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4
   name: implicit operator Vector4(Color)
   name.vb: CType(Color)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color-operator_Vector4.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color-operator_Color.html
   commentId: M:UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4
   isSpec: 
   fullName: UnityEngine.Color.implicit operator UnityEngine.Vector4(UnityEngine.Color)
@@ -151104,7 +151104,7 @@ references:
 - uid: UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color
   name: implicit operator Color(Vector4)
   name.vb: CType(Vector4)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color-operator_Color.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color-operator_Vector4.html
   commentId: M:UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color
   isSpec: 
   fullName: UnityEngine.Color.implicit operator UnityEngine.Color(UnityEngine.Vector4)
@@ -151224,7 +151224,7 @@ references:
 - uid: UnityEngine.Color32.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color32.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color32.Index_operator.html
   commentId: P:UnityEngine.Color32.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Color32.this[int]
@@ -151314,7 +151314,7 @@ references:
 - uid: UnityEngine.Color32.op_Implicit(UnityEngine.Color)~UnityEngine.Color32
   name: implicit operator Color32(Color)
   name.vb: CType(Color)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color32-operator_Color32.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color32-operator_Color.html
   commentId: M:UnityEngine.Color32.op_Implicit(UnityEngine.Color)~UnityEngine.Color32
   isSpec: 
   fullName: UnityEngine.Color32.implicit operator UnityEngine.Color32(UnityEngine.Color)
@@ -151324,7 +151324,7 @@ references:
 - uid: UnityEngine.Color32.op_Implicit(UnityEngine.Color32)~UnityEngine.Color
   name: implicit operator Color(Color32)
   name.vb: CType(Color32)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color32-operator_Color.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Color32-operator_Color32.html
   commentId: M:UnityEngine.Color32.op_Implicit(UnityEngine.Color32)~UnityEngine.Color
   isSpec: 
   fullName: UnityEngine.Color32.implicit operator UnityEngine.Color(UnityEngine.Color32)
@@ -156064,7 +156064,7 @@ references:
 - uid: UnityEngine.CustomRenderTextureManager.initializeTriggered
   name: initializeTriggered
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager.initializeTriggered.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager-initializeTriggered.html
   commentId: E:UnityEngine.CustomRenderTextureManager.initializeTriggered
   isSpec: 
   fullName: UnityEngine.CustomRenderTextureManager.initializeTriggered
@@ -156074,7 +156074,7 @@ references:
 - uid: UnityEngine.CustomRenderTextureManager.textureLoaded
   name: textureLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager.textureLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager-textureLoaded.html
   commentId: E:UnityEngine.CustomRenderTextureManager.textureLoaded
   isSpec: 
   fullName: UnityEngine.CustomRenderTextureManager.textureLoaded
@@ -156084,7 +156084,7 @@ references:
 - uid: UnityEngine.CustomRenderTextureManager.textureUnloaded
   name: textureUnloaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager.textureUnloaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager-textureUnloaded.html
   commentId: E:UnityEngine.CustomRenderTextureManager.textureUnloaded
   isSpec: 
   fullName: UnityEngine.CustomRenderTextureManager.textureUnloaded
@@ -156094,7 +156094,7 @@ references:
 - uid: UnityEngine.CustomRenderTextureManager.updateTriggered
   name: updateTriggered
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager.updateTriggered.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/CustomRenderTextureManager-updateTriggered.html
   commentId: E:UnityEngine.CustomRenderTextureManager.updateTriggered
   isSpec: 
   fullName: UnityEngine.CustomRenderTextureManager.updateTriggered
@@ -157274,7 +157274,7 @@ references:
 - uid: UnityEngine.Device.Application.deepLinkActivated
   name: deepLinkActivated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.deepLinkActivated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-deepLinkActivated.html
   commentId: E:UnityEngine.Device.Application.deepLinkActivated
   isSpec: 
   fullName: UnityEngine.Device.Application.deepLinkActivated
@@ -157284,7 +157284,7 @@ references:
 - uid: UnityEngine.Device.Application.focusChanged
   name: focusChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.focusChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-focusChanged.html
   commentId: E:UnityEngine.Device.Application.focusChanged
   isSpec: 
   fullName: UnityEngine.Device.Application.focusChanged
@@ -157414,7 +157414,7 @@ references:
 - uid: UnityEngine.Device.Application.logMessageReceived
   name: logMessageReceived
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.logMessageReceived.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-logMessageReceived.html
   commentId: E:UnityEngine.Device.Application.logMessageReceived
   isSpec: 
   fullName: UnityEngine.Device.Application.logMessageReceived
@@ -157424,7 +157424,7 @@ references:
 - uid: UnityEngine.Device.Application.logMessageReceivedThreaded
   name: logMessageReceivedThreaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.logMessageReceivedThreaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-logMessageReceivedThreaded.html
   commentId: E:UnityEngine.Device.Application.logMessageReceivedThreaded
   isSpec: 
   fullName: UnityEngine.Device.Application.logMessageReceivedThreaded
@@ -157434,7 +157434,7 @@ references:
 - uid: UnityEngine.Device.Application.lowMemory
   name: lowMemory
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.lowMemory.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-lowMemory.html
   commentId: E:UnityEngine.Device.Application.lowMemory
   isSpec: 
   fullName: UnityEngine.Device.Application.lowMemory
@@ -157444,7 +157444,7 @@ references:
 - uid: UnityEngine.Device.Application.onBeforeRender
   name: onBeforeRender
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.onBeforeRender.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-onBeforeRender.html
   commentId: E:UnityEngine.Device.Application.onBeforeRender
   isSpec: 
   fullName: UnityEngine.Device.Application.onBeforeRender
@@ -157484,7 +157484,7 @@ references:
 - uid: UnityEngine.Device.Application.quitting
   name: quitting
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.quitting.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-quitting.html
   commentId: E:UnityEngine.Device.Application.quitting
   isSpec: 
   fullName: UnityEngine.Device.Application.quitting
@@ -157564,7 +157564,7 @@ references:
 - uid: UnityEngine.Device.Application.unloading
   name: unloading
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.unloading.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-unloading.html
   commentId: E:UnityEngine.Device.Application.unloading
   isSpec: 
   fullName: UnityEngine.Device.Application.unloading
@@ -157584,7 +157584,7 @@ references:
 - uid: UnityEngine.Device.Application.wantsToQuit
   name: wantsToQuit
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application.wantsToQuit.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Device.Application-wantsToQuit.html
   commentId: E:UnityEngine.Device.Application.wantsToQuit
   isSpec: 
   fullName: UnityEngine.Device.Application.wantsToQuit
@@ -159154,7 +159154,7 @@ references:
 - uid: UnityEngine.Display.onDisplaysUpdated
   name: onDisplaysUpdated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Display.onDisplaysUpdated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Display-onDisplaysUpdated.html
   commentId: E:UnityEngine.Display.onDisplaysUpdated
   isSpec: 
   fullName: UnityEngine.Display.onDisplaysUpdated
@@ -162404,7 +162404,7 @@ references:
 - uid: UnityEngine.Experimental.Audio.AudioSampleProvider.sampleFramesAvailable
   name: sampleFramesAvailable
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Audio.AudioSampleProvider.sampleFramesAvailable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Audio.AudioSampleProvider-sampleFramesAvailable.html
   commentId: E:UnityEngine.Experimental.Audio.AudioSampleProvider.sampleFramesAvailable
   isSpec: 
   fullName: UnityEngine.Experimental.Audio.AudioSampleProvider.sampleFramesAvailable
@@ -162414,7 +162414,7 @@ references:
 - uid: UnityEngine.Experimental.Audio.AudioSampleProvider.sampleFramesOverflow
   name: sampleFramesOverflow
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Audio.AudioSampleProvider.sampleFramesOverflow.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Audio.AudioSampleProvider-sampleFramesOverflow.html
   commentId: E:UnityEngine.Experimental.Audio.AudioSampleProvider.sampleFramesOverflow
   isSpec: 
   fullName: UnityEngine.Experimental.Audio.AudioSampleProvider.sampleFramesOverflow
@@ -164184,7 +164184,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.CameraPlayable.op_Implicit(UnityEngine.Experimental.Playables.CameraPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(CameraPlayable)
   name.vb: CType(CameraPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.CameraPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.CameraPlayable-operator_CameraPlayable.html
   commentId: M:UnityEngine.Experimental.Playables.CameraPlayable.op_Implicit(UnityEngine.Experimental.Playables.CameraPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.CameraPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Playables.CameraPlayable)
@@ -164284,7 +164284,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.MaterialEffectPlayable.op_Implicit(UnityEngine.Experimental.Playables.MaterialEffectPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(MaterialEffectPlayable)
   name.vb: CType(MaterialEffectPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.MaterialEffectPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.MaterialEffectPlayable-operator_MaterialEffectPlayable.html
   commentId: M:UnityEngine.Experimental.Playables.MaterialEffectPlayable.op_Implicit(UnityEngine.Experimental.Playables.MaterialEffectPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.MaterialEffectPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Playables.MaterialEffectPlayable)
@@ -164344,7 +164344,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.TextureMixerPlayable.op_Implicit(UnityEngine.Experimental.Playables.TextureMixerPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(TextureMixerPlayable)
   name.vb: CType(TextureMixerPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.TextureMixerPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.TextureMixerPlayable-operator_TextureMixerPlayable.html
   commentId: M:UnityEngine.Experimental.Playables.TextureMixerPlayable.op_Implicit(UnityEngine.Experimental.Playables.TextureMixerPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.TextureMixerPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Playables.TextureMixerPlayable)
@@ -164444,7 +164444,7 @@ references:
 - uid: UnityEngine.Experimental.Playables.TexturePlayableOutput.op_Implicit(UnityEngine.Experimental.Playables.TexturePlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(TexturePlayableOutput)
   name.vb: CType(TexturePlayableOutput)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.TexturePlayableOutput-operator_PlayableOutput.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Playables.TexturePlayableOutput-operator_TexturePlayableOutput.html
   commentId: M:UnityEngine.Experimental.Playables.TexturePlayableOutput.op_Implicit(UnityEngine.Experimental.Playables.TexturePlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Experimental.Playables.TexturePlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Experimental.Playables.TexturePlayableOutput)
@@ -168144,7 +168144,7 @@ references:
 - uid: UnityEngine.Experimental.TerrainAPI.TerrainCallbacks.heightmapChanged
   name: heightmapChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.TerrainAPI.TerrainCallbacks.heightmapChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.TerrainAPI.TerrainCallbacks-heightmapChanged.html
   commentId: E:UnityEngine.Experimental.TerrainAPI.TerrainCallbacks.heightmapChanged
   isSpec: 
   fullName: UnityEngine.Experimental.TerrainAPI.TerrainCallbacks.heightmapChanged
@@ -168154,7 +168154,7 @@ references:
 - uid: UnityEngine.Experimental.TerrainAPI.TerrainCallbacks.textureChanged
   name: textureChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.TerrainAPI.TerrainCallbacks.textureChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.TerrainAPI.TerrainCallbacks-textureChanged.html
   commentId: E:UnityEngine.Experimental.TerrainAPI.TerrainCallbacks.textureChanged
   isSpec: 
   fullName: UnityEngine.Experimental.TerrainAPI.TerrainCallbacks.textureChanged
@@ -168784,7 +168784,7 @@ references:
 - uid: UnityEngine.Experimental.Video.VideoClipPlayable.op_Implicit(UnityEngine.Experimental.Video.VideoClipPlayable)~UnityEngine.Playables.Playable
   name: implicit operator Playable(VideoClipPlayable)
   name.vb: CType(VideoClipPlayable)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Video.VideoClipPlayable-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Experimental.Video.VideoClipPlayable-operator_VideoClipPlayable.html
   commentId: M:UnityEngine.Experimental.Video.VideoClipPlayable.op_Implicit(UnityEngine.Experimental.Video.VideoClipPlayable)~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Experimental.Video.VideoClipPlayable.implicit operator UnityEngine.Playables.Playable(UnityEngine.Experimental.Video.VideoClipPlayable)
@@ -169394,7 +169394,7 @@ references:
 - uid: UnityEngine.Font.textureRebuilt
   name: textureRebuilt
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Font.textureRebuilt.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Font-textureRebuilt.html
   commentId: E:UnityEngine.Font.textureRebuilt
   isSpec: 
   fullName: UnityEngine.Font.textureRebuilt
@@ -174514,7 +174514,7 @@ references:
 - uid: UnityEngine.GUIStyle.op_Implicit(System.String)~UnityEngine.GUIStyle
   name: implicit operator GUIStyle(string)
   name.vb: CType(String)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/GUIStyle-operator_GUIStyle.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/GUIStyle-operator_string.html
   commentId: M:UnityEngine.GUIStyle.op_Implicit(System.String)~UnityEngine.GUIStyle
   isSpec: 
   fullName: UnityEngine.GUIStyle.implicit operator UnityEngine.GUIStyle(string)
@@ -182324,7 +182324,7 @@ references:
 - uid: UnityEngine.Jobs.TransformAccessArray.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Jobs.TransformAccessArray.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Jobs.TransformAccessArray.Index_operator.html
   commentId: P:UnityEngine.Jobs.TransformAccessArray.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Jobs.TransformAccessArray.this[int]
@@ -186834,7 +186834,7 @@ references:
 - uid: UnityEngine.LayerMask.op_Implicit(System.Int32)~UnityEngine.LayerMask
   name: implicit operator LayerMask(int)
   name.vb: CType(Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LayerMask-operator_LayerMask.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LayerMask-operator_int.html
   commentId: M:UnityEngine.LayerMask.op_Implicit(System.Int32)~UnityEngine.LayerMask
   isSpec: 
   fullName: UnityEngine.LayerMask.implicit operator UnityEngine.LayerMask(int)
@@ -186844,7 +186844,7 @@ references:
 - uid: UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32
   name: implicit operator int(LayerMask)
   name.vb: CType(LayerMask)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LayerMask-operator_int.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LayerMask-operator_LayerMask.html
   commentId: M:UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32
   isSpec: 
   fullName: UnityEngine.LayerMask.implicit operator int(UnityEngine.LayerMask)
@@ -186934,7 +186934,7 @@ references:
 - uid: UnityEngine.LazyLoadReference`1.op_Implicit(System.Int32)~UnityEngine.LazyLoadReference{`0}
   name: implicit operator LazyLoadReference<T>(int)
   name.vb: CType(Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LazyLoadReference_1-operator_LazyLoadReferenceT.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LazyLoadReference_1-operator_int.html
   commentId: M:UnityEngine.LazyLoadReference`1.op_Implicit(System.Int32)~UnityEngine.LazyLoadReference{`0}
   isSpec: 
   fullName: UnityEngine.LazyLoadReference<T>.implicit operator UnityEngine.LazyLoadReference<T>(int)
@@ -186944,7 +186944,7 @@ references:
 - uid: UnityEngine.LazyLoadReference`1.op_Implicit(`0)~UnityEngine.LazyLoadReference{`0}
   name: implicit operator LazyLoadReference<T>(T)
   name.vb: CType(T)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LazyLoadReference_1-operator_LazyLoadReferenceT.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LazyLoadReference_1-operator_T.html
   commentId: M:UnityEngine.LazyLoadReference`1.op_Implicit(`0)~UnityEngine.LazyLoadReference{`0}
   isSpec: 
   fullName: UnityEngine.LazyLoadReference<T>.implicit operator UnityEngine.LazyLoadReference<T>(T)
@@ -188244,7 +188244,7 @@ references:
 - uid: UnityEngine.LightProbes.needsRetetrahedralization
   name: needsRetetrahedralization
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LightProbes.needsRetetrahedralization.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LightProbes-needsRetetrahedralization.html
   commentId: E:UnityEngine.LightProbes.needsRetetrahedralization
   isSpec: 
   fullName: UnityEngine.LightProbes.needsRetetrahedralization
@@ -188264,7 +188264,7 @@ references:
 - uid: UnityEngine.LightProbes.tetrahedralizationCompleted
   name: tetrahedralizationCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LightProbes.tetrahedralizationCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/LightProbes-tetrahedralizationCompleted.html
   commentId: E:UnityEngine.LightProbes.tetrahedralizationCompleted
   isSpec: 
   fullName: UnityEngine.LightProbes.tetrahedralizationCompleted
@@ -194214,7 +194214,7 @@ references:
 - uid: UnityEngine.Matrix4x4.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Matrix4x4.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Matrix4x4.Index_operator.html
   commentId: P:UnityEngine.Matrix4x4.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Matrix4x4.this[int]
@@ -194224,7 +194224,7 @@ references:
 - uid: UnityEngine.Matrix4x4.Item(System.Int32,System.Int32)
   name: this[int, int]
   name.vb: this[](Integer, Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Matrix4x4.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Matrix4x4.Index_operator.html
   commentId: P:UnityEngine.Matrix4x4.Item(System.Int32,System.Int32)
   isSpec: 
   fullName: UnityEngine.Matrix4x4.this[int, int]
@@ -195534,7 +195534,7 @@ references:
 - uid: UnityEngine.Mesh.MeshDataArray.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Mesh.MeshDataArray.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Mesh.MeshDataArray.Index_operator.html
   commentId: P:UnityEngine.Mesh.MeshDataArray.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Mesh.MeshDataArray.this[int]
@@ -204254,7 +204254,7 @@ references:
 - uid: UnityEngine.Object.op_Implicit(UnityEngine.Object)~System.Boolean
   name: implicit operator bool(Object)
   name.vb: CType(Object)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Object-operator_bool.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Object-operator_Object.html
   commentId: M:UnityEngine.Object.op_Implicit(UnityEngine.Object)~System.Boolean
   isSpec: 
   fullName: UnityEngine.Object.implicit operator bool(UnityEngine.Object)
@@ -207094,7 +207094,7 @@ references:
 - uid: UnityEngine.ParticleSystem.MinMaxCurve.op_Implicit(System.Single)~UnityEngine.ParticleSystem.MinMaxCurve
   name: implicit operator MinMaxCurve(float)
   name.vb: CType(Single)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystem.MinMaxCurve-operator_MinMaxCurve.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystem.MinMaxCurve-operator_float.html
   commentId: M:UnityEngine.ParticleSystem.MinMaxCurve.op_Implicit(System.Single)~UnityEngine.ParticleSystem.MinMaxCurve
   isSpec: 
   fullName: UnityEngine.ParticleSystem.MinMaxCurve.implicit operator UnityEngine.ParticleSystem.MinMaxCurve(float)
@@ -207244,7 +207244,7 @@ references:
 - uid: UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Color)~UnityEngine.ParticleSystem.MinMaxGradient
   name: implicit operator MinMaxGradient(Color)
   name.vb: CType(Color)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_MinMaxGradient.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_Color.html
   commentId: M:UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Color)~UnityEngine.ParticleSystem.MinMaxGradient
   isSpec: 
   fullName: UnityEngine.ParticleSystem.MinMaxGradient.implicit operator UnityEngine.ParticleSystem.MinMaxGradient(UnityEngine.Color)
@@ -207254,7 +207254,7 @@ references:
 - uid: UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Gradient)~UnityEngine.ParticleSystem.MinMaxGradient
   name: implicit operator MinMaxGradient(Gradient)
   name.vb: CType(Gradient)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_MinMaxGradient.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystem.MinMaxGradient-operator_Gradient.html
   commentId: M:UnityEngine.ParticleSystem.MinMaxGradient.op_Implicit(UnityEngine.Gradient)~UnityEngine.ParticleSystem.MinMaxGradient
   isSpec: 
   fullName: UnityEngine.ParticleSystem.MinMaxGradient.implicit operator UnityEngine.ParticleSystem.MinMaxGradient(UnityEngine.Gradient)
@@ -211764,7 +211764,7 @@ references:
 - uid: UnityEngine.ParticleSystemJobs.ParticleSystemNativeArray3.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystemJobs.ParticleSystemNativeArray3.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystemJobs.ParticleSystemNativeArray3.Index_operator.html
   commentId: P:UnityEngine.ParticleSystemJobs.ParticleSystemNativeArray3.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.ParticleSystemJobs.ParticleSystemNativeArray3.this[int]
@@ -211814,7 +211814,7 @@ references:
 - uid: UnityEngine.ParticleSystemJobs.ParticleSystemNativeArray4.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystemJobs.ParticleSystemNativeArray4.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ParticleSystemJobs.ParticleSystemNativeArray4.Index_operator.html
   commentId: P:UnityEngine.ParticleSystemJobs.ParticleSystemNativeArray4.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.ParticleSystemJobs.ParticleSystemNativeArray4.this[int]
@@ -218984,7 +218984,7 @@ references:
 - uid: UnityEngine.Playables.PlayableDirector.paused
   name: paused
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.PlayableDirector.paused.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.PlayableDirector-paused.html
   commentId: E:UnityEngine.Playables.PlayableDirector.paused
   isSpec: 
   fullName: UnityEngine.Playables.PlayableDirector.paused
@@ -219024,7 +219024,7 @@ references:
 - uid: UnityEngine.Playables.PlayableDirector.played
   name: played
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.PlayableDirector.played.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.PlayableDirector-played.html
   commentId: E:UnityEngine.Playables.PlayableDirector.played
   isSpec: 
   fullName: UnityEngine.Playables.PlayableDirector.played
@@ -219044,7 +219044,7 @@ references:
 - uid: UnityEngine.Playables.PlayableDirector.stopped
   name: stopped
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.PlayableDirector.stopped.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.PlayableDirector-stopped.html
   commentId: E:UnityEngine.Playables.PlayableDirector.stopped
   isSpec: 
   fullName: UnityEngine.Playables.PlayableDirector.stopped
@@ -220284,7 +220284,7 @@ references:
 - uid: UnityEngine.Playables.ScriptPlayableOutput.op_Implicit(UnityEngine.Playables.ScriptPlayableOutput)~UnityEngine.Playables.PlayableOutput
   name: implicit operator PlayableOutput(ScriptPlayableOutput)
   name.vb: CType(ScriptPlayableOutput)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.ScriptPlayableOutput-operator_PlayableOutput.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.ScriptPlayableOutput-operator_ScriptPlayableOutput.html
   commentId: M:UnityEngine.Playables.ScriptPlayableOutput.op_Implicit(UnityEngine.Playables.ScriptPlayableOutput)~UnityEngine.Playables.PlayableOutput
   isSpec: 
   fullName: UnityEngine.Playables.ScriptPlayableOutput.implicit operator UnityEngine.Playables.PlayableOutput(UnityEngine.Playables.ScriptPlayableOutput)
@@ -220374,7 +220374,7 @@ references:
 - uid: UnityEngine.Playables.ScriptPlayable`1.op_Implicit(UnityEngine.Playables.ScriptPlayable{`0})~UnityEngine.Playables.Playable
   name: implicit operator Playable(ScriptPlayable<T>)
   name.vb: CType(ScriptPlayable(Of T))
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.ScriptPlayable_1-operator_Playable.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Playables.ScriptPlayable_1-operator_ScriptPlayableT.html
   commentId: M:UnityEngine.Playables.ScriptPlayable`1.op_Implicit(UnityEngine.Playables.ScriptPlayable{`0})~UnityEngine.Playables.Playable
   isSpec: 
   fullName: UnityEngine.Playables.ScriptPlayable<T>.implicit operator UnityEngine.Playables.Playable(UnityEngine.Playables.ScriptPlayable<T>)
@@ -223954,7 +223954,7 @@ references:
 - uid: UnityEngine.Profiling.Memory.Experimental.MemoryProfiler.createMetaData
   name: createMetaData
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Profiling.Memory.Experimental.MemoryProfiler.createMetaData.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Profiling.Memory.Experimental.MemoryProfiler-createMetaData.html
   commentId: E:UnityEngine.Profiling.Memory.Experimental.MemoryProfiler.createMetaData
   isSpec: 
   fullName: UnityEngine.Profiling.Memory.Experimental.MemoryProfiler.createMetaData
@@ -224914,7 +224914,7 @@ references:
 - uid: UnityEngine.PropertyName.op_Implicit(System.Int32)~UnityEngine.PropertyName
   name: implicit operator PropertyName(int)
   name.vb: CType(Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PropertyName-operator_PropertyName.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PropertyName-operator_int.html
   commentId: M:UnityEngine.PropertyName.op_Implicit(System.Int32)~UnityEngine.PropertyName
   isSpec: 
   fullName: UnityEngine.PropertyName.implicit operator UnityEngine.PropertyName(int)
@@ -224924,7 +224924,7 @@ references:
 - uid: UnityEngine.PropertyName.op_Implicit(System.String)~UnityEngine.PropertyName
   name: implicit operator PropertyName(string)
   name.vb: CType(String)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PropertyName-operator_PropertyName.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/PropertyName-operator_string.html
   commentId: M:UnityEngine.PropertyName.op_Implicit(System.String)~UnityEngine.PropertyName
   isSpec: 
   fullName: UnityEngine.PropertyName.implicit operator UnityEngine.PropertyName(string)
@@ -225674,7 +225674,7 @@ references:
 - uid: UnityEngine.Quaternion.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Quaternion.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Quaternion.Index_operator.html
   commentId: P:UnityEngine.Quaternion.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Quaternion.this[int]
@@ -226874,7 +226874,7 @@ references:
 - uid: UnityEngine.RaycastHit2D.op_Implicit(UnityEngine.RaycastHit2D)~System.Boolean
   name: implicit operator bool(RaycastHit2D)
   name.vb: CType(RaycastHit2D)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/RaycastHit2D-operator_bool.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/RaycastHit2D-operator_RaycastHit2D.html
   commentId: M:UnityEngine.RaycastHit2D.op_Implicit(UnityEngine.RaycastHit2D)~System.Boolean
   isSpec: 
   fullName: UnityEngine.RaycastHit2D.implicit operator bool(UnityEngine.RaycastHit2D)
@@ -228014,7 +228014,7 @@ references:
 - uid: UnityEngine.RectTransform.reapplyDrivenProperties
   name: reapplyDrivenProperties
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/RectTransform.reapplyDrivenProperties.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/RectTransform-reapplyDrivenProperties.html
   commentId: E:UnityEngine.RectTransform.reapplyDrivenProperties
   isSpec: 
   fullName: UnityEngine.RectTransform.reapplyDrivenProperties
@@ -228364,7 +228364,7 @@ references:
 - uid: UnityEngine.ReflectionProbe.defaultReflectionSet
   name: defaultReflectionSet
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ReflectionProbe.defaultReflectionSet.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ReflectionProbe-defaultReflectionSet.html
   commentId: E:UnityEngine.ReflectionProbe.defaultReflectionSet
   isSpec: 
   fullName: UnityEngine.ReflectionProbe.defaultReflectionSet
@@ -228484,7 +228484,7 @@ references:
 - uid: UnityEngine.ReflectionProbe.reflectionProbeChanged
   name: reflectionProbeChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ReflectionProbe.reflectionProbeChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/ReflectionProbe-reflectionProbeChanged.html
   commentId: E:UnityEngine.ReflectionProbe.reflectionProbeChanged
   isSpec: 
   fullName: UnityEngine.ReflectionProbe.reflectionProbeChanged
@@ -240934,7 +240934,7 @@ references:
 - uid: UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering
   name: beginCameraRendering
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager.beginCameraRendering.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager-beginCameraRendering.html
   commentId: E:UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering
   isSpec: 
   fullName: UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering
@@ -240944,7 +240944,7 @@ references:
 - uid: UnityEngine.Rendering.RenderPipelineManager.beginContextRendering
   name: beginContextRendering
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager.beginContextRendering.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager-beginContextRendering.html
   commentId: E:UnityEngine.Rendering.RenderPipelineManager.beginContextRendering
   isSpec: 
   fullName: UnityEngine.Rendering.RenderPipelineManager.beginContextRendering
@@ -240954,7 +240954,7 @@ references:
 - uid: UnityEngine.Rendering.RenderPipelineManager.beginFrameRendering
   name: beginFrameRendering
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager.beginFrameRendering.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager-beginFrameRendering.html
   commentId: E:UnityEngine.Rendering.RenderPipelineManager.beginFrameRendering
   isSpec: 
   fullName: UnityEngine.Rendering.RenderPipelineManager.beginFrameRendering
@@ -240974,7 +240974,7 @@ references:
 - uid: UnityEngine.Rendering.RenderPipelineManager.endCameraRendering
   name: endCameraRendering
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager.endCameraRendering.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager-endCameraRendering.html
   commentId: E:UnityEngine.Rendering.RenderPipelineManager.endCameraRendering
   isSpec: 
   fullName: UnityEngine.Rendering.RenderPipelineManager.endCameraRendering
@@ -240984,7 +240984,7 @@ references:
 - uid: UnityEngine.Rendering.RenderPipelineManager.endContextRendering
   name: endContextRendering
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager.endContextRendering.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager-endContextRendering.html
   commentId: E:UnityEngine.Rendering.RenderPipelineManager.endContextRendering
   isSpec: 
   fullName: UnityEngine.Rendering.RenderPipelineManager.endContextRendering
@@ -240994,7 +240994,7 @@ references:
 - uid: UnityEngine.Rendering.RenderPipelineManager.endFrameRendering
   name: endFrameRendering
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager.endFrameRendering.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderPipelineManager-endFrameRendering.html
   commentId: E:UnityEngine.Rendering.RenderPipelineManager.endFrameRendering
   isSpec: 
   fullName: UnityEngine.Rendering.RenderPipelineManager.endFrameRendering
@@ -241894,7 +241894,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.Int32)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(int)
   name.vb: CType(Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_int.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.Int32)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(int)
@@ -241904,7 +241904,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.String)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(string)
   name.vb: CType(String)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_string.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(System.String)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(string)
@@ -241914,7 +241914,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.RenderBuffer)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(RenderBuffer)
   name.vb: CType(RenderBuffer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderBuffer.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.RenderBuffer)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(UnityEngine.RenderBuffer)
@@ -241924,7 +241924,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Rendering.BuiltinRenderTextureType)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(BuiltinRenderTextureType)
   name.vb: CType(BuiltinRenderTextureType)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_BuiltinRenderTextureType.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Rendering.BuiltinRenderTextureType)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(UnityEngine.Rendering.BuiltinRenderTextureType)
@@ -241934,7 +241934,7 @@ references:
 - uid: UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Texture)~UnityEngine.Rendering.RenderTargetIdentifier
   name: implicit operator RenderTargetIdentifier(Texture)
   name.vb: CType(Texture)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_RenderTargetIdentifier.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.RenderTargetIdentifier-operator_Texture.html
   commentId: M:UnityEngine.Rendering.RenderTargetIdentifier.op_Implicit(UnityEngine.Texture)~UnityEngine.Rendering.RenderTargetIdentifier
   isSpec: 
   fullName: UnityEngine.Rendering.RenderTargetIdentifier.implicit operator UnityEngine.Rendering.RenderTargetIdentifier(UnityEngine.Texture)
@@ -244534,7 +244534,7 @@ references:
 - uid: UnityEngine.Rendering.SphericalHarmonicsL2.Item(System.Int32,System.Int32)
   name: this[int, int]
   name.vb: this[](Integer, Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.SphericalHarmonicsL2.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Rendering.SphericalHarmonicsL2.Index_operator.html
   commentId: P:UnityEngine.Rendering.SphericalHarmonicsL2.Item(System.Int32,System.Int32)
   isSpec: 
   fullName: UnityEngine.Rendering.SphericalHarmonicsL2.this[int, int]
@@ -250884,7 +250884,7 @@ references:
 - uid: UnityEngine.SceneManagement.SceneManager.activeSceneChanged
   name: activeSceneChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneManager.activeSceneChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneManager-activeSceneChanged.html
   commentId: E:UnityEngine.SceneManagement.SceneManager.activeSceneChanged
   isSpec: 
   fullName: UnityEngine.SceneManagement.SceneManager.activeSceneChanged
@@ -250914,7 +250914,7 @@ references:
 - uid: UnityEngine.SceneManagement.SceneManager.sceneLoaded
   name: sceneLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneManager.sceneLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneManager-sceneLoaded.html
   commentId: E:UnityEngine.SceneManagement.SceneManager.sceneLoaded
   isSpec: 
   fullName: UnityEngine.SceneManagement.SceneManager.sceneLoaded
@@ -250924,7 +250924,7 @@ references:
 - uid: UnityEngine.SceneManagement.SceneManager.sceneUnloaded
   name: sceneUnloaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneManager.sceneUnloaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SceneManagement.SceneManager-sceneUnloaded.html
   commentId: E:UnityEngine.SceneManagement.SceneManager.sceneUnloaded
   isSpec: 
   fullName: UnityEngine.SceneManagement.SceneManager.sceneUnloaded
@@ -258154,7 +258154,7 @@ references:
 - uid: UnityEngine.SubsystemManager.afterReloadSubsystems
   name: afterReloadSubsystems
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager.afterReloadSubsystems.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager-afterReloadSubsystems.html
   commentId: E:UnityEngine.SubsystemManager.afterReloadSubsystems
   isSpec: 
   fullName: UnityEngine.SubsystemManager.afterReloadSubsystems
@@ -258164,7 +258164,7 @@ references:
 - uid: UnityEngine.SubsystemManager.beforeReloadSubsystems
   name: beforeReloadSubsystems
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager.beforeReloadSubsystems.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager-beforeReloadSubsystems.html
   commentId: E:UnityEngine.SubsystemManager.beforeReloadSubsystems
   isSpec: 
   fullName: UnityEngine.SubsystemManager.beforeReloadSubsystems
@@ -258174,7 +258174,7 @@ references:
 - uid: UnityEngine.SubsystemManager.reloadSubsytemsCompleted
   name: reloadSubsytemsCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager.reloadSubsytemsCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager-reloadSubsytemsCompleted.html
   commentId: E:UnityEngine.SubsystemManager.reloadSubsytemsCompleted
   isSpec: 
   fullName: UnityEngine.SubsystemManager.reloadSubsytemsCompleted
@@ -258184,7 +258184,7 @@ references:
 - uid: UnityEngine.SubsystemManager.reloadSubsytemsStarted
   name: reloadSubsytemsStarted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager.reloadSubsytemsStarted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/SubsystemManager-reloadSubsytemsStarted.html
   commentId: E:UnityEngine.SubsystemManager.reloadSubsytemsStarted
   isSpec: 
   fullName: UnityEngine.SubsystemManager.reloadSubsytemsStarted
@@ -269574,7 +269574,7 @@ references:
 - uid: UnityEngine.Tilemaps.Tilemap.tilemapTileChanged
   name: tilemapTileChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tilemaps.Tilemap.tilemapTileChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Tilemaps.Tilemap-tilemapTileChanged.html
   commentId: E:UnityEngine.Tilemaps.Tilemap.tilemapTileChanged
   isSpec: 
   fullName: UnityEngine.Tilemaps.Tilemap.tilemapTileChanged
@@ -270824,7 +270824,7 @@ references:
 - uid: UnityEngine.TrackedReference.op_Implicit(UnityEngine.TrackedReference)~System.Boolean
   name: implicit operator bool(TrackedReference)
   name.vb: CType(TrackedReference)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TrackedReference-operator_bool.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/TrackedReference-operator_TrackedReference.html
   commentId: M:UnityEngine.TrackedReference.op_Implicit(UnityEngine.TrackedReference)~System.Boolean
   isSpec: 
   fullName: UnityEngine.TrackedReference.implicit operator bool(UnityEngine.TrackedReference)
@@ -272344,7 +272344,7 @@ references:
 - uid: UnityEngine.U2D.SpriteAtlasManager.atlasRegistered
   name: atlasRegistered
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/U2D.SpriteAtlasManager.atlasRegistered.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/U2D.SpriteAtlasManager-atlasRegistered.html
   commentId: E:UnityEngine.U2D.SpriteAtlasManager.atlasRegistered
   isSpec: 
   fullName: UnityEngine.U2D.SpriteAtlasManager.atlasRegistered
@@ -272354,7 +272354,7 @@ references:
 - uid: UnityEngine.U2D.SpriteAtlasManager.atlasRequested
   name: atlasRequested
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/U2D.SpriteAtlasManager.atlasRequested.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/U2D.SpriteAtlasManager-atlasRequested.html
   commentId: E:UnityEngine.U2D.SpriteAtlasManager.atlasRequested
   isSpec: 
   fullName: UnityEngine.U2D.SpriteAtlasManager.atlasRequested
@@ -274154,7 +274154,7 @@ references:
 - uid: UnityEngine.UIElements.Button.clicked
   name: clicked
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Button.clicked.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Button-clicked.html
   commentId: E:UnityEngine.UIElements.Button.clicked
   isSpec: 
   fullName: UnityEngine.UIElements.Button.clicked
@@ -274164,7 +274164,7 @@ references:
 - uid: UnityEngine.UIElements.Button.onClick
   name: onClick
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Button.onClick.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Button-onClick.html
   commentId: E:UnityEngine.UIElements.Button.onClick
   isSpec: 
   fullName: UnityEngine.UIElements.Button.onClick
@@ -274514,7 +274514,7 @@ references:
 - uid: UnityEngine.UIElements.Clickable.clicked
   name: clicked
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Clickable.clicked.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Clickable-clicked.html
   commentId: E:UnityEngine.UIElements.Clickable.clicked
   isSpec: 
   fullName: UnityEngine.UIElements.Clickable.clicked
@@ -274524,7 +274524,7 @@ references:
 - uid: UnityEngine.UIElements.Clickable.clickedWithEventInfo
   name: clickedWithEventInfo
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Clickable.clickedWithEventInfo.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Clickable-clickedWithEventInfo.html
   commentId: E:UnityEngine.UIElements.Clickable.clickedWithEventInfo
   isSpec: 
   fullName: UnityEngine.UIElements.Clickable.clickedWithEventInfo
@@ -277504,7 +277504,7 @@ references:
 - uid: UnityEngine.UIElements.FocusChangeDirection.op_Implicit(UnityEngine.UIElements.FocusChangeDirection)~System.Int32
   name: implicit operator int(FocusChangeDirection)
   name.vb: CType(FocusChangeDirection)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.FocusChangeDirection-operator_int.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.FocusChangeDirection-operator_FocusChangeDirection.html
   commentId: M:UnityEngine.UIElements.FocusChangeDirection.op_Implicit(UnityEngine.UIElements.FocusChangeDirection)~System.Int32
   isSpec: 
   fullName: UnityEngine.UIElements.FocusChangeDirection.implicit operator int(UnityEngine.UIElements.FocusChangeDirection)
@@ -281964,7 +281964,7 @@ references:
 - uid: UnityEngine.UIElements.Length.op_Implicit(System.Single)~UnityEngine.UIElements.Length
   name: implicit operator Length(float)
   name.vb: CType(Single)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Length-operator_Length.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Length-operator_float.html
   commentId: M:UnityEngine.UIElements.Length.op_Implicit(System.Single)~UnityEngine.UIElements.Length
   isSpec: 
   fullName: UnityEngine.UIElements.Length.implicit operator UnityEngine.UIElements.Length(float)
@@ -282334,7 +282334,7 @@ references:
 - uid: UnityEngine.UIElements.ListView.onItemChosen
   name: onItemChosen
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView.onItemChosen.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView-onItemChosen.html
   commentId: E:UnityEngine.UIElements.ListView.onItemChosen
   isSpec: 
   fullName: UnityEngine.UIElements.ListView.onItemChosen
@@ -282344,7 +282344,7 @@ references:
 - uid: UnityEngine.UIElements.ListView.onItemsChosen
   name: onItemsChosen
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView.onItemsChosen.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView-onItemsChosen.html
   commentId: E:UnityEngine.UIElements.ListView.onItemsChosen
   isSpec: 
   fullName: UnityEngine.UIElements.ListView.onItemsChosen
@@ -282354,7 +282354,7 @@ references:
 - uid: UnityEngine.UIElements.ListView.onSelectionChange
   name: onSelectionChange
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView.onSelectionChange.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView-onSelectionChange.html
   commentId: E:UnityEngine.UIElements.ListView.onSelectionChange
   isSpec: 
   fullName: UnityEngine.UIElements.ListView.onSelectionChange
@@ -282364,7 +282364,7 @@ references:
 - uid: UnityEngine.UIElements.ListView.onSelectionChanged
   name: onSelectionChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView.onSelectionChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.ListView-onSelectionChanged.html
   commentId: E:UnityEngine.UIElements.ListView.onSelectionChanged
   isSpec: 
   fullName: UnityEngine.UIElements.ListView.onSelectionChanged
@@ -286044,7 +286044,7 @@ references:
 - uid: UnityEngine.UIElements.Scroller.valueChanged
   name: valueChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Scroller.valueChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.Scroller-valueChanged.html
   commentId: E:UnityEngine.UIElements.Scroller.valueChanged
   isSpec: 
   fullName: UnityEngine.UIElements.Scroller.valueChanged
@@ -286504,7 +286504,7 @@ references:
 - uid: UnityEngine.UIElements.StyleBackground.op_Implicit(UnityEngine.Texture2D)~UnityEngine.UIElements.StyleBackground
   name: implicit operator StyleBackground(Texture2D)
   name.vb: CType(Texture2D)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleBackground-operator_StyleBackground.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleBackground-operator_Texture2D.html
   commentId: M:UnityEngine.UIElements.StyleBackground.op_Implicit(UnityEngine.Texture2D)~UnityEngine.UIElements.StyleBackground
   isSpec: 
   fullName: UnityEngine.UIElements.StyleBackground.implicit operator UnityEngine.UIElements.StyleBackground(UnityEngine.Texture2D)
@@ -286514,7 +286514,7 @@ references:
 - uid: UnityEngine.UIElements.StyleBackground.op_Implicit(UnityEngine.UIElements.Background)~UnityEngine.UIElements.StyleBackground
   name: implicit operator StyleBackground(Background)
   name.vb: CType(Background)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleBackground-operator_StyleBackground.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleBackground-operator_Background.html
   commentId: M:UnityEngine.UIElements.StyleBackground.op_Implicit(UnityEngine.UIElements.Background)~UnityEngine.UIElements.StyleBackground
   isSpec: 
   fullName: UnityEngine.UIElements.StyleBackground.implicit operator UnityEngine.UIElements.StyleBackground(UnityEngine.UIElements.Background)
@@ -286524,7 +286524,7 @@ references:
 - uid: UnityEngine.UIElements.StyleBackground.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleBackground
   name: implicit operator StyleBackground(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleBackground-operator_StyleBackground.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleBackground-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleBackground.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleBackground
   isSpec: 
   fullName: UnityEngine.UIElements.StyleBackground.implicit operator UnityEngine.UIElements.StyleBackground(UnityEngine.UIElements.StyleKeyword)
@@ -286654,7 +286654,7 @@ references:
 - uid: UnityEngine.UIElements.StyleColor.op_Implicit(UnityEngine.Color)~UnityEngine.UIElements.StyleColor
   name: implicit operator StyleColor(Color)
   name.vb: CType(Color)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleColor-operator_StyleColor.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleColor-operator_Color.html
   commentId: M:UnityEngine.UIElements.StyleColor.op_Implicit(UnityEngine.Color)~UnityEngine.UIElements.StyleColor
   isSpec: 
   fullName: UnityEngine.UIElements.StyleColor.implicit operator UnityEngine.UIElements.StyleColor(UnityEngine.Color)
@@ -286664,7 +286664,7 @@ references:
 - uid: UnityEngine.UIElements.StyleColor.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleColor
   name: implicit operator StyleColor(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleColor-operator_StyleColor.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleColor-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleColor.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleColor
   isSpec: 
   fullName: UnityEngine.UIElements.StyleColor.implicit operator UnityEngine.UIElements.StyleColor(UnityEngine.UIElements.StyleKeyword)
@@ -286794,7 +286794,7 @@ references:
 - uid: UnityEngine.UIElements.StyleCursor.op_Implicit(UnityEngine.UIElements.Cursor)~UnityEngine.UIElements.StyleCursor
   name: implicit operator StyleCursor(Cursor)
   name.vb: CType(Cursor)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleCursor-operator_StyleCursor.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleCursor-operator_Cursor.html
   commentId: M:UnityEngine.UIElements.StyleCursor.op_Implicit(UnityEngine.UIElements.Cursor)~UnityEngine.UIElements.StyleCursor
   isSpec: 
   fullName: UnityEngine.UIElements.StyleCursor.implicit operator UnityEngine.UIElements.StyleCursor(UnityEngine.UIElements.Cursor)
@@ -286804,7 +286804,7 @@ references:
 - uid: UnityEngine.UIElements.StyleCursor.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleCursor
   name: implicit operator StyleCursor(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleCursor-operator_StyleCursor.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleCursor-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleCursor.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleCursor
   isSpec: 
   fullName: UnityEngine.UIElements.StyleCursor.implicit operator UnityEngine.UIElements.StyleCursor(UnityEngine.UIElements.StyleKeyword)
@@ -286924,7 +286924,7 @@ references:
 - uid: UnityEngine.UIElements.StyleEnum`1.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleEnum{`0}
   name: implicit operator StyleEnum<T>(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleEnum_1-operator_StyleEnumT.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleEnum_1-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleEnum`1.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleEnum{`0}
   isSpec: 
   fullName: UnityEngine.UIElements.StyleEnum<T>.implicit operator UnityEngine.UIElements.StyleEnum<T>(UnityEngine.UIElements.StyleKeyword)
@@ -286934,7 +286934,7 @@ references:
 - uid: UnityEngine.UIElements.StyleEnum`1.op_Implicit(`0)~UnityEngine.UIElements.StyleEnum{`0}
   name: implicit operator StyleEnum<T>(T)
   name.vb: CType(T)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleEnum_1-operator_StyleEnumT.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleEnum_1-operator_T.html
   commentId: M:UnityEngine.UIElements.StyleEnum`1.op_Implicit(`0)~UnityEngine.UIElements.StyleEnum{`0}
   isSpec: 
   fullName: UnityEngine.UIElements.StyleEnum<T>.implicit operator UnityEngine.UIElements.StyleEnum<T>(T)
@@ -287054,7 +287054,7 @@ references:
 - uid: UnityEngine.UIElements.StyleFloat.op_Implicit(System.Single)~UnityEngine.UIElements.StyleFloat
   name: implicit operator StyleFloat(float)
   name.vb: CType(Single)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFloat-operator_StyleFloat.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFloat-operator_float.html
   commentId: M:UnityEngine.UIElements.StyleFloat.op_Implicit(System.Single)~UnityEngine.UIElements.StyleFloat
   isSpec: 
   fullName: UnityEngine.UIElements.StyleFloat.implicit operator UnityEngine.UIElements.StyleFloat(float)
@@ -287064,7 +287064,7 @@ references:
 - uid: UnityEngine.UIElements.StyleFloat.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleFloat
   name: implicit operator StyleFloat(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFloat-operator_StyleFloat.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFloat-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleFloat.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleFloat
   isSpec: 
   fullName: UnityEngine.UIElements.StyleFloat.implicit operator UnityEngine.UIElements.StyleFloat(UnityEngine.UIElements.StyleKeyword)
@@ -287184,7 +287184,7 @@ references:
 - uid: UnityEngine.UIElements.StyleFont.op_Implicit(UnityEngine.Font)~UnityEngine.UIElements.StyleFont
   name: implicit operator StyleFont(Font)
   name.vb: CType(Font)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFont-operator_StyleFont.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFont-operator_Font.html
   commentId: M:UnityEngine.UIElements.StyleFont.op_Implicit(UnityEngine.Font)~UnityEngine.UIElements.StyleFont
   isSpec: 
   fullName: UnityEngine.UIElements.StyleFont.implicit operator UnityEngine.UIElements.StyleFont(UnityEngine.Font)
@@ -287194,7 +287194,7 @@ references:
 - uid: UnityEngine.UIElements.StyleFont.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleFont
   name: implicit operator StyleFont(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFont-operator_StyleFont.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleFont-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleFont.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleFont
   isSpec: 
   fullName: UnityEngine.UIElements.StyleFont.implicit operator UnityEngine.UIElements.StyleFont(UnityEngine.UIElements.StyleKeyword)
@@ -287314,7 +287314,7 @@ references:
 - uid: UnityEngine.UIElements.StyleInt.op_Implicit(System.Int32)~UnityEngine.UIElements.StyleInt
   name: implicit operator StyleInt(int)
   name.vb: CType(Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleInt-operator_StyleInt.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleInt-operator_int.html
   commentId: M:UnityEngine.UIElements.StyleInt.op_Implicit(System.Int32)~UnityEngine.UIElements.StyleInt
   isSpec: 
   fullName: UnityEngine.UIElements.StyleInt.implicit operator UnityEngine.UIElements.StyleInt(int)
@@ -287324,7 +287324,7 @@ references:
 - uid: UnityEngine.UIElements.StyleInt.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleInt
   name: implicit operator StyleInt(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleInt-operator_StyleInt.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleInt-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleInt.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleInt
   isSpec: 
   fullName: UnityEngine.UIElements.StyleInt.implicit operator UnityEngine.UIElements.StyleInt(UnityEngine.UIElements.StyleKeyword)
@@ -287514,7 +287514,7 @@ references:
 - uid: UnityEngine.UIElements.StyleLength.op_Implicit(System.Single)~UnityEngine.UIElements.StyleLength
   name: implicit operator StyleLength(float)
   name.vb: CType(Single)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleLength-operator_StyleLength.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleLength-operator_float.html
   commentId: M:UnityEngine.UIElements.StyleLength.op_Implicit(System.Single)~UnityEngine.UIElements.StyleLength
   isSpec: 
   fullName: UnityEngine.UIElements.StyleLength.implicit operator UnityEngine.UIElements.StyleLength(float)
@@ -287524,7 +287524,7 @@ references:
 - uid: UnityEngine.UIElements.StyleLength.op_Implicit(UnityEngine.UIElements.Length)~UnityEngine.UIElements.StyleLength
   name: implicit operator StyleLength(Length)
   name.vb: CType(Length)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleLength-operator_StyleLength.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleLength-operator_Length.html
   commentId: M:UnityEngine.UIElements.StyleLength.op_Implicit(UnityEngine.UIElements.Length)~UnityEngine.UIElements.StyleLength
   isSpec: 
   fullName: UnityEngine.UIElements.StyleLength.implicit operator UnityEngine.UIElements.StyleLength(UnityEngine.UIElements.Length)
@@ -287534,7 +287534,7 @@ references:
 - uid: UnityEngine.UIElements.StyleLength.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleLength
   name: implicit operator StyleLength(StyleKeyword)
   name.vb: CType(StyleKeyword)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleLength-operator_StyleLength.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.StyleLength-operator_StyleKeyword.html
   commentId: M:UnityEngine.UIElements.StyleLength.op_Implicit(UnityEngine.UIElements.StyleKeyword)~UnityEngine.UIElements.StyleLength
   isSpec: 
   fullName: UnityEngine.UIElements.StyleLength.implicit operator UnityEngine.UIElements.StyleLength(UnityEngine.UIElements.StyleKeyword)
@@ -289484,7 +289484,7 @@ references:
 - uid: UnityEngine.UIElements.UQueryBuilder`1.op_Implicit(UnityEngine.UIElements.UQueryBuilder{`0})~`0
   name: implicit operator T(UQueryBuilder<T>)
   name.vb: CType(UQueryBuilder(Of T))
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.UQueryBuilder_1-operator_T.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.UQueryBuilder_1-operator_UQueryBuilderT.html
   commentId: M:UnityEngine.UIElements.UQueryBuilder`1.op_Implicit(UnityEngine.UIElements.UQueryBuilder{`0})~`0
   isSpec: 
   fullName: UnityEngine.UIElements.UQueryBuilder<T>.implicit operator T(UnityEngine.UIElements.UQueryBuilder<T>)
@@ -291684,7 +291684,7 @@ references:
 - uid: UnityEngine.UIElements.VisualElement.Hierarchy.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.VisualElement.Hierarchy.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.VisualElement.Hierarchy.Index_operator.html
   commentId: P:UnityEngine.UIElements.VisualElement.Hierarchy.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.UIElements.VisualElement.Hierarchy.this[int]
@@ -291784,7 +291784,7 @@ references:
 - uid: UnityEngine.UIElements.VisualElement.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.VisualElement.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.VisualElement.Index_operator.html
   commentId: P:UnityEngine.UIElements.VisualElement.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.UIElements.VisualElement.this[int]
@@ -292704,7 +292704,7 @@ references:
 - uid: UnityEngine.UIElements.VisualElementStyleSheetSet.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.VisualElementStyleSheetSet.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/UIElements.VisualElementStyleSheetSet.Index_operator.html
   commentId: P:UnityEngine.UIElements.VisualElementStyleSheetSet.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.UIElements.VisualElementStyleSheetSet.this[int]
@@ -296094,7 +296094,7 @@ references:
 - uid: UnityEngine.Vector2.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2.Index_operator.html
   commentId: P:UnityEngine.Vector2.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Vector2.this[int]
@@ -296404,7 +296404,7 @@ references:
 - uid: UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3
   name: implicit operator Vector3(Vector2)
   name.vb: CType(Vector2)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2-operator_Vector3.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2-operator_Vector2.html
   commentId: M:UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3
   isSpec: 
   fullName: UnityEngine.Vector2.implicit operator UnityEngine.Vector3(UnityEngine.Vector2)
@@ -296414,7 +296414,7 @@ references:
 - uid: UnityEngine.Vector2.op_Implicit(UnityEngine.Vector3)~UnityEngine.Vector2
   name: implicit operator Vector2(Vector3)
   name.vb: CType(Vector3)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2-operator_Vector2.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2-operator_Vector3.html
   commentId: M:UnityEngine.Vector2.op_Implicit(UnityEngine.Vector3)~UnityEngine.Vector2
   isSpec: 
   fullName: UnityEngine.Vector2.implicit operator UnityEngine.Vector2(UnityEngine.Vector3)
@@ -296644,7 +296644,7 @@ references:
 - uid: UnityEngine.Vector2Int.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2Int.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2Int.Index_operator.html
   commentId: P:UnityEngine.Vector2Int.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Vector2Int.this[int]
@@ -296824,7 +296824,7 @@ references:
 - uid: UnityEngine.Vector2Int.op_Implicit(UnityEngine.Vector2Int)~UnityEngine.Vector2
   name: implicit operator Vector2(Vector2Int)
   name.vb: CType(Vector2Int)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2Int-operator_Vector2.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector2Int-operator_Vector2Int.html
   commentId: M:UnityEngine.Vector2Int.op_Implicit(UnityEngine.Vector2Int)~UnityEngine.Vector2
   isSpec: 
   fullName: UnityEngine.Vector2Int.implicit operator UnityEngine.Vector2(UnityEngine.Vector2Int)
@@ -297084,7 +297084,7 @@ references:
 - uid: UnityEngine.Vector3.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector3.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector3.Index_operator.html
   commentId: P:UnityEngine.Vector3.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Vector3.this[int]
@@ -297704,7 +297704,7 @@ references:
 - uid: UnityEngine.Vector3Int.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector3Int.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector3Int.Index_operator.html
   commentId: P:UnityEngine.Vector3Int.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Vector3Int.this[int]
@@ -297904,7 +297904,7 @@ references:
 - uid: UnityEngine.Vector3Int.op_Implicit(UnityEngine.Vector3Int)~UnityEngine.Vector3
   name: implicit operator Vector3(Vector3Int)
   name.vb: CType(Vector3Int)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector3Int-operator_Vector3.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector3Int-operator_Vector3Int.html
   commentId: M:UnityEngine.Vector3Int.op_Implicit(UnityEngine.Vector3Int)~UnityEngine.Vector3
   isSpec: 
   fullName: UnityEngine.Vector3Int.implicit operator UnityEngine.Vector3(UnityEngine.Vector3Int)
@@ -298134,7 +298134,7 @@ references:
 - uid: UnityEngine.Vector4.Item(System.Int32)
   name: this[int]
   name.vb: this[](Integer)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4.Item.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4.Index_operator.html
   commentId: P:UnityEngine.Vector4.Item(System.Int32)
   isSpec: 
   fullName: UnityEngine.Vector4.this[int]
@@ -298394,7 +298394,7 @@ references:
 - uid: UnityEngine.Vector4.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector4
   name: implicit operator Vector4(Vector2)
   name.vb: CType(Vector2)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector4.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector2.html
   commentId: M:UnityEngine.Vector4.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector4
   isSpec: 
   fullName: UnityEngine.Vector4.implicit operator UnityEngine.Vector4(UnityEngine.Vector2)
@@ -298404,7 +298404,7 @@ references:
 - uid: UnityEngine.Vector4.op_Implicit(UnityEngine.Vector3)~UnityEngine.Vector4
   name: implicit operator Vector4(Vector3)
   name.vb: CType(Vector3)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector4.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector3.html
   commentId: M:UnityEngine.Vector4.op_Implicit(UnityEngine.Vector3)~UnityEngine.Vector4
   isSpec: 
   fullName: UnityEngine.Vector4.implicit operator UnityEngine.Vector4(UnityEngine.Vector3)
@@ -298414,7 +298414,7 @@ references:
 - uid: UnityEngine.Vector4.op_Implicit(UnityEngine.Vector4)~UnityEngine.Vector2
   name: implicit operator Vector2(Vector4)
   name.vb: CType(Vector4)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector2.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector4.html
   commentId: M:UnityEngine.Vector4.op_Implicit(UnityEngine.Vector4)~UnityEngine.Vector2
   isSpec: 
   fullName: UnityEngine.Vector4.implicit operator UnityEngine.Vector2(UnityEngine.Vector4)
@@ -298424,7 +298424,7 @@ references:
 - uid: UnityEngine.Vector4.op_Implicit(UnityEngine.Vector4)~UnityEngine.Vector3
   name: implicit operator Vector3(Vector4)
   name.vb: CType(Vector4)
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector3.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Vector4-operator_Vector4.html
   commentId: M:UnityEngine.Vector4.op_Implicit(UnityEngine.Vector4)~UnityEngine.Vector3
   isSpec: 
   fullName: UnityEngine.Vector4.implicit operator UnityEngine.Vector3(UnityEngine.Vector4)
@@ -299204,7 +299204,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.clockResyncOccurred
   name: clockResyncOccurred
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.clockResyncOccurred.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-clockResyncOccurred.html
   commentId: E:UnityEngine.Video.VideoPlayer.clockResyncOccurred
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.clockResyncOccurred
@@ -299244,7 +299244,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.errorReceived
   name: errorReceived
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.errorReceived.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-errorReceived.html
   commentId: E:UnityEngine.Video.VideoPlayer.errorReceived
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.errorReceived
@@ -299284,7 +299284,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.frameDropped
   name: frameDropped
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.frameDropped.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-frameDropped.html
   commentId: E:UnityEngine.Video.VideoPlayer.frameDropped
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.frameDropped
@@ -299304,7 +299304,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.frameReady
   name: frameReady
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.frameReady.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-frameReady.html
   commentId: E:UnityEngine.Video.VideoPlayer.frameReady
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.frameReady
@@ -299374,7 +299374,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.loopPointReached
   name: loopPointReached
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.loopPointReached.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-loopPointReached.html
   commentId: E:UnityEngine.Video.VideoPlayer.loopPointReached
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.loopPointReached
@@ -299424,7 +299424,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.prepareCompleted
   name: prepareCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.prepareCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-prepareCompleted.html
   commentId: E:UnityEngine.Video.VideoPlayer.prepareCompleted
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.prepareCompleted
@@ -299444,7 +299444,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.seekCompleted
   name: seekCompleted
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.seekCompleted.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-seekCompleted.html
   commentId: E:UnityEngine.Video.VideoPlayer.seekCompleted
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.seekCompleted
@@ -299484,7 +299484,7 @@ references:
 - uid: UnityEngine.Video.VideoPlayer.started
   name: started
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer.started.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/Video.VideoPlayer-started.html
   commentId: E:UnityEngine.Video.VideoPlayer.started
   isSpec: 
   fullName: UnityEngine.Video.VideoPlayer.started
@@ -299874,7 +299874,7 @@ references:
 - uid: UnityEngine.WSA.Application.windowActivated
   name: windowActivated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/WSA.Application.windowActivated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/WSA.Application-windowActivated.html
   commentId: E:UnityEngine.WSA.Application.windowActivated
   isSpec: 
   fullName: UnityEngine.WSA.Application.windowActivated
@@ -299884,7 +299884,7 @@ references:
 - uid: UnityEngine.WSA.Application.windowSizeChanged
   name: windowSizeChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/WSA.Application.windowSizeChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/WSA.Application-windowSizeChanged.html
   commentId: E:UnityEngine.WSA.Application.windowSizeChanged
   isSpec: 
   fullName: UnityEngine.WSA.Application.windowSizeChanged
@@ -307274,7 +307274,7 @@ references:
 - uid: UnityEngine.XR.InputDevices.deviceConfigChanged
   name: deviceConfigChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputDevices.deviceConfigChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputDevices-deviceConfigChanged.html
   commentId: E:UnityEngine.XR.InputDevices.deviceConfigChanged
   isSpec: 
   fullName: UnityEngine.XR.InputDevices.deviceConfigChanged
@@ -307284,7 +307284,7 @@ references:
 - uid: UnityEngine.XR.InputDevices.deviceConnected
   name: deviceConnected
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputDevices.deviceConnected.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputDevices-deviceConnected.html
   commentId: E:UnityEngine.XR.InputDevices.deviceConnected
   isSpec: 
   fullName: UnityEngine.XR.InputDevices.deviceConnected
@@ -307294,7 +307294,7 @@ references:
 - uid: UnityEngine.XR.InputDevices.deviceDisconnected
   name: deviceDisconnected
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputDevices.deviceDisconnected.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputDevices-deviceDisconnected.html
   commentId: E:UnityEngine.XR.InputDevices.deviceDisconnected
   isSpec: 
   fullName: UnityEngine.XR.InputDevices.deviceDisconnected
@@ -307554,7 +307554,7 @@ references:
 - uid: UnityEngine.XR.InputTracking.nodeAdded
   name: nodeAdded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking.nodeAdded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking-nodeAdded.html
   commentId: E:UnityEngine.XR.InputTracking.nodeAdded
   isSpec: 
   fullName: UnityEngine.XR.InputTracking.nodeAdded
@@ -307564,7 +307564,7 @@ references:
 - uid: UnityEngine.XR.InputTracking.nodeRemoved
   name: nodeRemoved
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking.nodeRemoved.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking-nodeRemoved.html
   commentId: E:UnityEngine.XR.InputTracking.nodeRemoved
   isSpec: 
   fullName: UnityEngine.XR.InputTracking.nodeRemoved
@@ -307574,7 +307574,7 @@ references:
 - uid: UnityEngine.XR.InputTracking.trackingAcquired
   name: trackingAcquired
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking.trackingAcquired.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking-trackingAcquired.html
   commentId: E:UnityEngine.XR.InputTracking.trackingAcquired
   isSpec: 
   fullName: UnityEngine.XR.InputTracking.trackingAcquired
@@ -307584,7 +307584,7 @@ references:
 - uid: UnityEngine.XR.InputTracking.trackingLost
   name: trackingLost
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking.trackingLost.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.InputTracking-trackingLost.html
   commentId: E:UnityEngine.XR.InputTracking.trackingLost
   isSpec: 
   fullName: UnityEngine.XR.InputTracking.trackingLost
@@ -308354,7 +308354,7 @@ references:
 - uid: UnityEngine.XR.XRDevice.deviceLoaded
   name: deviceLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRDevice.deviceLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRDevice-deviceLoaded.html
   commentId: E:UnityEngine.XR.XRDevice.deviceLoaded
   isSpec: 
   fullName: UnityEngine.XR.XRDevice.deviceLoaded
@@ -308984,7 +308984,7 @@ references:
 - uid: UnityEngine.XR.XRDisplaySubsystem.displayFocusChanged
   name: displayFocusChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRDisplaySubsystem.displayFocusChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRDisplaySubsystem-displayFocusChanged.html
   commentId: E:UnityEngine.XR.XRDisplaySubsystem.displayFocusChanged
   isSpec: 
   fullName: UnityEngine.XR.XRDisplaySubsystem.displayFocusChanged
@@ -309214,7 +309214,7 @@ references:
 - uid: UnityEngine.XR.XRInputSubsystem.boundaryChanged
   name: boundaryChanged
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRInputSubsystem.boundaryChanged.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRInputSubsystem-boundaryChanged.html
   commentId: E:UnityEngine.XR.XRInputSubsystem.boundaryChanged
   isSpec: 
   fullName: UnityEngine.XR.XRInputSubsystem.boundaryChanged
@@ -309224,7 +309224,7 @@ references:
 - uid: UnityEngine.XR.XRInputSubsystem.trackingOriginUpdated
   name: trackingOriginUpdated
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRInputSubsystem.trackingOriginUpdated.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/XR.XRInputSubsystem-trackingOriginUpdated.html
   commentId: E:UnityEngine.XR.XRInputSubsystem.trackingOriginUpdated
   isSpec: 
   fullName: UnityEngine.XR.XRInputSubsystem.trackingOriginUpdated
@@ -310214,7 +310214,7 @@ references:
 - uid: UnityEngine.iOS.ADBannerView.onBannerFailedToLoad
   name: onBannerFailedToLoad
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADBannerView.onBannerFailedToLoad.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADBannerView-onBannerFailedToLoad.html
   commentId: E:UnityEngine.iOS.ADBannerView.onBannerFailedToLoad
   isSpec: 
   fullName: UnityEngine.iOS.ADBannerView.onBannerFailedToLoad
@@ -310224,7 +310224,7 @@ references:
 - uid: UnityEngine.iOS.ADBannerView.onBannerWasClicked
   name: onBannerWasClicked
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADBannerView.onBannerWasClicked.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADBannerView-onBannerWasClicked.html
   commentId: E:UnityEngine.iOS.ADBannerView.onBannerWasClicked
   isSpec: 
   fullName: UnityEngine.iOS.ADBannerView.onBannerWasClicked
@@ -310234,7 +310234,7 @@ references:
 - uid: UnityEngine.iOS.ADBannerView.onBannerWasLoaded
   name: onBannerWasLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADBannerView.onBannerWasLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADBannerView-onBannerWasLoaded.html
   commentId: E:UnityEngine.iOS.ADBannerView.onBannerWasLoaded
   isSpec: 
   fullName: UnityEngine.iOS.ADBannerView.onBannerWasLoaded
@@ -310364,7 +310364,7 @@ references:
 - uid: UnityEngine.iOS.ADInterstitialAd.onInterstitialWasLoaded
   name: onInterstitialWasLoaded
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADInterstitialAd.onInterstitialWasLoaded.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADInterstitialAd-onInterstitialWasLoaded.html
   commentId: E:UnityEngine.iOS.ADInterstitialAd.onInterstitialWasLoaded
   isSpec: 
   fullName: UnityEngine.iOS.ADInterstitialAd.onInterstitialWasLoaded
@@ -310374,7 +310374,7 @@ references:
 - uid: UnityEngine.iOS.ADInterstitialAd.onInterstitialWasViewed
   name: onInterstitialWasViewed
   name.vb: 
-  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADInterstitialAd.onInterstitialWasViewed.html
+  href: https://docs.unity3d.com/2021.1/Documentation/ScriptReference/iOS.ADInterstitialAd-onInterstitialWasViewed.html
   commentId: E:UnityEngine.iOS.ADInterstitialAd.onInterstitialWasViewed
   isSpec: 
   fullName: UnityEngine.iOS.ADInterstitialAd.onInterstitialWasViewed
