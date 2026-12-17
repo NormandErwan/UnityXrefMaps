@@ -22,17 +22,6 @@ internal sealed class RequiredLinks
     public required IReadOnlyList<RequiredLink> Links { get; init; }
 
     /// <summary>
-    /// Loads the file shipped in the tool.
-    /// </summary>
-    /// <exception cref="InvalidOperationException">The tool has no embedded <see cref="DefaultFileName"/>.</exception>
-    public static RequiredLinks LoadDefault()
-    {
-        using Stream stream = ShippedFile.Open(DefaultFileName);
-
-        return Load(stream);
-    }
-
-    /// <summary>
     /// Loads <paramref name="filePath"/>, or the shipped file when it is <c>null</c>: see <see cref="ShippedFile.TryLoad"/>.
     /// </summary>
     public static bool TryLoad(string? filePath, ILogger logger, [NotNullWhen(true)] out RequiredLinks? requiredLinks) =>
