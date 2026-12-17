@@ -1,6 +1,4 @@
 using System.CommandLine;
-using System.Diagnostics.CodeAnalysis;
-using System.Text.Json;
 using Microsoft.Extensions.Logging;
 
 namespace UnityXrefMaps.Commands;
@@ -10,7 +8,7 @@ namespace UnityXrefMaps.Commands;
 /// answers a success status.
 /// </summary>
 /// <remarks>
-/// Each href is requested once with <see cref="Utils.CheckUri(string?, int, ILogger, CancellationToken)"/>; an
+/// Each href is requested once with <see cref="LinkChecker.CheckUri(string?, int, ILogger, CancellationToken)"/>; an
 /// invalid one is logged as a warning and does not stop the others, a redirected one is logged as a warning only. The
 /// exit code is 0 when no href is invalid, 1 when one is, when the map holds no reference, or when it holds none of
 /// the required links.
@@ -85,7 +83,7 @@ internal sealed class TestCommand : Command
 
             if (checkRequiredLinks)
             {
-                if (!TryLoadRequiredLinks(requiredLinksFilePath, logger, out RequiredLinks? requiredLinks))
+                if (!RequiredLinks.TryLoad(requiredLinksFilePath, logger, out RequiredLinks? requiredLinks))
                 {
                     return 1;
                 }
@@ -109,7 +107,7 @@ internal sealed class TestCommand : Command
 
                 if (!statuses.TryGetValue(href, out UriStatus status))
                 {
-                    status = await Utils.CheckUri(reference.Href, maxAttempts, logger, cancellationToken);
+                    status = await LinkChecker.CheckUri(reference.Href, maxAttempts, logger, cancellationToken);
                     statuses[href] = status;
                 }
 
@@ -131,37 +129,6 @@ internal sealed class TestCommand : Command
 
             return invalidCount == 0 ? 0 : 1;
         });
-    }
-
-    /// <summary>
-    /// Loads <paramref name="filePath"/>, or the shipped file when it is <c>null</c>. A failure is logged as an error.
-    /// </summary>
-    /// <returns><c>true</c> when the file was loaded.</returns>
-    private static bool TryLoadRequiredLinks(string? filePath, ILogger logger, [NotNullWhen(true)] out RequiredLinks? requiredLinks)
-    {
-        try
-        {
-            if (filePath is null)
-            {
-                requiredLinks = RequiredLinks.LoadDefault();
-            }
-            else
-            {
-                using Stream stream = File.OpenRead(filePath);
-
-                requiredLinks = RequiredLinks.Load(stream);
-            }
-
-            return true;
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
-        {
-            logger.LogError("Error: cannot read the required links file '{FilePath}': {Reason}", filePath ?? RequiredLinks.DefaultFileName, exception.Message);
-
-            requiredLinks = null;
-
-            return false;
-        }
     }
 
     /// <summary>

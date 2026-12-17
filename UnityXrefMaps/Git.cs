@@ -17,48 +17,41 @@ internal static class Git
     /// </exception>
     public static Repository GetSyncRepository(string sourceUrl, string path, string branch, ILogger logger)
     {
-        // Clone this repository to the specified branch if it doesn't exist or is not a valid repository
-        bool clone = !Repository.IsValid(path);
-
-        if (clone)
+        if (!Repository.IsValid(path))
         {
             PrepareCloneDirectory(path, logger);
 
             logger.LogInformation("Cloning {SourceUrl} to {Path}", sourceUrl, path);
 
-            var options = new CloneOptions() { BranchName = branch };
-            Repository.Clone(sourceUrl, path, options);
+            Repository.Clone(sourceUrl, path, new CloneOptions { BranchName = branch });
+
+            return new Repository(path);
         }
 
         var repository = new Repository(path);
 
-        // Otherwise fetch changes and checkout to the specified branch
-        if (!clone)
+        try
         {
-            try
-            {
-                EnsureOriginIs(repository, sourceUrl, path);
-            }
-            catch
-            {
-                repository.Dispose();
-                throw;
-            }
-
-            // An untracked file that cannot be deleted is logged as a warning, as for each tag's reset.
-            repository.HardReset("HEAD", logger);
-
-            logger.LogInformation("Fetching changes from 'origin' in '{Path}'", path);
-
-            Remote remote = repository.Network.Remotes["origin"];
-            // No refspec: the remote's default ones; no options and no reflog message.
-            LibGit2Sharp.Commands.Fetch(repository, remote.Name, [], null, null);
-
-            logger.LogInformation("Checking out '{Path}' to '{Branch}' branch", path, branch);
-
-            string remoteBranch = $"origin/{branch}";
-            LibGit2Sharp.Commands.Checkout(repository, remoteBranch);
+            EnsureOriginIs(repository, sourceUrl, path);
         }
+        catch
+        {
+            repository.Dispose();
+            throw;
+        }
+
+        // An untracked file that cannot be deleted is logged as a warning, as for each tag's reset.
+        repository.HardReset("HEAD", logger);
+
+        logger.LogInformation("Fetching changes from 'origin' in '{Path}'", path);
+
+        Remote remote = repository.Network.Remotes["origin"];
+        // No refspec: the remote's default ones; no options and no reflog message.
+        LibGit2Sharp.Commands.Fetch(repository, remote.Name, [], null, null);
+
+        logger.LogInformation("Checking out '{Path}' to '{Branch}' branch", path, branch);
+
+        LibGit2Sharp.Commands.Checkout(repository, $"origin/{branch}");
 
         return repository;
     }

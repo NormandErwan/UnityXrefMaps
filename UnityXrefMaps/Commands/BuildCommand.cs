@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
 using UnityXrefMaps.DocFX;
+using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps.Commands;
 
@@ -15,7 +16,7 @@ namespace UnityXrefMaps.Commands;
 /// </summary>
 /// <remarks>
 /// Syncs the repository, then for each tag: hard resets the repository to it, runs <c>docfx</c> with the configuration
-/// file, copies the generated <c>xrefmap.yml</c> to the <c>--xrefMapsPath</c> of the tag and fixes its hrefs with
+/// file, then writes the generated <c>xrefmap.yml</c> to the <c>--xrefMapsPath</c> of the tag, its hrefs fixed with
 /// <see cref="XRefHrefFixer"/>. A tag that fails is logged and skipped; the others are still built. The exit code is 0
 /// when every tag succeeded, 1 otherwise, or when the configuration or the end of support file cannot be read.
 /// </remarks>
@@ -39,12 +40,8 @@ internal sealed class BuildCommand : RootCommand
             Description = "The Git repository branch.",
             DefaultValueFactory = _ => Constants.DefaultUnityRepositoryBranch
         };
-        Option<string> repositoryPathOption = new("--repositoryPath")
-        {
-            Description = "The Git repository path to git clone. " +
-                "If the clone has already been made, it will reset so that the clone can be reused.",
-            DefaultValueFactory = _ => Constants.DefaultUnityRepositoryPath
-        };
+        Option<string> repositoryPathOption = CommonOptions.RepositoryPath("The Git repository path to git clone. " +
+            "If the clone has already been made, it will reset so that the clone can be reused.");
         Option<string[]> repositoryTagsOption = new("--repositoryTags")
         {
             Description = "The repository tags to use to generate the xrefmap file. " +
@@ -83,13 +80,8 @@ internal sealed class BuildCommand : RootCommand
                 "Ignored for docs.unity.com, whose hrefs keep every namespace. " +
                 "If not set while --apiUrl is not set either, the namespaces docs.unity3d.com omits are trimmed."
         };
-        Option<string> packageRegexOption = new("--packageRegex")
-        {
-            Description = "The regular expression to check if it is a package.",
-            DefaultValueFactory = _ => Constants.DefaultPackageRegex
-        };
-
-        Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create("Used only when --repositoryTags is not set.");
+        Option<string> packageRegexOption = CommonOptions.PackageRegex("The regular expression to check if it is a package.");
+        Option<string?> endOfSupportFilePathOption = CommonOptions.EndOfSupportFilePath("Used only when --repositoryTags is not set.");
 
         Options.Add(repositoryUrlOption);
         Options.Add(repositoryBranchOption);
@@ -122,10 +114,9 @@ internal sealed class BuildCommand : RootCommand
                 // Without --apiUrl, the build documents the Unity editor.
                 IsPackage: apiUrlOverride is not null && Regex.IsMatch(apiUrlOverride, parseResult.GetRequiredValue(packageRegexOption)));
 
-            XrefMapService xrefMapService = new(loggerFactory.CreateLogger<XrefMapService>());
-            ILogger logger = loggerFactory.CreateLogger<BuildCommand>();
+            Builder builder = new(settings, new XrefMapService(loggerFactory.CreateLogger<XrefMapService>()), loggerFactory.CreateLogger<BuildCommand>());
 
-            return await Build(settings, xrefMapService, logger, cancellationToken);
+            return await builder.Run(cancellationToken);
         });
     }
 
@@ -162,201 +153,202 @@ internal sealed class BuildCommand : RootCommand
         public string DocFxArguments => string.IsNullOrEmpty(DocFxAdditionalArguments)
             ? DocFxFilePath
             : DocFxFilePath + ' ' + DocFxAdditionalArguments;
+
+        /// <summary>
+        /// Returns the API URL of <paramref name="shortVersion"/>, formatted with it, and the namespaces to trim from
+        /// its hrefs: <c>--apiUrl</c> and <c>--trimNamespaces</c> when given, otherwise the defaults of
+        /// <see cref="UnityApiUrl.GetDefault"/>.
+        /// </summary>
+        public (string ApiUrl, string[] TrimNamespaces) ResolveApiUrl(string shortVersion)
+        {
+            (string defaultApiUrl, string[] defaultTrimNamespaces) = UnityApiUrl.GetDefault(shortVersion);
+
+            string apiUrl = string.Format(CultureInfo.InvariantCulture, ApiUrlOverride ?? defaultApiUrl, shortVersion);
+            string[] trimNamespaces = TrimNamespacesOverride ?? (ApiUrlOverride is null ? defaultTrimNamespaces : []);
+
+            return (apiUrl, trimNamespaces);
+        }
     }
 
     /// <summary>
-    /// Syncs the repository and builds the xref map of each tag.
+    /// Runs one build: syncs the repository, then builds the xref map of each tag.
     /// </summary>
-    /// <returns>0 when every tag succeeded, 1 otherwise.</returns>
-    private static async Task<int> Build(BuildSettings settings, XrefMapService xrefMapService, ILogger logger, CancellationToken cancellationToken)
+    private sealed class Builder(BuildSettings settings, XrefMapService xrefMapService, ILogger logger)
     {
-        string? generatedXrefMapPath = await GetGeneratedXrefMapPath(settings.DocFxFilePath, logger, cancellationToken);
-
-        if (generatedXrefMapPath is null)
+        /// <summary>
+        /// Syncs the repository and builds the xref map of each tag.
+        /// </summary>
+        /// <returns>0 when every tag succeeded, 1 otherwise.</returns>
+        public async Task<int> Run(CancellationToken cancellationToken)
         {
-            return 1;
-        }
+            string? generatedXrefMapPath = await GetGeneratedXrefMapPath(settings.DocFxFilePath, cancellationToken);
 
-        // Read before the sync, so that an invalid file fails the build before a long clone.
-        EndOfSupport? endOfSupport = null;
-
-        if ((settings.RepositoryTags == null || settings.RepositoryTags.Length == 0)
-            && !EndOfSupportOption.TryLoad(settings.EndOfSupportFilePath, logger, out endOfSupport))
-        {
-            return 1;
-        }
-
-        logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(settings.RepositoryPath));
-
-        using Repository repository = Git.GetSyncRepository(settings.RepositoryUrl, settings.RepositoryPath, settings.RepositoryBranch, logger);
-
-        // endOfSupport is loaded only when no tag is given.
-        string[] tagsToBuild = endOfSupport is null
-            ? settings.RepositoryTags ?? []
-            : GetSupportedTags(repository, endOfSupport, settings.ApiUrlOverride ?? Constants.DefaultUnityApiUrl, settings.IsPackage, logger);
-
-        bool result = true;
-
-        foreach (string repositoryTag in tagsToBuild)
-        {
-            if (!await BuildTag(settings, repository, repositoryTag, generatedXrefMapPath, xrefMapService, logger, cancellationToken))
+            if (generatedXrefMapPath is null)
             {
-                result = false;
+                return 1;
             }
-        }
 
-        return result ? 0 : 1;
-    }
+            // Read before the sync, so that an invalid file fails the build before a long clone.
+            EndOfSupport? endOfSupport = null;
 
-    /// <summary>
-    /// Reads where DocFX writes the xref map, from the <c>build.dest</c> of its configuration file.
-    /// </summary>
-    /// <returns>The path of the generated xref map, or <c>null</c>, logged, when the file has no <c>build.dest</c>.</returns>
-    private static async Task<string?> GetGeneratedXrefMapPath(string docFxFilePath, ILogger logger, CancellationToken cancellationToken)
-    {
-        DocFxConfiguration? docFxConfiguration;
-
-        using (Stream docFxStream = File.OpenRead(docFxFilePath))
-        {
-            docFxConfiguration = await JsonSerializer.DeserializeAsync(docFxStream, DocFxJsonSerializerContext.Default.DocFxConfiguration, cancellationToken: cancellationToken);
-        }
-
-        if (docFxConfiguration?.Build?.Destination is not string docFxDestination)
-        {
-            logger.LogError("Error: '{DocFxFilePath}' has no build.dest, the folder where DocFX writes the xref map", docFxFilePath);
-
-            return null;
-        }
-
-        // Null only for a root path, which File.OpenRead above rejects.
-        string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath) ?? string.Empty;
-
-        return Path.Combine(docFxFileDirectoryPath, docFxDestination, Constants.DefaultXrefMapFileName);
-    }
-
-    /// <summary>
-    /// Resets the repository to a tag and runs DocFX on it, then exports its xref map.
-    /// </summary>
-    /// <returns>Whether the xref map of the tag was exported; a failure is logged.</returns>
-    private static async Task<bool> BuildTag(BuildSettings settings, Repository repository, string repositoryTag, string generatedXrefMapPath,
-        XrefMapService xrefMapService, ILogger logger, CancellationToken cancellationToken)
-    {
-        if (!RepositoryExtensions.TryGetShortVersion(repositoryTag, out string shortVersion))
-        {
-            logger.LogError("Skipping '{RepositoryTag}': it does not contain a major.minor.patch version", repositoryTag);
-
-            return false;
-        }
-
-        logger.LogInformation("Generating Unity '{ShortVersion}' xref map", shortVersion);
-
-        repository.HardReset(repositoryTag, logger);
-
-        logger.LogInformation("Running DocFX on '{RepositoryTag}'", repositoryTag);
-
-        int exitCode = await RunDocFx(settings.DocFxArguments, logger, cancellationToken);
-
-        if (exitCode != 0)
-        {
-            logger.LogError("DocFX exited with code {ExitCode} for Unity '{RepositoryTag}'", exitCode, repositoryTag);
-
-            return false;
-        }
-
-        return await ExportXrefMap(settings, repositoryTag, shortVersion, generatedXrefMapPath, xrefMapService, logger, cancellationToken);
-    }
-
-    /// <summary>
-    /// Runs <c>docfx</c>, its output logged as information and its errors as errors.
-    /// </summary>
-    /// <returns>The exit code of <c>docfx</c>.</returns>
-    private static Task<int> RunDocFx(string docFxArguments, ILogger logger, CancellationToken cancellationToken) =>
-        Utils.RunCommand(
-            "docfx", docFxArguments,
-            value =>
+            if ((settings.RepositoryTags == null || settings.RepositoryTags.Length == 0)
+                && !EndOfSupport.TryLoad(settings.EndOfSupportFilePath, logger, out endOfSupport))
             {
-                if (!string.IsNullOrEmpty(value))
-                {
-                    logger.LogInformation("{Message}", value);
-                }
-            },
-            value =>
-            {
-                if (!string.IsNullOrEmpty(value))
-                {
-                    logger.LogError("{Message}", value);
-                }
-            },
-            logger,
-            cancellationToken);
-
-    /// <summary>
-    /// Copies the xref map DocFX generated for a tag to its <c>--xrefMapsPath</c>, with its hrefs fixed.
-    /// </summary>
-    /// <returns>Whether the xref map was exported; a failure is logged.</returns>
-    private static async Task<bool> ExportXrefMap(BuildSettings settings, string repositoryTag, string shortVersion, string generatedXrefMapPath,
-        XrefMapService xrefMapService, ILogger logger, CancellationToken cancellationToken)
-    {
-        if (!File.Exists(generatedXrefMapPath))
-        {
-            logger.LogError("Error: '{XrefMapFilePath}' for Unity '{RepositoryTag}' not generated", generatedXrefMapPath, repositoryTag);
-
-            return false;
-        }
-
-        string xrefMapPath = string.Format(CultureInfo.InvariantCulture, settings.XrefMapsPath, repositoryTag); // ./<version>/xrefmap.yml
-
-        logger.LogInformation("Fixing hrefs in '{XrefMapFilePath}'", Path.GetFullPath(xrefMapPath));
-
-        XrefMap xrefMap;
-
-        // Loaded before the copy: a map without references must not reach the published folder.
-        try
-        {
-            xrefMap = await xrefMapService.Load(generatedXrefMapPath, cancellationToken);
-        }
-        catch (InvalidDataException e)
-        {
-            logger.LogError("Error: {Reason} (Unity '{RepositoryTag}')", e.Message, repositoryTag);
-
-            return false;
-        }
-
-        await Utils.CopyFile(generatedXrefMapPath, xrefMapPath, cancellationToken);
-
-        (string defaultApiUrl, string[] defaultTrimNamespaces) = UnityApiUrl.GetDefault(shortVersion);
-        string apiUrl = settings.ApiUrlOverride ?? defaultApiUrl;
-        string[] trimNamespaces = settings.TrimNamespacesOverride ?? (settings.ApiUrlOverride is null ? defaultTrimNamespaces : []);
-
-        xrefMap.References = [.. xrefMapService.Process(string.Format(CultureInfo.InvariantCulture, apiUrl, shortVersion), xrefMap.References, trimNamespaces, settings.IsPackage)];
-
-        await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
-
-        return true;
-    }
-
-    /// <summary>
-    /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="repository"/> that is still
-    /// supported, and logs the skipped versions.
-    /// </summary>
-    /// <returns>The tags, e.g. <c>6000.0.1f1</c>, newest version first; compared with today's date, in UTC.</returns>
-    private static string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport, string apiUrl, bool isPackage, ILogger logger)
-    {
-        DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
-        List<string> supportedTags = [];
-
-        foreach (UnityVersion version in repository.GetLatestVersions())
-        {
-            if (endOfSupport.IsSupported(version, apiUrl, isPackage, today))
-            {
-                supportedTags.Add(version.Raw);
+                return 1;
             }
-            else
+
+            logger.LogInformation("Sync the Unity repository in '{RepositoryPath}'", Path.GetFullPath(settings.RepositoryPath));
+
+            using Repository repository = Git.GetSyncRepository(settings.RepositoryUrl, settings.RepositoryPath, settings.RepositoryBranch, logger);
+
+            // endOfSupport is loaded only when no tag is given.
+            string[] tagsToBuild = endOfSupport is null
+                ? settings.RepositoryTags ?? []
+                : GetSupportedTags(repository, endOfSupport);
+
+            bool result = true;
+
+            foreach (string repositoryTag in tagsToBuild)
+            {
+                if (!await BuildTag(repository, repositoryTag, generatedXrefMapPath, cancellationToken))
+                {
+                    result = false;
+                }
+            }
+
+            return result ? 0 : 1;
+        }
+
+        /// <summary>
+        /// Reads where DocFX writes the xref map, from the <c>build.dest</c> of its configuration file.
+        /// </summary>
+        /// <returns>The path of the generated xref map, or <c>null</c>, logged, when the file has no <c>build.dest</c>.</returns>
+        private async Task<string?> GetGeneratedXrefMapPath(string docFxFilePath, CancellationToken cancellationToken)
+        {
+            DocFxConfiguration? docFxConfiguration;
+
+            using (Stream docFxStream = File.OpenRead(docFxFilePath))
+            {
+                docFxConfiguration = await JsonSerializer.DeserializeAsync(docFxStream, DocFxJsonSerializerContext.Default.DocFxConfiguration, cancellationToken: cancellationToken);
+            }
+
+            if (docFxConfiguration?.Build?.Destination is not string docFxDestination)
+            {
+                logger.LogError("Error: '{DocFxFilePath}' has no build.dest, the folder where DocFX writes the xref map", docFxFilePath);
+
+                return null;
+            }
+
+            // Null only for a root path, which File.OpenRead above rejects.
+            string docFxFileDirectoryPath = Path.GetDirectoryName(docFxFilePath) ?? string.Empty;
+
+            return Path.Combine(docFxFileDirectoryPath, docFxDestination, Constants.DefaultXrefMapFileName);
+        }
+
+        /// <summary>
+        /// Resets the repository to a tag and runs DocFX on it, then exports its xref map.
+        /// </summary>
+        /// <returns>Whether the xref map of the tag was exported; a failure is logged.</returns>
+        private async Task<bool> BuildTag(Repository repository, string repositoryTag, string generatedXrefMapPath, CancellationToken cancellationToken)
+        {
+            if (!RepositoryExtensions.TryGetShortVersion(repositoryTag, out string shortVersion))
+            {
+                logger.LogError("Skipping '{RepositoryTag}': it does not contain a major.minor.patch version", repositoryTag);
+
+                return false;
+            }
+
+            logger.LogInformation("Generating Unity '{ShortVersion}' xref map", shortVersion);
+
+            repository.HardReset(repositoryTag, logger);
+
+            logger.LogInformation("Running DocFX on '{RepositoryTag}'", repositoryTag);
+
+            int exitCode = await RunDocFx(cancellationToken);
+
+            if (exitCode != 0)
+            {
+                logger.LogError("DocFX exited with code {ExitCode} for Unity '{RepositoryTag}'", exitCode, repositoryTag);
+
+                return false;
+            }
+
+            return await ExportXrefMap(repositoryTag, shortVersion, generatedXrefMapPath, cancellationToken);
+        }
+
+        /// <summary>
+        /// Runs <c>docfx</c>, its output logged as information and its errors as errors.
+        /// </summary>
+        /// <returns>The exit code of <c>docfx</c>.</returns>
+        private Task<int> RunDocFx(CancellationToken cancellationToken) =>
+            ProcessRunner.Run("docfx", settings.DocFxArguments, LogLines(LogLevel.Information), LogLines(LogLevel.Error), logger, cancellationToken);
+
+        /// <summary>
+        /// Returns a callback that logs each non-empty line of a process output at <paramref name="level"/>.
+        /// </summary>
+        private Action<string?> LogLines(LogLevel level) => line =>
+        {
+            if (!string.IsNullOrEmpty(line))
+            {
+                logger.Log(level, "{Message}", line);
+            }
+        };
+
+        /// <summary>
+        /// Writes the xref map DocFX generated for a tag to its <c>--xrefMapsPath</c>, with its hrefs fixed.
+        /// </summary>
+        /// <returns>Whether the xref map was exported; a failure is logged.</returns>
+        private async Task<bool> ExportXrefMap(string repositoryTag, string shortVersion, string generatedXrefMapPath, CancellationToken cancellationToken)
+        {
+            if (!File.Exists(generatedXrefMapPath))
+            {
+                logger.LogError("Error: '{XrefMapFilePath}' for Unity '{RepositoryTag}' not generated", generatedXrefMapPath, repositoryTag);
+
+                return false;
+            }
+
+            string xrefMapPath = string.Format(CultureInfo.InvariantCulture, settings.XrefMapsPath, repositoryTag); // ./<version>/xrefmap.yml
+
+            logger.LogInformation("Fixing hrefs in '{XrefMapFilePath}'", Path.GetFullPath(xrefMapPath));
+
+            XrefMap xrefMap;
+
+            // A map without references must not reach the published folder.
+            try
+            {
+                xrefMap = await xrefMapService.Load(generatedXrefMapPath, cancellationToken);
+            }
+            catch (InvalidDataException e)
+            {
+                logger.LogError("Error: {Reason} (Unity '{RepositoryTag}')", e.Message, repositoryTag);
+
+                return false;
+            }
+
+            (string apiUrl, string[] trimNamespaces) = settings.ResolveApiUrl(shortVersion);
+
+            xrefMap.References = xrefMapService.Process(apiUrl, xrefMap.References, trimNamespaces, settings.IsPackage);
+
+            await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
+
+            return true;
+        }
+
+        /// <summary>
+        /// Returns the newest tag of each <c>major.minor</c> version of <paramref name="repository"/> that is still
+        /// supported, newest version first, and logs the skipped versions.
+        /// </summary>
+        private string[] GetSupportedTags(Repository repository, EndOfSupport endOfSupport)
+        {
+            (List<UnityVersion> supported, List<UnityVersion> skipped) = endOfSupport.SplitBySupport(
+                repository.GetLatestVersions(), settings.ApiUrlOverride ?? Constants.DefaultUnityApiUrl, settings.IsPackage);
+
+            foreach (UnityVersion version in skipped)
             {
                 logger.LogInformation("Skipping '{ShortVersion}': past its end of support date", version.ShortVersion);
             }
-        }
 
-        return [.. supportedTags];
+            return [.. supported.Select(version => version.Raw)];
+        }
     }
 }

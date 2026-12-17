@@ -20,7 +20,7 @@ public class RunCommandTests
 
         try
         {
-            Task<int> run = Utils.RunCommand(
+            Task<int> run = ProcessRunner.Run(
                 "/bin/sh",
                 $"-c \"sleep 30 & echo $! > {pidFilePath}; wait\"",
                 _ => { },
@@ -70,7 +70,7 @@ public class RunCommandTests
 
         try
         {
-            Utils.KillProcessTree(process, logger, _ => throw killException, TimeSpan.FromSeconds(10));
+            ProcessRunner.KillProcessTree(process, logger, _ => throw killException, TimeSpan.FromSeconds(10));
 
             FakeLogRecord record = Assert.Single(logger.Collector.GetSnapshot());
             Assert.Equal(LogLevel.Warning, record.Level);
@@ -96,7 +96,7 @@ public class RunCommandTests
         try
         {
             // A kill that does nothing: the process outlives the wait.
-            Utils.KillProcessTree(process, logger, _ => { }, TimeSpan.FromMilliseconds(100));
+            ProcessRunner.KillProcessTree(process, logger, _ => { }, TimeSpan.FromMilliseconds(100));
 
             FakeLogRecord record = Assert.Single(logger.Collector.GetSnapshot());
             Assert.Equal(LogLevel.Warning, record.Level);

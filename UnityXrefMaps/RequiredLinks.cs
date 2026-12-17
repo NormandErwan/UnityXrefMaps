@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.Logging;
 
 namespace UnityXrefMaps;
 
@@ -20,16 +22,10 @@ internal sealed class RequiredLinks
     public required IReadOnlyList<RequiredLink> Links { get; init; }
 
     /// <summary>
-    /// Loads the file shipped in the tool.
+    /// Loads <paramref name="filePath"/>, or the shipped file when it is <c>null</c>: see <see cref="ShippedFile.TryLoad"/>.
     /// </summary>
-    /// <exception cref="InvalidOperationException">The tool has no embedded <see cref="DefaultFileName"/>.</exception>
-    public static RequiredLinks LoadDefault()
-    {
-        using Stream stream = typeof(RequiredLinks).Assembly.GetManifestResourceStream(DefaultFileName)
-            ?? throw new InvalidOperationException($"The tool has no embedded '{DefaultFileName}'");
-
-        return Load(stream);
-    }
+    public static bool TryLoad(string? filePath, ILogger logger, [NotNullWhen(true)] out RequiredLinks? requiredLinks) =>
+        ShippedFile.TryLoad(filePath, DefaultFileName, "required links", Load, logger, out requiredLinks);
 
     /// <summary>
     /// Loads a file in the format of <see cref="DefaultFileName"/>: an array of objects, each with a <c>uid</c> and the
