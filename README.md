@@ -1,4 +1,4 @@
-# Unity API references for DocFX [![Build Status](https://img.shields.io/github/actions/workflow/status/NormandErwan/UnityXrefMaps/ci.yml?branch=main)](https://github.com/NormandErwan/UnityXrefMaps/actions/workflows/ci.yml) [![NuGet Package](https://img.shields.io/nuget/v/UnityXrefMaps)](https://www.nuget.org/packages/UnityXrefMaps)
+# Unity API references for DocFX [![Build Status](https://img.shields.io/github/actions/workflow/status/NormandErwan/UnityXrefMaps/tests.yml?branch=main)](https://github.com/NormandErwan/UnityXrefMaps/actions/workflows/tests.yml) [![NuGet Package](https://img.shields.io/nuget/v/UnityXrefMaps)](https://www.nuget.org/packages/UnityXrefMaps)
 
 > Automatically add clickable links to the Unity API on a DocFX documentation
 

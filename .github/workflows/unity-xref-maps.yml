@@ -8,9 +8,14 @@ on:
         description: Build every major.minor version, including those past their end of support date
         type: boolean
         default: false
+  # Only a change to the tool or to this workflow changes the maps.
   push:
     branches:
       - main
+    paths:
+      - UnityXrefMaps/**
+      - Directory.Packages.props
+      - .github/workflows/unity-xref-maps.yml
   schedule:
     - cron: '0 5 * * 0' # At 05:00 on Sunday
 
@@ -41,6 +46,14 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --output ${{ runner.temp }}/UnityXrefMaps
         working-directory: UnityXrefMaps
+
+      # Built once: each version of the matrix runs this build.
+      - name: Upload the tool
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tool
+          path: ${{ runner.temp }}/UnityXrefMaps
+          retention-days: 1
 
       # The tool picks the tags, so that this matrix and a build without --repositoryTags agree.
       - name: Get Unity repository versions
@@ -90,13 +103,11 @@ jobs:
       - name: Install DocFX
         run: dotnet tool install --global docfx
 
-      - name: Restore
-        run: dotnet restore
-        working-directory: UnityXrefMaps
-
-      - name: Build
-        run: dotnet build --no-restore --configuration Release --output ${{ runner.temp }}/UnityXrefMaps
-        working-directory: UnityXrefMaps
+      - name: Download the tool
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: tool
+          path: ${{ runner.temp }}/UnityXrefMaps
 
       - name: Generate Xref map
         shell: pwsh
