@@ -36,11 +36,11 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     /// documents the URL layouts. The references are modified in place.
     /// </summary>
     /// <returns>
-    /// The references whose href was fixed. A reference with an <c>Overload:</c> comment id (see
+    /// The references whose href was fixed, in their order. A reference with an <c>Overload:</c> comment id (see
     /// <see cref="XrefMapReference.IsOverload"/>) is left out, and so is one without a <c>&lt;type&gt;:&lt;uid&gt;</c>
     /// comment id, logged as a warning.
     /// </returns>
-    public IEnumerable<XrefMapReference> Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
+    public XrefMapReference[] Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
     {
         List<XrefMapReference> fixedReferences = [];
 
@@ -74,15 +74,23 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
             fixedReferences.Add(reference);
         }
 
-        return fixedReferences;
+        return [.. fixedReferences];
     }
 
     /// <summary>
     /// Saves a <see cref="XrefMap"/> to a YAML file, starting with the <c>### YamlMime:XRefMap</c> header DocFX
-    /// expects. An existing file is overwritten; its folder must exist.
+    /// expects. An existing file is overwritten; missing folders are created.
     /// </summary>
     public async Task Save(string filePath, XrefMap xrefMap, CancellationToken cancellationToken = default)
     {
+        // Empty for a file name alone: the file goes in the current directory.
+        string? directoryPath = Path.GetDirectoryName(filePath);
+
+        if (!string.IsNullOrEmpty(directoryPath))
+        {
+            Directory.CreateDirectory(directoryPath);
+        }
+
         string xrefMapText = "### YamlMime:XRefMap\n" + _serializer.Serialize(xrefMap);
 
         await File.WriteAllTextAsync(filePath, xrefMapText, cancellationToken);

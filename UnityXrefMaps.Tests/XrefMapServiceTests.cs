@@ -59,6 +59,24 @@ references:
         }
     }
 
+    [Fact]
+    public async Task Save_PathInMissingFolders_CreatesThem()
+    {
+        string tempDirectoryPath = TestRepository.NewTempPath();
+        string filePath = Path.Combine(tempDirectoryPath, "6000.0", "xrefmap.yml");
+
+        try
+        {
+            await new XrefMapService(NullLogger<XrefMapService>.Instance).Save(filePath, new XrefMap(), TestContext.Current.CancellationToken);
+
+            Assert.True(File.Exists(filePath));
+        }
+        finally
+        {
+            TestRepository.Delete(tempDirectoryPath);
+        }
+    }
+
     [Theory]
     [InlineData("http://127.0.0.1:5000/")]
     [InlineData("Clock.12:30")]
@@ -162,6 +180,41 @@ references:
         finally
         {
             File.Delete(filePath);
+        }
+    }
+}
+
+/// <summary>
+/// Changes the current directory, so it must not run alongside the tests that resolve relative paths.
+/// </summary>
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class CurrentDirectoryChanging;
+
+[Collection(typeof(CurrentDirectoryChanging))]
+public class XrefMapServiceCurrentDirectoryTests
+{
+    [Fact]
+    public async Task Save_PathWithoutDirectory_WritesIntoCurrentDirectory()
+    {
+        // `--xrefMapsPath xrefmap.yml` gives a destination without a directory: Path.GetDirectoryName returns "".
+        string currentDirectoryPath = Environment.CurrentDirectory;
+        string tempDirectoryPath = TestRepository.NewTempPath();
+        string destPath = Guid.NewGuid() + ".yml";
+
+        try
+        {
+            // A temp current directory, so the save leaves no file in the working directory of the test run.
+            Directory.CreateDirectory(tempDirectoryPath);
+            Environment.CurrentDirectory = tempDirectoryPath;
+
+            await new XrefMapService(NullLogger<XrefMapService>.Instance).Save(destPath, new XrefMap(), TestContext.Current.CancellationToken);
+
+            Assert.True(File.Exists(Path.Combine(tempDirectoryPath, destPath)));
+        }
+        finally
+        {
+            Environment.CurrentDirectory = currentDirectoryPath;
+            TestRepository.Delete(tempDirectoryPath);
         }
     }
 }

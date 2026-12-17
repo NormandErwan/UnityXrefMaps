@@ -1,6 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.Logging;
 
 namespace UnityXrefMaps;
 
@@ -36,11 +38,16 @@ internal sealed partial class EndOfSupport
     /// <exception cref="InvalidOperationException">The tool has no embedded <see cref="DefaultFileName"/>.</exception>
     public static EndOfSupport LoadDefault()
     {
-        using Stream stream = typeof(EndOfSupport).Assembly.GetManifestResourceStream(DefaultFileName)
-            ?? throw new InvalidOperationException($"The tool has no embedded '{DefaultFileName}'");
+        using Stream stream = ShippedFile.Open(DefaultFileName);
 
         return Load(stream);
     }
+
+    /// <summary>
+    /// Loads <paramref name="filePath"/>, or the shipped file when it is <c>null</c>: see <see cref="ShippedFile.TryLoad"/>.
+    /// </summary>
+    public static bool TryLoad(string? filePath, ILogger logger, [NotNullWhen(true)] out EndOfSupport? endOfSupport) =>
+        ShippedFile.TryLoad(filePath, DefaultFileName, "end of support", Load, logger, out endOfSupport);
 
     /// <summary>
     /// Loads a file in the format of <see cref="DefaultFileName"/>: an <c>editor</c> object and a <c>packages</c>
@@ -76,6 +83,30 @@ internal sealed partial class EndOfSupport
         Dictionary<string, DateOnly>? dates = GetDates(apiUrl, isPackage);
 
         return dates is null || !dates.TryGetValue(version.ShortVersion, out DateOnly endOfSupport) || today < endOfSupport;
+    }
+
+    /// <summary>
+    /// Splits <paramref name="versions"/> by <see cref="IsSupported"/> on today's date, in UTC, keeping their order.
+    /// </summary>
+    public (List<UnityVersion> Supported, List<UnityVersion> Skipped) SplitBySupport(IEnumerable<UnityVersion> versions, string apiUrl, bool isPackage)
+    {
+        DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
+        List<UnityVersion> supported = [];
+        List<UnityVersion> skipped = [];
+
+        foreach (UnityVersion version in versions)
+        {
+            if (IsSupported(version, apiUrl, isPackage, today))
+            {
+                supported.Add(version);
+            }
+            else
+            {
+                skipped.Add(version);
+            }
+        }
+
+        return (supported, skipped);
     }
 
     /// <summary>

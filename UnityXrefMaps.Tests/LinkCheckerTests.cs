@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging.Testing;
 
 namespace UnityXrefMaps.Tests;
 
-public class UtilsTests
+public class LinkCheckerTests
 {
     private const int RateLimitedRequestCount = 2;
 
@@ -25,7 +25,7 @@ public class UtilsTests
             }
         });
 
-        UriStatus status = await Utils.CheckUri(
+        UriStatus status = await LinkChecker.CheckUri(
             server.Url,
             maxAttempts,
             NullLogger.Instance,
@@ -55,7 +55,7 @@ public class UtilsTests
 
         var logger = new FakeLogger();
 
-        UriStatus status = await Utils.CheckUri(server.Url, 1, logger, TestContext.Current.CancellationToken);
+        UriStatus status = await LinkChecker.CheckUri(server.Url, 1, logger, TestContext.Current.CancellationToken);
 
         Assert.Equal(Enum.Parse<UriStatus>(expected), status);
         Assert.Equal(1, server.RequestCount);
@@ -77,7 +77,7 @@ public class UtilsTests
     [InlineData("http://[bad")]
     public async Task CheckUri_InvalidUri_ReturnsInvalid(string? uri)
     {
-        UriStatus status = await Utils.CheckUri(
+        UriStatus status = await LinkChecker.CheckUri(
             uri,
             1,
             NullLogger.Instance,
@@ -91,7 +91,7 @@ public class UtilsTests
     {
         using var httpClient = new HttpClient(new HangingHandler()) { Timeout = TimeSpan.FromMilliseconds(100) };
 
-        UriStatus status = await Utils.CheckUri(
+        UriStatus status = await LinkChecker.CheckUri(
             "http://127.0.0.1/",
             1,
             NullLogger.Instance,
@@ -108,7 +108,7 @@ public class UtilsTests
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
         cts.CancelAfter(TimeSpan.FromMilliseconds(100));
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Utils.CheckUri(
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => LinkChecker.CheckUri(
             "http://127.0.0.1/",
             1,
             NullLogger.Instance,
@@ -126,45 +126,6 @@ public class UtilsTests
             await Task.Delay(Timeout.Infinite, cancellationToken);
 
             throw new InvalidOperationException();
-        }
-    }
-}
-
-/// <summary>
-/// Changes the current directory, so it must not run alongside the tests that resolve relative paths.
-/// </summary>
-[CollectionDefinition(DisableParallelization = true)]
-public sealed class CurrentDirectoryChanging;
-
-[Collection(typeof(CurrentDirectoryChanging))]
-public class UtilsCurrentDirectoryTests
-{
-    [Fact]
-    public async Task CopyFile_DestinationWithoutDirectory_CopiesIntoCurrentDirectory()
-    {
-        // `--xrefMapsPath xrefmap.yml` gives a destination without a directory: Path.GetDirectoryName returns "".
-        string currentDirectoryPath = Environment.CurrentDirectory;
-        string tempDirectoryPath = TestRepository.NewTempPath();
-        string sourcePath = Path.GetTempFileName();
-        string destPath = Guid.NewGuid() + ".yml";
-
-        try
-        {
-            // A temp current directory, so the copy leaves no file in the working directory of the test run.
-            Directory.CreateDirectory(tempDirectoryPath);
-            Environment.CurrentDirectory = tempDirectoryPath;
-
-            await File.WriteAllTextAsync(sourcePath, "content", TestContext.Current.CancellationToken);
-
-            await Utils.CopyFile(sourcePath, destPath, TestContext.Current.CancellationToken);
-
-            Assert.Equal("content", await File.ReadAllTextAsync(Path.Combine(tempDirectoryPath, destPath), TestContext.Current.CancellationToken));
-        }
-        finally
-        {
-            Environment.CurrentDirectory = currentDirectoryPath;
-            File.Delete(sourcePath);
-            TestRepository.Delete(tempDirectoryPath);
         }
     }
 }

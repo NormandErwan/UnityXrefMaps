@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 namespace UnityXrefMaps;
 
 /// <summary>
-/// The result of <see cref="Utils.CheckUri(string?, int, ILogger, CancellationToken)"/>.
+/// The result of <see cref="LinkChecker.CheckUri(string?, int, ILogger, CancellationToken)"/>.
 /// </summary>
 internal enum UriStatus
 {
