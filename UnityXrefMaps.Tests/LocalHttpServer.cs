@@ -13,6 +13,7 @@ internal sealed class LocalHttpServer : IAsyncDisposable
     private readonly Action<HttpListenerResponse, int>? _handleRequest;
     private readonly Task _serverLoop;
     private int _requestCount;
+    private int _isDisposed;
 
     /// <param name="handleRequest">
     /// Sets the response of each request, given its 1-based number, before the server closes it; a 200 when null.
@@ -34,6 +35,11 @@ internal sealed class LocalHttpServer : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        if (Interlocked.Exchange(ref _isDisposed, 1) == 1)
+        {
+            return;
+        }
+
         // A single Close(): Dispose() after Stop() binds the port freed by Stop() again, to unregister the prefixes
         // a second time, and throws when a parallel test holds that port (#85).
         _listener.Close();
@@ -41,8 +47,15 @@ internal sealed class LocalHttpServer : IAsyncDisposable
         // Close() fails the request waits pending when it runs, and marks the listener closed only once it returns: a
         // wait the loop starts in between is never completed, so the loop stops waiting for it on its own.
         await _disposed.CancelAsync();
-        await _serverLoop;
-        _disposed.Dispose();
+
+        try
+        {
+            await _serverLoop;
+        }
+        finally
+        {
+            _disposed.Dispose();
+        }
     }
 
     private async Task RunAsync()
