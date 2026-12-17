@@ -209131,6 +209131,16 @@ references:
   fullName.vb: Unity.U2D.Physics.CapsuleGeometry.ToPolygons(Unity.U2D.Physics.PhysicsTransform, Single, Unity.Collections.Allocator)
   nameWithType: CapsuleGeometry.ToPolygons(PhysicsTransform, float, Allocator)
   nameWithType.vb: CapsuleGeometry.ToPolygons(PhysicsTransform, Single, Allocator)
+- uid: Unity.U2D.Physics.CapsuleGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/capsulegeometry/tostring
+  commentId: M:Unity.U2D.Physics.CapsuleGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.CapsuleGeometry.ToString()
+  fullName.vb: 
+  nameWithType: CapsuleGeometry.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.CapsuleGeometry.Transform(System.Span{Unity.U2D.Physics.CapsuleGeometry},Unity.U2D.Physics.PhysicsTransform)
   name: Transform(Span<CapsuleGeometry>, PhysicsTransform)
   name.vb: Transform(Span(Of CapsuleGeometry), PhysicsTransform)
@@ -209311,6 +209321,16 @@ references:
   fullName.vb: 
   nameWithType: ChainGeometry.ClosestPoint(Vector2)
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.ChainGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/chaingeometry/tostring
+  commentId: M:Unity.U2D.Physics.ChainGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.ChainGeometry.ToString()
+  fullName.vb: 
+  nameWithType: ChainGeometry.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.ChainGeometry.isValid
   name: isValid
   name.vb: 
@@ -209480,6 +209500,16 @@ references:
   fullName: Unity.U2D.Physics.ChainSegmentGeometry.InverseTransform(UnityEngine.Matrix4x4)
   fullName.vb: 
   nameWithType: ChainSegmentGeometry.InverseTransform(Matrix4x4)
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.ChainSegmentGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/chainsegmentgeometry/tostring
+  commentId: M:Unity.U2D.Physics.ChainSegmentGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.ChainSegmentGeometry.ToString()
+  fullName.vb: 
+  nameWithType: ChainSegmentGeometry.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.ChainSegmentGeometry.Transform(System.Span{Unity.U2D.Physics.ChainSegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
   name: Transform(Span<ChainSegmentGeometry>, PhysicsTransform)
@@ -209821,6 +209851,16 @@ references:
   fullName.vb: Unity.U2D.Physics.CircleGeometry.ToPolygons(Unity.U2D.Physics.PhysicsTransform, Single, Unity.Collections.Allocator)
   nameWithType: CircleGeometry.ToPolygons(PhysicsTransform, float, Allocator)
   nameWithType.vb: CircleGeometry.ToPolygons(PhysicsTransform, Single, Allocator)
+- uid: Unity.U2D.Physics.CircleGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/circlegeometry/tostring
+  commentId: M:Unity.U2D.Physics.CircleGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.CircleGeometry.ToString()
+  fullName.vb: 
+  nameWithType: CircleGeometry.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.CircleGeometry.Transform(System.Span{Unity.U2D.Physics.CircleGeometry},Unity.U2D.Physics.PhysicsTransform)
   name: Transform(Span<CircleGeometry>, PhysicsTransform)
   name.vb: Transform(Span(Of CircleGeometry), PhysicsTransform)
@@ -210751,6 +210791,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBody.BatchForce.ApplyTorque(Single, Boolean)
   nameWithType: PhysicsBody.BatchForce.ApplyTorque(float, bool)
   nameWithType.vb: PhysicsBody.BatchForce.ApplyTorque(Single, Boolean)
+- uid: Unity.U2D.Physics.PhysicsBody.BatchForce.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/batchforce/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.BatchForce.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.BatchForce.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.BatchForce.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.BatchForce.physicsBody
   name: physicsBody
   name.vb: 
@@ -210811,6 +210861,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBody.BatchImpulse.ApplyLinearImpulseToCenter(UnityEngine.Vector2, Boolean)
   nameWithType: PhysicsBody.BatchImpulse.ApplyLinearImpulseToCenter(Vector2, bool)
   nameWithType.vb: PhysicsBody.BatchImpulse.ApplyLinearImpulseToCenter(Vector2, Boolean)
+- uid: Unity.U2D.Physics.PhysicsBody.BatchImpulse.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/batchimpulse/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.BatchImpulse.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.BatchImpulse.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.BatchImpulse.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.BatchImpulse.physicsBody
   name: physicsBody
   name.vb: 
@@ -210841,6 +210901,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBody.BatchTransform.New(Unity.U2D.Physics.PhysicsBody)
   nameWithType: PhysicsBody.BatchTransform.BatchTransform(PhysicsBody)
   nameWithType.vb: PhysicsBody.BatchTransform.New(PhysicsBody)
+- uid: Unity.U2D.Physics.PhysicsBody.BatchTransform.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/batchtransform/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.BatchTransform.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.BatchTransform.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.BatchTransform.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.BatchTransform.physicsBody
   name: physicsBody
   name.vb: 
@@ -210901,6 +210971,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBody.BatchVelocity.New(Unity.U2D.Physics.PhysicsBody)
   nameWithType: PhysicsBody.BatchVelocity.BatchVelocity(PhysicsBody)
   nameWithType.vb: PhysicsBody.BatchVelocity.New(PhysicsBody)
+- uid: Unity.U2D.Physics.PhysicsBody.BatchVelocity.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/batchvelocity/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.BatchVelocity.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.BatchVelocity.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.BatchVelocity.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.BatchVelocity.angularVelocity
   name: angularVelocity
   name.vb: 
@@ -211061,6 +211141,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBody.BuoyancyInput.New()
   nameWithType: PhysicsBody.BuoyancyInput.BuoyancyInput()
   nameWithType.vb: PhysicsBody.BuoyancyInput.New()
+- uid: Unity.U2D.Physics.PhysicsBody.BuoyancyInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/buoyancyinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.BuoyancyInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.BuoyancyInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.BuoyancyInput.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.BuoyancyInput.angularDamping
   name: angularDamping
   name.vb: 
@@ -211661,6 +211751,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsBody.MassConfiguration
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsBody.MassConfiguration.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/massconfiguration/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.MassConfiguration.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.MassConfiguration.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.MassConfiguration.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.MassConfiguration.center
   name: center
   name.vb: 
@@ -212061,6 +212161,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBody.TransformWriteTween.GetPose(Unity.U2D.Physics.PhysicsWorld.TransformPlane, Unity.U2D.Physics.PhysicsWorld.TransformPlaneCustom, Boolean, UnityEngine.Vector3, UnityEngine.Quaternion)
   nameWithType: PhysicsBody.TransformWriteTween.GetPose(PhysicsWorld.TransformPlane, ref PhysicsWorld.TransformPlaneCustom, bool, out Vector3, out Quaternion)
   nameWithType.vb: PhysicsBody.TransformWriteTween.GetPose(PhysicsWorld.TransformPlane, PhysicsWorld.TransformPlaneCustom, Boolean, Vector3, Quaternion)
+- uid: Unity.U2D.Physics.PhysicsBody.TransformWriteTween.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/transformwritetween/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.TransformWriteTween.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.TransformWriteTween.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.TransformWriteTween.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.TransformWriteTween.angularVelocity
   name: angularVelocity
   name.vb: 
@@ -212190,6 +212300,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsBody.WindInput.MaxForce
   fullName.vb: 
   nameWithType: PhysicsBody.WindInput.MaxForce
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsBody.WindInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbody/windinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBody.WindInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBody.WindInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBody.WindInput.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBody.WindInput.drag
   name: drag
@@ -212731,6 +212851,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsBodyDefinition.New(Boolean)
   nameWithType: PhysicsBodyDefinition.PhysicsBodyDefinition(bool)
   nameWithType.vb: PhysicsBodyDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsBodyDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsbodydefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsBodyDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsBodyDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsBodyDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsBodyDefinition.angularDamping
   name: angularDamping
   name.vb: 
@@ -214871,6 +215001,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsDestructor.FragmentGeometry.New(Unity.U2D.Physics.PhysicsTransform, System.ReadOnlySpan(Of Unity.U2D.Physics.PolygonGeometry))
   nameWithType: PhysicsDestructor.FragmentGeometry.FragmentGeometry(PhysicsTransform, ReadOnlySpan<PolygonGeometry>)
   nameWithType.vb: PhysicsDestructor.FragmentGeometry.New(PhysicsTransform, ReadOnlySpan(Of PolygonGeometry))
+- uid: Unity.U2D.Physics.PhysicsDestructor.FragmentGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsdestructor/fragmentgeometry/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsDestructor.FragmentGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsDestructor.FragmentGeometry.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsDestructor.FragmentGeometry.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsDestructor.FragmentResult
   name: PhysicsDestructor.FragmentResult
   name.vb: 
@@ -214890,6 +215030,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsDestructor.FragmentResult.Dispose()
   fullName.vb: 
   nameWithType: PhysicsDestructor.FragmentResult.Dispose()
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsDestructor.FragmentResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsdestructor/fragmentresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsDestructor.FragmentResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsDestructor.FragmentResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsDestructor.FragmentResult.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsDestructor.FragmentResult.brokenGeometry
   name: brokenGeometry
@@ -214960,6 +215110,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsDestructor.SliceResult.Dispose()
   fullName.vb: 
   nameWithType: PhysicsDestructor.SliceResult.Dispose()
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsDestructor.SliceResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsdestructor/sliceresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsDestructor.SliceResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsDestructor.SliceResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsDestructor.SliceResult.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsDestructor.SliceResult.leftGeometry
   name: leftGeometry
@@ -215631,6 +215791,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsDistanceJointDefinition.New(Boolean)
   nameWithType: PhysicsDistanceJointDefinition.PhysicsDistanceJointDefinition(bool)
   nameWithType.vb: PhysicsDistanceJointDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsDistanceJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsdistancejointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsDistanceJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsDistanceJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsDistanceJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsDistanceJointDefinition.autoAnchorA
   name: autoAnchorA
   name.vb: 
@@ -216431,6 +216601,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsEvents.TransformChangeEvent
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsEvents.TransformChangeEvent.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsevents/transformchangeevent/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsEvents.TransformChangeEvent.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsEvents.TransformChangeEvent.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsEvents.TransformChangeEvent.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsEvents.TransformChangeEvent.changeReason
   name: changeReason
   name.vb: 
@@ -216460,6 +216640,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsEvents.TransformTweenWriteEvent
   fullName.vb: 
   nameWithType: PhysicsEvents.TransformTweenWriteEvent
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsEvents.TransformTweenWriteEvent.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsevents/transformtweenwriteevent/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsEvents.TransformTweenWriteEvent.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsEvents.TransformTweenWriteEvent.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsEvents.TransformTweenWriteEvent.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsEvents.TransformTweenWriteEvent.extrapolationTime
   name: extrapolationTime
@@ -216530,6 +216720,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsEvents.TransformWriteEvent
   fullName.vb: 
   nameWithType: PhysicsEvents.TransformWriteEvent
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsEvents.TransformWriteEvent.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsevents/transformwriteevent/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsEvents.TransformWriteEvent.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsEvents.TransformWriteEvent.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsEvents.TransformWriteEvent.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsEvents.TransformWriteEvent.physicsWorld
   name: physicsWorld
@@ -217291,6 +217491,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsFixedJointDefinition.New(Boolean)
   nameWithType: PhysicsFixedJointDefinition.PhysicsFixedJointDefinition(bool)
   nameWithType.vb: PhysicsFixedJointDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsFixedJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsfixedjointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsFixedJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsFixedJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsFixedJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsFixedJointDefinition.angularDamping
   name: angularDamping
   name.vb: 
@@ -218431,6 +218641,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsHingeJointDefinition.New(Boolean)
   nameWithType: PhysicsHingeJointDefinition.PhysicsHingeJointDefinition(bool)
   nameWithType.vb: PhysicsHingeJointDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsHingeJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicshingejointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsHingeJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsHingeJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsHingeJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsHingeJointDefinition.autoAnchorA
   name: autoAnchorA
   name.vb: 
@@ -219051,6 +219271,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsIgnoreJointDefinition.New()
   nameWithType: PhysicsIgnoreJointDefinition.PhysicsIgnoreJointDefinition()
   nameWithType.vb: PhysicsIgnoreJointDefinition.New()
+- uid: Unity.U2D.Physics.PhysicsIgnoreJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsignorejointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsIgnoreJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsIgnoreJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsIgnoreJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsIgnoreJointDefinition.bodyA
   name: bodyA
   name.vb: 
@@ -220881,6 +221111,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.CastRayInput.FromTo(Vector2, Vector2)
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.CastRayInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/castrayinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.CastRayInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.CastRayInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.CastRayInput.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.CastRayInput.maxFraction
   name: maxFraction
   name.vb: 
@@ -220930,6 +221170,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsQuery.CastResult.SortAscendingOrder
   fullName.vb: 
   nameWithType: PhysicsQuery.CastResult.SortAscendingOrder
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.CastResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/castresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.CastResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.CastResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.CastResult.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.CastResult.fraction
   name: fraction
@@ -221071,6 +221321,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.CastShapeInput.FromShape(PhysicsShape, Vector2)
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.CastShapeInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/castshapeinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.CastShapeInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.CastShapeInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.CastShapeInput.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.CastShapeInput.canEncroach
   name: canEncroach
   name.vb: 
@@ -221120,6 +221380,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsQuery.CastShapePairInput
   fullName.vb: 
   nameWithType: PhysicsQuery.CastShapePairInput
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.CastShapePairInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/castshapepairinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.CastShapePairInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.CastShapePairInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.CastShapePairInput.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.CastShapePairInput.canEncroach
   name: canEncroach
@@ -221281,6 +221551,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.DistanceInput
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.DistanceInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/distanceinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.DistanceInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.DistanceInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.DistanceInput.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.DistanceInput.shapeProxyA
   name: shapeProxyA
   name.vb: 
@@ -221350,6 +221630,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsQuery.DistanceResult.SortAscendingOrder
   fullName.vb: 
   nameWithType: PhysicsQuery.DistanceResult.SortAscendingOrder
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.DistanceResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/distanceresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.DistanceResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.DistanceResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.DistanceResult.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.DistanceResult.distance
   name: distance
@@ -221511,6 +221801,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.QueryFilter.Everything
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.QueryFilter.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/queryfilter/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.QueryFilter.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.QueryFilter.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.QueryFilter.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.QueryFilter.categories
   name: categories
   name.vb: 
@@ -221611,6 +221911,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.SegmentDistanceResult.SortAscendingOrder
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.SegmentDistanceResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/segmentdistanceresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.SegmentDistanceResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.SegmentDistanceResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.SegmentDistanceResult.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.SegmentDistanceResult.closest1
   name: closest1
   name.vb: 
@@ -221701,6 +222011,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.ShapeSweep
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.ShapeSweep.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/shapesweep/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.ShapeSweep.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.ShapeSweep.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.ShapeSweep.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.ShapeSweep.localCOM
   name: localCOM
   name.vb: 
@@ -221770,6 +222090,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactInput
   fullName.vb: 
   nameWithType: PhysicsQuery.TimeOfImpactInput
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/timeofimpactinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.TimeOfImpactInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.TimeOfImpactInput.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactInput.maxFraction
   name: maxFraction
@@ -221901,6 +222231,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.TimeOfImpactResult.State.Unknown
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/timeofimpactresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.TimeOfImpactResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.TimeOfImpactResult.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.TimeOfImpactResult.fraction
   name: fraction
   name.vb: 
@@ -222001,6 +222341,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.WorldCastResult.SortAscendingOrder
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.WorldCastResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/worldcastresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.WorldCastResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.WorldCastResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.WorldCastResult.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.WorldCastResult.fraction
   name: fraction
   name.vb: 
@@ -222071,6 +222421,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsQuery.WorldMoverInput.New()
   nameWithType: PhysicsQuery.WorldMoverInput.WorldMoverInput()
   nameWithType.vb: PhysicsQuery.WorldMoverInput.New()
+- uid: Unity.U2D.Physics.PhysicsQuery.WorldMoverInput.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/worldmoverinput/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.WorldMoverInput.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.WorldMoverInput.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.WorldMoverInput.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.WorldMoverInput.castFilter
   name: castFilter
   name.vb: 
@@ -222191,6 +222551,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsQuery.WorldMoverResult.Dispose()
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.WorldMoverResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/worldmoverresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.WorldMoverResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.WorldMoverResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.WorldMoverResult.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.WorldMoverResult.collisionResults
   name: collisionResults
   name.vb: 
@@ -222230,6 +222600,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsQuery.WorldOverlapResult
   fullName.vb: 
   nameWithType: PhysicsQuery.WorldOverlapResult
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsQuery.WorldOverlapResult.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsquery/worldoverlapresult/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsQuery.WorldOverlapResult.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsQuery.WorldOverlapResult.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsQuery.WorldOverlapResult.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsQuery.WorldOverlapResult.isValid
   name: isValid
@@ -222851,6 +223231,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsRelativeJointDefinition.New(Boolean)
   nameWithType: PhysicsRelativeJointDefinition.PhysicsRelativeJointDefinition(bool)
   nameWithType.vb: PhysicsRelativeJointDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsRelativeJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsrelativejointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsRelativeJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsRelativeJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsRelativeJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsRelativeJointDefinition.angularVelocity
   name: angularVelocity
   name.vb: 
@@ -223671,6 +224061,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsShape.Contact
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsShape.Contact.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/contact/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.Contact.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.Contact.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.Contact.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.Contact.contactId
   name: contactId
   name.vb: 
@@ -223770,6 +224170,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsShape.ContactFilter.Everything
   fullName.vb: 
   nameWithType: PhysicsShape.ContactFilter.Everything
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsShape.ContactFilter.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/contactfilter/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.ContactFilter.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.ContactFilter.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.ContactFilter.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.ContactFilter.categories
   name: categories
@@ -224031,6 +224441,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsShape.ContactManifold.ManifoldPoint
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPoint.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/contactmanifoldmanifoldpoint/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPoint.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPoint.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.ContactManifold.ManifoldPoint.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPoint.anchorA
   name: anchorA
   name.vb: 
@@ -224181,6 +224601,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPointArray.this[](Integer)
   nameWithType: PhysicsShape.ContactManifold.ManifoldPointArray.this[int]
   nameWithType.vb: PhysicsShape.ContactManifold.ManifoldPointArray.this[](Integer)
+- uid: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPointArray.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/contactmanifoldmanifoldpointarray/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPointArray.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPointArray.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.ContactManifold.ManifoldPointArray.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPointArray.contactInfo0
   name: contactInfo0
   name.vb: 
@@ -224231,6 +224661,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsShape.ContactManifold.ManifoldPointIterator.New(Unity.U2D.Physics.PhysicsShape.ContactManifold)
   nameWithType: PhysicsShape.ContactManifold.ManifoldPointIterator.ManifoldPointIterator(PhysicsShape.ContactManifold)
   nameWithType.vb: PhysicsShape.ContactManifold.ManifoldPointIterator.New(PhysicsShape.ContactManifold)
+- uid: Unity.U2D.Physics.PhysicsShape.ContactManifold.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/contactmanifold/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.ContactManifold.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.ContactManifold.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.ContactManifold.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.ContactManifold.normal
   name: normal
   name.vb: 
@@ -224711,6 +225151,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsShape.MoverCollision
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsShape.MoverCollision.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/movercollision/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.MoverCollision.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.MoverCollision.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.MoverCollision.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.MoverCollision.normal
   name: normal
   name.vb: 
@@ -224761,6 +225211,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsShape.MoverData.New()
   nameWithType: PhysicsShape.MoverData.MoverData()
   nameWithType.vb: PhysicsShape.MoverData.New()
+- uid: Unity.U2D.Physics.PhysicsShape.MoverData.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/moverdata/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.MoverData.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.MoverData.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.MoverData.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.MoverData.clipVelocity
   name: clipVelocity
   name.vb: 
@@ -225111,6 +225571,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsShape.ShapeArray.this[](Integer)
   nameWithType: PhysicsShape.ShapeArray.this[int]
   nameWithType.vb: PhysicsShape.ShapeArray.this[](Integer)
+- uid: Unity.U2D.Physics.PhysicsShape.ShapeArray.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/shapearray/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.ShapeArray.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.ShapeArray.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.ShapeArray.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.ShapeArray.vertex0
   name: vertex0
   name.vb: 
@@ -225270,6 +225740,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsShape.ShapeProxy.AsSpan()
   fullName.vb: 
   nameWithType: PhysicsShape.ShapeProxy.AsSpan()
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsShape.ShapeProxy.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/shapeproxy/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.ShapeProxy.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.ShapeProxy.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.ShapeProxy.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.ShapeProxy.aabb
   name: aabb
@@ -225520,6 +226000,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsShape.SurfaceMaterial.MixingMode.Multiply
   fullName.vb: 
   nameWithType: PhysicsShape.SurfaceMaterial.MixingMode.Multiply
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsShape.SurfaceMaterial.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshape/surfacematerial/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShape.SurfaceMaterial.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShape.SurfaceMaterial.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShape.SurfaceMaterial.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShape.SurfaceMaterial.bounciness
   name: bounciness
@@ -226151,6 +226641,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsShapeDefinition.New(Boolean)
   nameWithType: PhysicsShapeDefinition.PhysicsShapeDefinition(bool)
   nameWithType.vb: PhysicsShapeDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsShapeDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsshapedefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsShapeDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsShapeDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsShapeDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsShapeDefinition.contactEvents
   name: contactEvents
   name.vb: 
@@ -226931,6 +227431,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsSliderJointDefinition.New(Boolean)
   nameWithType: PhysicsSliderJointDefinition.PhysicsSliderJointDefinition(bool)
   nameWithType.vb: PhysicsSliderJointDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsSliderJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicssliderjointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsSliderJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsSliderJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsSliderJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsSliderJointDefinition.autoAnchorA
   name: autoAnchorA
   name.vb: 
@@ -228701,6 +229211,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsWheelJointDefinition.New(Boolean)
   nameWithType: PhysicsWheelJointDefinition.PhysicsWheelJointDefinition(bool)
   nameWithType.vb: PhysicsWheelJointDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsWheelJointDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicswheeljointdefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWheelJointDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWheelJointDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWheelJointDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWheelJointDefinition.autoAnchorA
   name: autoAnchorA
   name.vb: 
@@ -230931,6 +231451,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.ExplosionDefinition.MaxImpulse
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.ExplosionDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsworld/explosiondefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWorld.ExplosionDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.ExplosionDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWorld.ExplosionDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.ExplosionDefinition.defaultDefinition
   name: defaultDefinition
   name.vb: 
@@ -232511,6 +233041,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.TransformPlaneCustom.ToPosition(Vector2)
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.TransformPlaneCustom.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsworld/transformplanecustom/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWorld.TransformPlaneCustom.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.TransformPlaneCustom.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWorld.TransformPlaneCustom.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.TransformPlaneCustom.fromCustom
   name: fromCustom
   name.vb: 
@@ -232681,6 +233221,16 @@ references:
   fullName.vb: 
   nameWithType: PhysicsWorld.WorldCapacity.MaxCapacity
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.WorldCapacity.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsworld/worldcapacity/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWorld.WorldCapacity.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.WorldCapacity.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWorld.WorldCapacity.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.WorldCapacity.contactCount
   name: contactCount
   name.vb: 
@@ -232760,6 +233310,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.WorldCounters.Maximum(Unity.U2D.Physics.PhysicsWorld.WorldCounters, Unity.U2D.Physics.PhysicsWorld.WorldCounters)
   fullName.vb: 
   nameWithType: PhysicsWorld.WorldCounters.Maximum(PhysicsWorld.WorldCounters, PhysicsWorld.WorldCounters)
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.WorldCounters.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsworld/worldcounters/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWorld.WorldCounters.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.WorldCounters.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWorld.WorldCounters.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.WorldCounters.awakeContactCount
   name: awakeContactCount
@@ -232910,6 +233470,16 @@ references:
   fullName: Unity.U2D.Physics.PhysicsWorld.WorldProfile.Maximum(Unity.U2D.Physics.PhysicsWorld.WorldProfile, Unity.U2D.Physics.PhysicsWorld.WorldProfile)
   fullName.vb: 
   nameWithType: PhysicsWorld.WorldProfile.Maximum(PhysicsWorld.WorldProfile, PhysicsWorld.WorldProfile)
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PhysicsWorld.WorldProfile.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsworld/worldprofile/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWorld.WorldProfile.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorld.WorldProfile.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWorld.WorldProfile.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorld.WorldProfile.bodyTransforms
   name: bodyTransforms
@@ -234181,6 +234751,16 @@ references:
   fullName.vb: Unity.U2D.Physics.PhysicsWorldDefinition.New(Boolean)
   nameWithType: PhysicsWorldDefinition.PhysicsWorldDefinition(bool)
   nameWithType.vb: PhysicsWorldDefinition.New(Boolean)
+- uid: Unity.U2D.Physics.PhysicsWorldDefinition.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/physicsworlddefinition/tostring
+  commentId: M:Unity.U2D.Physics.PhysicsWorldDefinition.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PhysicsWorldDefinition.ToString()
+  fullName.vb: 
+  nameWithType: PhysicsWorldDefinition.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PhysicsWorldDefinition.autoBodyUpdateCallbacks
   name: autoBodyUpdateCallbacks
   name.vb: 
@@ -234721,6 +235301,16 @@ references:
   fullName.vb: 
   nameWithType: PolygonGeometry.ConvexHull.AsSpan()
   nameWithType.vb: 
+- uid: Unity.U2D.Physics.PolygonGeometry.ConvexHull.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/polygongeometry/convexhull/tostring
+  commentId: M:Unity.U2D.Physics.PolygonGeometry.ConvexHull.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PolygonGeometry.ConvexHull.ToString()
+  fullName.vb: 
+  nameWithType: PolygonGeometry.ConvexHull.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.PolygonGeometry.ConvexHull.count
   name: count
   name.vb: 
@@ -234980,6 +235570,16 @@ references:
   fullName: Unity.U2D.Physics.PolygonGeometry.OverlapPoint(UnityEngine.Vector2)
   fullName.vb: 
   nameWithType: PolygonGeometry.OverlapPoint(Vector2)
+  nameWithType.vb: 
+- uid: Unity.U2D.Physics.PolygonGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/polygongeometry/tostring
+  commentId: M:Unity.U2D.Physics.PolygonGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.PolygonGeometry.ToString()
+  fullName.vb: 
+  nameWithType: PolygonGeometry.ToString()
   nameWithType.vb: 
 - uid: Unity.U2D.Physics.PolygonGeometry.Transform(System.Span{Unity.U2D.Physics.PolygonGeometry},Unity.U2D.Physics.PhysicsTransform)
   name: Transform(Span<PolygonGeometry>, PhysicsTransform)
@@ -235301,6 +235901,16 @@ references:
   fullName.vb: Unity.U2D.Physics.SegmentGeometry.Scale(Single)
   nameWithType: SegmentGeometry.Scale(float)
   nameWithType.vb: SegmentGeometry.Scale(Single)
+- uid: Unity.U2D.Physics.SegmentGeometry.ToString
+  name: ToString()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/u2d/physics/segmentgeometry/tostring
+  commentId: M:Unity.U2D.Physics.SegmentGeometry.ToString
+  isSpec: 
+  fullName: Unity.U2D.Physics.SegmentGeometry.ToString()
+  fullName.vb: 
+  nameWithType: SegmentGeometry.ToString()
+  nameWithType.vb: 
 - uid: Unity.U2D.Physics.SegmentGeometry.Transform(System.Span{Unity.U2D.Physics.SegmentGeometry},Unity.U2D.Physics.PhysicsTransform)
   name: Transform(Span<SegmentGeometry>, PhysicsTransform)
   name.vb: Transform(Span(Of SegmentGeometry), PhysicsTransform)
@@ -422881,6 +423491,16 @@ references:
   fullName.vb: UnityEngine.BlobObjectReference(Of T).Dispose()
   nameWithType: BlobObjectReference<T>.Dispose()
   nameWithType.vb: BlobObjectReference(Of T).Dispose()
+- uid: UnityEngine.BlobObjectReference`1.Dispose(Unity.Jobs.JobHandle)
+  name: Dispose(JobHandle)
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/blobobjectreference1/dispose
+  commentId: M:UnityEngine.BlobObjectReference`1.Dispose(Unity.Jobs.JobHandle)
+  isSpec: 
+  fullName: UnityEngine.BlobObjectReference<T>.Dispose(Unity.Jobs.JobHandle)
+  fullName.vb: UnityEngine.BlobObjectReference(Of T).Dispose(Unity.Jobs.JobHandle)
+  nameWithType: BlobObjectReference<T>.Dispose(JobHandle)
+  nameWithType.vb: BlobObjectReference(Of T).Dispose(JobHandle)
 - uid: UnityEngine.BlobObjectReference`1.IsValid
   name: IsValid
   name.vb: 
@@ -433761,6 +434381,36 @@ references:
   fullName.vb: UnityEngine.Component.New(UnityEngine.EntityId)
   nameWithType: Component.Component(EntityId)
   nameWithType.vb: Component.New(EntityId)
+- uid: UnityEngine.Component.AddBuffer``1
+  name: AddBuffer<T>()
+  name.vb: AddBuffer(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/addbuffer
+  commentId: M:UnityEngine.Component.AddBuffer``1
+  isSpec: 
+  fullName: UnityEngine.Component.AddBuffer<T>()
+  fullName.vb: UnityEngine.Component.AddBuffer(Of T)()
+  nameWithType: Component.AddBuffer<T>()
+  nameWithType.vb: Component.AddBuffer(Of T)()
+- uid: UnityEngine.Component.AddComponentData``1
+  name: AddComponentData<T>()
+  name.vb: AddComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/addcomponentdata
+  commentId: M:UnityEngine.Component.AddComponentData``1
+  isSpec: 
+  fullName: UnityEngine.Component.AddComponentData<T>()
+  fullName.vb: UnityEngine.Component.AddComponentData(Of T)()
+  nameWithType: Component.AddComponentData<T>()
+  nameWithType.vb: Component.AddComponentData(Of T)()
+- uid: UnityEngine.Component.AddComponentData``1(``0)
+  name: AddComponentData<T>(T)
+  name.vb: AddComponentData(Of T)(T)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/addcomponentdata
+  commentId: M:UnityEngine.Component.AddComponentData``1(``0)
+  isSpec: 
+  fullName: UnityEngine.Component.AddComponentData<T>(T)
+  fullName.vb: UnityEngine.Component.AddComponentData(Of T)(T)
+  nameWithType: Component.AddComponentData<T>(T)
+  nameWithType.vb: Component.AddComponentData(Of T)(T)
 - uid: UnityEngine.Component.BroadcastMessage(System.String,System.Object,UnityEngine.SendMessageOptions)
   name: BroadcastMessage(string, object, SendMessageOptions)
   name.vb: BroadcastMessage(String, Object, SendMessageOptions)
@@ -433801,6 +434451,26 @@ references:
   fullName.vb: 
   nameWithType: Component.CompareTag(TagHandle)
   nameWithType.vb: 
+- uid: UnityEngine.Component.GetBufferRO``1
+  name: GetBufferRO<T>()
+  name.vb: GetBufferRO(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/getbufferro
+  commentId: M:UnityEngine.Component.GetBufferRO``1
+  isSpec: 
+  fullName: UnityEngine.Component.GetBufferRO<T>()
+  fullName.vb: UnityEngine.Component.GetBufferRO(Of T)()
+  nameWithType: Component.GetBufferRO<T>()
+  nameWithType.vb: Component.GetBufferRO(Of T)()
+- uid: UnityEngine.Component.GetBufferRW``1
+  name: GetBufferRW<T>()
+  name.vb: GetBufferRW(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/getbufferrw
+  commentId: M:UnityEngine.Component.GetBufferRW``1
+  isSpec: 
+  fullName: UnityEngine.Component.GetBufferRW<T>()
+  fullName.vb: UnityEngine.Component.GetBufferRW(Of T)()
+  nameWithType: Component.GetBufferRW<T>()
+  nameWithType.vb: Component.GetBufferRW(Of T)()
 - uid: UnityEngine.Component.GetComponent(System.String)
   name: GetComponent(string)
   name.vb: GetComponent(String)
@@ -433821,6 +434491,26 @@ references:
   fullName.vb: 
   nameWithType: Component.GetComponent(Type)
   nameWithType.vb: 
+- uid: UnityEngine.Component.GetComponentDataRW``1
+  name: GetComponentDataRW<T>()
+  name.vb: GetComponentDataRW(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/getcomponentdatarw
+  commentId: M:UnityEngine.Component.GetComponentDataRW``1
+  isSpec: 
+  fullName: UnityEngine.Component.GetComponentDataRW<T>()
+  fullName.vb: UnityEngine.Component.GetComponentDataRW(Of T)()
+  nameWithType: Component.GetComponentDataRW<T>()
+  nameWithType.vb: Component.GetComponentDataRW(Of T)()
+- uid: UnityEngine.Component.GetComponentData``1
+  name: GetComponentData<T>()
+  name.vb: GetComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/getcomponentdata
+  commentId: M:UnityEngine.Component.GetComponentData``1
+  isSpec: 
+  fullName: UnityEngine.Component.GetComponentData<T>()
+  fullName.vb: UnityEngine.Component.GetComponentData(Of T)()
+  nameWithType: Component.GetComponentData<T>()
+  nameWithType.vb: Component.GetComponentData(Of T)()
 - uid: UnityEngine.Component.GetComponentInChildren(System.Type)
   name: GetComponentInChildren(Type)
   name.vb: 
@@ -434041,6 +434731,56 @@ references:
   fullName.vb: UnityEngine.Component.GetComponents(Of T)(System.Collections.Generic.List(Of T))
   nameWithType: Component.GetComponents<T>(List<T>)
   nameWithType.vb: Component.GetComponents(Of T)(List(Of T))
+- uid: UnityEngine.Component.HasBuffer``1
+  name: HasBuffer<T>()
+  name.vb: HasBuffer(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/hasbuffer
+  commentId: M:UnityEngine.Component.HasBuffer``1
+  isSpec: 
+  fullName: UnityEngine.Component.HasBuffer<T>()
+  fullName.vb: UnityEngine.Component.HasBuffer(Of T)()
+  nameWithType: Component.HasBuffer<T>()
+  nameWithType.vb: Component.HasBuffer(Of T)()
+- uid: UnityEngine.Component.HasComponentData``1
+  name: HasComponentData<T>()
+  name.vb: HasComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/hascomponentdata
+  commentId: M:UnityEngine.Component.HasComponentData``1
+  isSpec: 
+  fullName: UnityEngine.Component.HasComponentData<T>()
+  fullName.vb: UnityEngine.Component.HasComponentData(Of T)()
+  nameWithType: Component.HasComponentData<T>()
+  nameWithType.vb: Component.HasComponentData(Of T)()
+- uid: UnityEngine.Component.IsComponentEnabled``1
+  name: IsComponentEnabled<T>()
+  name.vb: IsComponentEnabled(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/iscomponentenabled
+  commentId: M:UnityEngine.Component.IsComponentEnabled``1
+  isSpec: 
+  fullName: UnityEngine.Component.IsComponentEnabled<T>()
+  fullName.vb: UnityEngine.Component.IsComponentEnabled(Of T)()
+  nameWithType: Component.IsComponentEnabled<T>()
+  nameWithType.vb: Component.IsComponentEnabled(Of T)()
+- uid: UnityEngine.Component.RemoveBuffer``1
+  name: RemoveBuffer<T>()
+  name.vb: RemoveBuffer(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/removebuffer
+  commentId: M:UnityEngine.Component.RemoveBuffer``1
+  isSpec: 
+  fullName: UnityEngine.Component.RemoveBuffer<T>()
+  fullName.vb: UnityEngine.Component.RemoveBuffer(Of T)()
+  nameWithType: Component.RemoveBuffer<T>()
+  nameWithType.vb: Component.RemoveBuffer(Of T)()
+- uid: UnityEngine.Component.RemoveComponentData``1
+  name: RemoveComponentData<T>()
+  name.vb: RemoveComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/removecomponentdata
+  commentId: M:UnityEngine.Component.RemoveComponentData``1
+  isSpec: 
+  fullName: UnityEngine.Component.RemoveComponentData<T>()
+  fullName.vb: UnityEngine.Component.RemoveComponentData(Of T)()
+  nameWithType: Component.RemoveComponentData<T>()
+  nameWithType.vb: Component.RemoveComponentData(Of T)()
 - uid: UnityEngine.Component.SendMessage(System.String)
   name: SendMessage(string)
   name.vb: SendMessage(String)
@@ -434101,6 +434841,26 @@ references:
   fullName.vb: UnityEngine.Component.SendMessageUpwards(String, UnityEngine.SendMessageOptions)
   nameWithType: Component.SendMessageUpwards(string, SendMessageOptions)
   nameWithType.vb: Component.SendMessageUpwards(String, SendMessageOptions)
+- uid: UnityEngine.Component.SetComponentData``1(``0)
+  name: SetComponentData<T>(T)
+  name.vb: SetComponentData(Of T)(T)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/setcomponentdata
+  commentId: M:UnityEngine.Component.SetComponentData``1(``0)
+  isSpec: 
+  fullName: UnityEngine.Component.SetComponentData<T>(T)
+  fullName.vb: UnityEngine.Component.SetComponentData(Of T)(T)
+  nameWithType: Component.SetComponentData<T>(T)
+  nameWithType.vb: Component.SetComponentData(Of T)(T)
+- uid: UnityEngine.Component.SetComponentEnabled``1(System.Boolean)
+  name: SetComponentEnabled<T>(bool)
+  name.vb: SetComponentEnabled(Of T)(Boolean)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/component/setcomponentenabled
+  commentId: M:UnityEngine.Component.SetComponentEnabled``1(System.Boolean)
+  isSpec: 
+  fullName: UnityEngine.Component.SetComponentEnabled<T>(bool)
+  fullName.vb: UnityEngine.Component.SetComponentEnabled(Of T)(Boolean)
+  nameWithType: Component.SetComponentEnabled<T>(bool)
+  nameWithType.vb: Component.SetComponentEnabled(Of T)(Boolean)
 - uid: UnityEngine.Component.TryGetComponent(System.Type,UnityEngine.Component@)
   name: TryGetComponent(Type, out Component)
   name.vb: TryGetComponent(Type, Component)
@@ -458541,6 +459301,16 @@ references:
   fullName.vb: UnityEngine.GameObject.New(String, ParamArray System.Type())
   nameWithType: GameObject.GameObject(string, params Type[])
   nameWithType.vb: GameObject.New(String, ParamArray Type())
+- uid: UnityEngine.GameObject.AddBuffer``1
+  name: AddBuffer<T>()
+  name.vb: AddBuffer(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/addbuffer
+  commentId: M:UnityEngine.GameObject.AddBuffer``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.AddBuffer<T>()
+  fullName.vb: UnityEngine.GameObject.AddBuffer(Of T)()
+  nameWithType: GameObject.AddBuffer<T>()
+  nameWithType.vb: GameObject.AddBuffer(Of T)()
 - uid: UnityEngine.GameObject.AddComponent(System.Type)
   name: AddComponent(Type)
   name.vb: 
@@ -458551,6 +459321,26 @@ references:
   fullName.vb: 
   nameWithType: GameObject.AddComponent(Type)
   nameWithType.vb: 
+- uid: UnityEngine.GameObject.AddComponentData``1
+  name: AddComponentData<T>()
+  name.vb: AddComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/addcomponentdata
+  commentId: M:UnityEngine.GameObject.AddComponentData``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.AddComponentData<T>()
+  fullName.vb: UnityEngine.GameObject.AddComponentData(Of T)()
+  nameWithType: GameObject.AddComponentData<T>()
+  nameWithType.vb: GameObject.AddComponentData(Of T)()
+- uid: UnityEngine.GameObject.AddComponentData``1(``0)
+  name: AddComponentData<T>(T)
+  name.vb: AddComponentData(Of T)(T)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/addcomponentdata
+  commentId: M:UnityEngine.GameObject.AddComponentData``1(``0)
+  isSpec: 
+  fullName: UnityEngine.GameObject.AddComponentData<T>(T)
+  fullName.vb: UnityEngine.GameObject.AddComponentData(Of T)(T)
+  nameWithType: GameObject.AddComponentData<T>(T)
+  nameWithType.vb: GameObject.AddComponentData(Of T)(T)
 - uid: UnityEngine.GameObject.AddComponent``1
   name: AddComponent<T>()
   name.vb: AddComponent(Of T)()
@@ -458661,6 +459451,26 @@ references:
   fullName.vb: UnityEngine.GameObject.FindWithTag(String)
   nameWithType: GameObject.FindWithTag(string)
   nameWithType.vb: GameObject.FindWithTag(String)
+- uid: UnityEngine.GameObject.GetBufferRO``1
+  name: GetBufferRO<T>()
+  name.vb: GetBufferRO(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/getbufferro
+  commentId: M:UnityEngine.GameObject.GetBufferRO``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.GetBufferRO<T>()
+  fullName.vb: UnityEngine.GameObject.GetBufferRO(Of T)()
+  nameWithType: GameObject.GetBufferRO<T>()
+  nameWithType.vb: GameObject.GetBufferRO(Of T)()
+- uid: UnityEngine.GameObject.GetBufferRW``1
+  name: GetBufferRW<T>()
+  name.vb: GetBufferRW(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/getbufferrw
+  commentId: M:UnityEngine.GameObject.GetBufferRW``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.GetBufferRW<T>()
+  fullName.vb: UnityEngine.GameObject.GetBufferRW(Of T)()
+  nameWithType: GameObject.GetBufferRW<T>()
+  nameWithType.vb: GameObject.GetBufferRW(Of T)()
 - uid: UnityEngine.GameObject.GetComponent(System.String)
   name: GetComponent(string)
   name.vb: GetComponent(String)
@@ -458711,6 +459521,26 @@ references:
   fullName.vb: 
   nameWithType: GameObject.GetComponentCount()
   nameWithType.vb: 
+- uid: UnityEngine.GameObject.GetComponentDataRW``1
+  name: GetComponentDataRW<T>()
+  name.vb: GetComponentDataRW(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/getcomponentdatarw
+  commentId: M:UnityEngine.GameObject.GetComponentDataRW``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.GetComponentDataRW<T>()
+  fullName.vb: UnityEngine.GameObject.GetComponentDataRW(Of T)()
+  nameWithType: GameObject.GetComponentDataRW<T>()
+  nameWithType.vb: GameObject.GetComponentDataRW(Of T)()
+- uid: UnityEngine.GameObject.GetComponentData``1
+  name: GetComponentData<T>()
+  name.vb: GetComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/getcomponentdata
+  commentId: M:UnityEngine.GameObject.GetComponentData``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.GetComponentData<T>()
+  fullName.vb: UnityEngine.GameObject.GetComponentData(Of T)()
+  nameWithType: GameObject.GetComponentData<T>()
+  nameWithType.vb: GameObject.GetComponentData(Of T)()
 - uid: UnityEngine.GameObject.GetComponentInChildren(System.Type)
   name: GetComponentInChildren(Type)
   name.vb: 
@@ -458951,6 +459781,36 @@ references:
   fullName.vb: 
   nameWithType: GameObject.GetScene(EntityId)
   nameWithType.vb: 
+- uid: UnityEngine.GameObject.GetWorldUnmanaged
+  name: GetWorldUnmanaged()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/getworldunmanaged
+  commentId: M:UnityEngine.GameObject.GetWorldUnmanaged
+  isSpec: 
+  fullName: UnityEngine.GameObject.GetWorldUnmanaged()
+  fullName.vb: 
+  nameWithType: GameObject.GetWorldUnmanaged()
+  nameWithType.vb: 
+- uid: UnityEngine.GameObject.HasBuffer``1
+  name: HasBuffer<T>()
+  name.vb: HasBuffer(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/hasbuffer
+  commentId: M:UnityEngine.GameObject.HasBuffer``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.HasBuffer<T>()
+  fullName.vb: UnityEngine.GameObject.HasBuffer(Of T)()
+  nameWithType: GameObject.HasBuffer<T>()
+  nameWithType.vb: GameObject.HasBuffer(Of T)()
+- uid: UnityEngine.GameObject.HasComponentData``1
+  name: HasComponentData<T>()
+  name.vb: HasComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/hascomponentdata
+  commentId: M:UnityEngine.GameObject.HasComponentData``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.HasComponentData<T>()
+  fullName.vb: UnityEngine.GameObject.HasComponentData(Of T)()
+  nameWithType: GameObject.HasComponentData<T>()
+  nameWithType.vb: GameObject.HasComponentData(Of T)()
 - uid: UnityEngine.GameObject.InstantiateGameObjects(System.Int32,System.Int32,Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{System.Int32},UnityEngine.SceneManagement.Scene)
   name: InstantiateGameObjects(int, int, NativeArray<int>, NativeArray<int>, Scene)
   name.vb: InstantiateGameObjects(Integer, Integer, NativeArray(Of Integer), NativeArray(Of Integer), Scene)
@@ -458971,6 +459831,16 @@ references:
   fullName.vb: UnityEngine.GameObject.InstantiateGameObjects(UnityEngine.EntityId, Integer, Unity.Collections.NativeArray(Of UnityEngine.EntityId), Unity.Collections.NativeArray(Of UnityEngine.EntityId), UnityEngine.SceneManagement.Scene)
   nameWithType: GameObject.InstantiateGameObjects(EntityId, int, NativeArray<EntityId>, NativeArray<EntityId>, Scene)
   nameWithType.vb: GameObject.InstantiateGameObjects(EntityId, Integer, NativeArray(Of EntityId), NativeArray(Of EntityId), Scene)
+- uid: UnityEngine.GameObject.IsComponentEnabled``1
+  name: IsComponentEnabled<T>()
+  name.vb: IsComponentEnabled(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/iscomponentenabled
+  commentId: M:UnityEngine.GameObject.IsComponentEnabled``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.IsComponentEnabled<T>()
+  fullName.vb: UnityEngine.GameObject.IsComponentEnabled(Of T)()
+  nameWithType: GameObject.IsComponentEnabled<T>()
+  nameWithType.vb: GameObject.IsComponentEnabled(Of T)()
 - uid: UnityEngine.GameObject.IsDestroying
   name: IsDestroying()
   name.vb: 
@@ -458981,6 +459851,26 @@ references:
   fullName.vb: 
   nameWithType: GameObject.IsDestroying()
   nameWithType.vb: 
+- uid: UnityEngine.GameObject.RemoveBuffer``1
+  name: RemoveBuffer<T>()
+  name.vb: RemoveBuffer(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/removebuffer
+  commentId: M:UnityEngine.GameObject.RemoveBuffer``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.RemoveBuffer<T>()
+  fullName.vb: UnityEngine.GameObject.RemoveBuffer(Of T)()
+  nameWithType: GameObject.RemoveBuffer<T>()
+  nameWithType.vb: GameObject.RemoveBuffer(Of T)()
+- uid: UnityEngine.GameObject.RemoveComponentData``1
+  name: RemoveComponentData<T>()
+  name.vb: RemoveComponentData(Of T)()
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/removecomponentdata
+  commentId: M:UnityEngine.GameObject.RemoveComponentData``1
+  isSpec: 
+  fullName: UnityEngine.GameObject.RemoveComponentData<T>()
+  fullName.vb: UnityEngine.GameObject.RemoveComponentData(Of T)()
+  nameWithType: GameObject.RemoveComponentData<T>()
+  nameWithType.vb: GameObject.RemoveComponentData(Of T)()
 - uid: UnityEngine.GameObject.SendMessage(System.String,System.Object,UnityEngine.SendMessageOptions)
   name: SendMessage(string, object, SendMessageOptions)
   name.vb: SendMessage(String, Object, SendMessageOptions)
@@ -459031,6 +459921,26 @@ references:
   fullName.vb: UnityEngine.GameObject.SetActive(Boolean)
   nameWithType: GameObject.SetActive(bool)
   nameWithType.vb: GameObject.SetActive(Boolean)
+- uid: UnityEngine.GameObject.SetComponentData``1(``0)
+  name: SetComponentData<T>(T)
+  name.vb: SetComponentData(Of T)(T)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/setcomponentdata
+  commentId: M:UnityEngine.GameObject.SetComponentData``1(``0)
+  isSpec: 
+  fullName: UnityEngine.GameObject.SetComponentData<T>(T)
+  fullName.vb: UnityEngine.GameObject.SetComponentData(Of T)(T)
+  nameWithType: GameObject.SetComponentData<T>(T)
+  nameWithType.vb: GameObject.SetComponentData(Of T)(T)
+- uid: UnityEngine.GameObject.SetComponentEnabled``1(System.Boolean)
+  name: SetComponentEnabled<T>(bool)
+  name.vb: SetComponentEnabled(Of T)(Boolean)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/gameobject/setcomponentenabled
+  commentId: M:UnityEngine.GameObject.SetComponentEnabled``1(System.Boolean)
+  isSpec: 
+  fullName: UnityEngine.GameObject.SetComponentEnabled<T>(bool)
+  fullName.vb: UnityEngine.GameObject.SetComponentEnabled(Of T)(Boolean)
+  nameWithType: GameObject.SetComponentEnabled<T>(bool)
+  nameWithType.vb: GameObject.SetComponentEnabled(Of T)(Boolean)
 - uid: UnityEngine.GameObject.SetGameObjectsActive(System.ReadOnlySpan{System.Int32},System.Boolean)
   name: SetGameObjectsActive(ReadOnlySpan<int>, bool)
   name.vb: SetGameObjectsActive(ReadOnlySpan(Of Integer), Boolean)
