@@ -5,8 +5,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using LibGit2Sharp;
 using Microsoft.Extensions.Logging;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 using UnityXrefMaps.DocFX;
+using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace UnityXrefMaps.Commands;
 
@@ -16,7 +16,7 @@ namespace UnityXrefMaps.Commands;
 /// </summary>
 /// <remarks>
 /// Syncs the repository, then for each tag: hard resets the repository to it, runs <c>docfx</c> with the configuration
-/// file, copies the generated <c>xrefmap.yml</c> to the <c>--xrefMapsPath</c> of the tag and fixes its hrefs with
+/// file, then writes the generated <c>xrefmap.yml</c> to the <c>--xrefMapsPath</c> of the tag, its hrefs fixed with
 /// <see cref="XRefHrefFixer"/>. A tag that fails is logged and skipped; the others are still built. The exit code is 0
 /// when every tag succeeded, 1 otherwise, or when the configuration or the end of support file cannot be read.
 /// </remarks>

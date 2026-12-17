@@ -2,6 +2,7 @@ using System.CommandLine;
 using System.Net;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Logging.Testing;
 using UnityXrefMaps.Commands;
 
@@ -85,9 +86,9 @@ public class TestCommandTests
     }
 
     [Fact]
-    public void RequiredLinks_LoadDefault_ListsUniqueUidsEachWithItsRule()
+    public void RequiredLinks_ShippedFile_ListsUniqueUidsEachWithItsRule()
     {
-        RequiredLinks requiredLinks = RequiredLinks.LoadDefault();
+        Assert.True(RequiredLinks.TryLoad(null, NullLogger.Instance, out RequiredLinks? requiredLinks));
 
         Assert.NotEmpty(requiredLinks.Links);
         Assert.Equal(requiredLinks.Links.Count, requiredLinks.Links.Select(link => link.Uid).Distinct().Count());

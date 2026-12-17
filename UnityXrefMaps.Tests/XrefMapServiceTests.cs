@@ -134,7 +134,7 @@ references:
             new() { Uid = "Sample.Clock", Href = "b.html", CommentId = "T:Sample.Clock" },
         ];
 
-        XrefMapReference[] processed = [.. new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false)];
+        XrefMapReference[] processed = new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false);
 
         Assert.Equal("Sample.Clock", Assert.Single(processed).Uid);
         Assert.Contains(logger.Collector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Sample.Invalid", StringComparison.Ordinal));
@@ -146,7 +146,7 @@ references:
         FakeLogger<XrefMapService> logger = new();
         XrefMapReference[] references = [new() { Uid = "Sample.Clock.Tick*", CommentId = "Overload:Sample.Clock.Tick" }];
 
-        XrefMapReference[] processed = [.. new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false)];
+        XrefMapReference[] processed = new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false);
 
         Assert.Empty(processed);
         Assert.Empty(logger.Collector.GetSnapshot());
@@ -162,7 +162,7 @@ references:
             new() { Uid = "UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose", CommentId = "M:UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose" },
         ];
 
-        XrefMapReference[] processed = [.. new XrefMapService(NullLogger<XrefMapService>.Instance).Process("https://docs.unity.com/en-us/engine/6000.3/script-reference/", references, [], isPackage: false)];
+        XrefMapReference[] processed = new XrefMapService(NullLogger<XrefMapService>.Instance).Process("https://docs.unity.com/en-us/engine/6000.3/script-reference/", references, [], isPackage: false);
 
         Assert.Equal("https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/methodcollectionenumerator/dispose", processed[1].Href);
     }
