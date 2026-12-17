@@ -137,6 +137,16 @@ Providing an `xrefmap.yml` file will check each `href` element to see if it is a
 
 Links answering 429 (Too Many Requests) or 503 (Service Unavailable) are retried, waiting as asked by the `Retry-After` header or with an exponential backoff. `--maxAttempts` sets the maximum number of requests per link (default: see `unityXrefMaps test --help`).
 
+Redirects are not followed: a link answering 3xx is reported as a warning naming its target, and does not fail the
+command.
+
+The maps are generated on a best-effort basis: some links point to members Unity does not document, and answer 404.
+`--requiredLinks` checks only the required links instead: one documented member per rule that builds an href, listed
+in [requiredLinks.json](UnityXrefMaps/requiredLinks.json), shipped with the tool. A 404 there means a broken rule. A
+required link absent from the map, e.g. a type newer than the version, is skipped; a map that holds none of them fails
+the command. `--requiredLinksFilePath` replaces the file, in the same format, and implies `--requiredLinks`. This
+repository's weekly workflow checks each published map with `--requiredLinks`.
+
 Example:
 
 ```bash

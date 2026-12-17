@@ -30,10 +30,16 @@ the release fails when the tagged version has no section.
 
 ### Highlights
 
-- The links of the 6000.x maps no longer answer 404.
+- The 6000.x maps link to the site that documents each version: their operator links no longer answer 404.
 - New `versions` command, listing the tags a build would generate.
 - New options: `--packageRegex`, `--endOfSupportFilePath` and `test --maxAttempts`. `--repositoryTags` is now
   optional. No option was removed or renamed.
+- New `test --requiredLinks` option: checks only one documented member per rule that builds an href, listed in the
+  `requiredLinks.json` shipped with the tool (`--requiredLinksFilePath` replaces it), instead of every link. The
+  published maps are now checked this way each week. The maps are generated on a best-effort basis: some links point
+  to members Unity does not document, and answer 404.
+- `test` no longer follows redirects: a link answering 3xx is reported as a warning naming its target, a 404 still
+  fails the command.
 - Warnings and errors are written as GitHub Actions annotations when the tool runs in a workflow.
 
 ## [0.0.4] - 2025-09-26
