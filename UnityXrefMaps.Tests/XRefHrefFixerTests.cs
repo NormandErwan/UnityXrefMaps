@@ -18,6 +18,16 @@ public class XRefHrefFixerTests
         "SetHoles(int, int, bool[,])",
         "M:UnityEngine.TerrainData.SetHoles(System.Int32,System.Int32,System.Boolean[0:,0:])",
         "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/TerrainData.SetHoles.html")]
+    [InlineData(
+        "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/",
+        "unloading",
+        "E:UnityEngine.Application.unloading",
+        "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Application-unloading.html")]
+    [InlineData(
+        "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/",
+        "this[int]",
+        "P:UnityEngine.Vector3.Item(System.Int32)",
+        "https://docs.unity3d.com/6000.1/Documentation/ScriptReference/Vector3.Index_operator.html")]
     public void Unity_Fix(string apiUrl, string name, string commentId, string expected)
     {
         XrefMapReference xrefMapReference = new()
@@ -29,7 +39,8 @@ public class XRefHrefFixerTests
         Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], HrefLayout.DocsUnity3d));
     }
 
-    // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05.
+    // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05; the conversion
+    // pages checked against their description on 6000.1 and 6000.4 on 2026-12-14.
     [Theory]
     [InlineData("M:UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_add")]
     [InlineData("M:UnityEngine.Vector3.op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)", "Vector3-operator_subtract")]
@@ -46,16 +57,21 @@ public class XRefHrefFixerTests
     [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_BitwiseAnd(Unity.U2D.Physics.PhysicsMask,Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_BitwiseAnd")]
     [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_LeftShift(Unity.U2D.Physics.PhysicsMask,System.Int32)", "Unity.U2D.Physics.PhysicsMask-operator_LeftShift")]
     [InlineData("M:Unity.U2D.Physics.PhysicsMask.op_OnesComplement(Unity.U2D.Physics.PhysicsMask)", "Unity.U2D.Physics.PhysicsMask-operator_OnesComplement")]
-    [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4", "Color-operator_Vector4")]
-    [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color", "Color-operator_Color")]
-    [InlineData("M:UnityEngine.LayerMask.op_Implicit(UnityEngine.LayerMask)~System.Int32", "LayerMask-operator_int")]
-    [InlineData("M:UnityEngine.RenderingLayerMask.op_Implicit(UnityEngine.RenderingLayerMask)~System.UInt32", "RenderingLayerMask-operator_uint")]
+    // A conversion page is named after the source type of an implicit operator, the target type of an explicit one.
+    [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Color)~UnityEngine.Vector4", "Color-operator_Color")]
+    [InlineData("M:UnityEngine.Color.op_Implicit(UnityEngine.Vector4)~UnityEngine.Color", "Color-operator_Vector4")]
+    [InlineData("M:UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3", "Vector2-operator_Vector2")]
+    [InlineData("M:UnityEngine.LayerMask.op_Implicit(System.Int32)~UnityEngine.LayerMask", "LayerMask-operator_int")]
+    [InlineData("M:UnityEngine.RenderingLayerMask.op_Implicit(System.UInt32)~UnityEngine.RenderingLayerMask", "RenderingLayerMask-operator_uint")]
+    [InlineData("M:UnityEngine.Object.op_Implicit(UnityEngine.Object)~System.Boolean", "Object-operator_Object")]
+    [InlineData("M:UnityEngine.UIElements.BindingId.op_Implicit(UnityEngine.UIElements.BindingId@)~System.String", "UIElements.BindingId-operator_BindingId")]
+    [InlineData("M:Unity.Collections.NativeSlice`1.op_Implicit(Unity.Collections.NativeArray{`0})~Unity.Collections.NativeSlice{`0}", "Unity.Collections.NativeSlice_1-operator_NativeArrayT")]
+    [InlineData("M:Unity.U2D.Physics.PhysicsFixedJoint.op_Implicit(Unity.U2D.Physics.PhysicsFixedJoint)~Unity.U2D.Physics.PhysicsJoint", "Unity.U2D.Physics.PhysicsFixedJoint-operator_PhysicsFixedJoint")]
+    [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0})~`0", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_SerializableEnumT")]
+    [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(`0)~Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0}", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_T")]
     [InlineData("M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
     [InlineData("M:UnityEngine.Rendering.ShaderTagId.op_Explicit(UnityEngine.Rendering.ShaderTagId)~System.String", "Rendering.ShaderTagId-operator_string")]
     [InlineData("M:UnityEditor.Media.MediaTime.op_Explicit(UnityEditor.Media.MediaTime)~System.Double", "Media.MediaTime-operator_double")]
-    [InlineData("M:Unity.U2D.Physics.PhysicsFixedJoint.op_Implicit(Unity.U2D.Physics.PhysicsFixedJoint)~Unity.U2D.Physics.PhysicsJoint", "Unity.U2D.Physics.PhysicsFixedJoint-operator_PhysicsJoint")]
-    [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0})~`0", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_T")]
-    [InlineData("M:Unity.ProjectAuditor.Editor.Core.SerializableEnum`1.op_Implicit(`0)~Unity.ProjectAuditor.Editor.Core.SerializableEnum{`0}", "Unity.ProjectAuditor.Editor.Core.SerializableEnum_1-operator_SerializableEnumT")]
     public void Unity_Fix_Operator(string commentId, string expectedPage)
     {
         const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";
@@ -69,10 +85,11 @@ public class XRefHrefFixerTests
         Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], HrefLayout.DocsUnity3d));
     }
 
-    // Conversion targets whose generic arguments must be removed from the page name, nested ones included.
+    // Conversion types whose generic arguments must be removed from the page name, nested ones included.
     [Theory]
-    [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~System.Span{System.Collections.Generic.List{System.Int32}}", "Namespace.Type-operator_SpanT")]
-    [InlineData("M:Namespace.Type.op_Implicit(Namespace.Type)~Namespace.Outer{System.Int32}.Inner", "Namespace.Type-operator_Inner")]
+    [InlineData("M:Namespace.Type.op_Implicit(System.Span{System.Collections.Generic.List{System.Int32}})~Namespace.Type", "Namespace.Type-operator_SpanT")]
+    [InlineData("M:Namespace.Type.op_Explicit(Namespace.Type)~System.Span{System.Collections.Generic.List{System.Int32}}", "Namespace.Type-operator_SpanT")]
+    [InlineData("M:Namespace.Type.op_Explicit(Namespace.Type)~Namespace.Outer{System.Int32}.Inner", "Namespace.Type-operator_Inner")]
     public void Unity_Fix_ConversionToGenericType_RemovesGenericArguments(string commentId, string expectedPage)
     {
         const string apiUrl = "https://docs.unity3d.com/6000.6/Documentation/ScriptReference/";

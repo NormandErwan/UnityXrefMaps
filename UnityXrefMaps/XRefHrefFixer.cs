@@ -155,7 +155,13 @@ internal static partial class XRefHrefFixer
         }
         else
         {
-            href = type == "M" ? ReplaceOperatorName(uid) : uid;
+            href = type switch
+            {
+                "M" => ReplaceOperatorName(uid),
+                // An indexer's metadata name is Item; Unity names its page Index_operator.
+                "P" => IndexerUidRegex().Replace(uid, ".Index_operator("),
+                _ => uid,
+            };
 
             foreach (string hrefNamespaceToTrim in hrefNamespacesToTrim)
             {
@@ -173,8 +179,8 @@ internal static partial class XRefHrefFixer
             href = MethodHrefPointerRegex().Replace(href, string.Empty);
             href = MethodHrefRegex().Replace(href, string.Empty);
 
-            // Fix href of properties
-            if (type is "F" or "M" or "P")
+            // Fix href of members: fields, methods, properties and events
+            if (type is "E" or "F" or "M" or "P")
             {
                 href = PropertyHrefRegex().Replace(href, "-$1");
             }
@@ -245,22 +251,27 @@ internal static partial class XRefHrefFixer
         Group target = match.Groups["target"];
 
         string pageName = target.Success
-            ? GetConversionPageName(target.Value)
+            ? GetConversionPageName(name == "Implicit" ? match.Groups["parameter"].Value : target.Value)
             : s_unityOperatorNames.GetValueOrDefault(name, name);
 
         return $"{match.Groups["type"].Value}.operator_{pageName}";
     }
 
     /// <summary>
-    /// Returns the name Unity gives to the page of a conversion operator (<c>implicit</c> or <c>explicit</c>):
-    /// the name of the type it converts to.
+    /// Returns the name Unity gives to the page of a conversion operator: the name of the type an <c>implicit</c>
+    /// operator converts from, or an <c>explicit</c> one converts to (<c>Vector2-operator_Vector2</c> converts a
+    /// <c>Vector2</c> to a <c>Vector3</c>, <c>Vector2Int-operator_Vector3Int</c> a <c>Vector2Int</c> to a
+    /// <c>Vector3Int</c>).
     /// </summary>
+    /// <param name="conversionType">The type named by the page; a trailing <c>@</c> (a by-reference parameter) is ignored.</param>
     /// <returns>
     /// The C# keyword of a built-in type (<c>int</c>), <c>T</c> for a type parameter, otherwise the type's name
     /// without its namespace, with <c>T</c> appended when it is generic (<c>SerializableEnumT</c>).
     /// </returns>
-    private static string GetConversionPageName(string target)
+    private static string GetConversionPageName(string conversionType)
     {
+        string target = conversionType.TrimEnd('@');
+
         if (s_builtInTypeKeywords.TryGetValue(target, out string? keyword))
         {
             return keyword;
@@ -287,10 +298,15 @@ internal static partial class XRefHrefFixer
 
     /// <summary>
     /// Matches the uid of an operator: <c>type</c> is its declaring type, <c>name</c> its metadata name without
-    /// <c>op_</c>, and <c>target</c> the return type of a conversion operator (after <c>~</c>), absent otherwise.
+    /// <c>op_</c>, <c>parameter</c> its parameter list without parentheses (the source type of a conversion
+    /// operator), and <c>target</c> the return type of a conversion operator (after <c>~</c>), absent otherwise.
     /// </summary>
-    [GeneratedRegex(@"^(?<type>.+)\.op_(?<name>\w+)(\(.*\))?(~(?<target>.+))?$")]
+    [GeneratedRegex(@"^(?<type>.+)\.op_(?<name>\w+)(\((?<parameter>.*)\))?(~(?<target>.+))?$")]
     private static partial Regex OperatorUidRegex();
+
+    // The member name of an indexer, up to its parameter list: `.Item(`.
+    [GeneratedRegex(@"\.Item\(")]
+    private static partial Regex IndexerUidRegex();
 
     // A type parameter of a generic type or method: `0 or ``0.
     [GeneratedRegex(@"^`+\d+$")]
