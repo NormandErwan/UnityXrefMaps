@@ -42,7 +42,7 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     /// comment id, logged as a warning.
     /// </returns>
     public XrefMapReference[] Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage,
-        string? shortVersion = null)
+        string? shortVersion)
     {
         List<XrefMapReference> fixedReferences = [];
 

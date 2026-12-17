@@ -22,7 +22,7 @@ internal abstract class HrefLayout(string apiUrl)
     /// <c>null</c> when unknown.
     /// </param>
     public static HrefLayout Create(string apiUrl, bool isPackage, IEnumerable<string> hrefNamespacesToTrim, IReadOnlySet<string> namespaces,
-        string? shortVersion = null)
+        string? shortVersion)
     {
         if (isPackage)
         {

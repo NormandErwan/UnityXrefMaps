@@ -302,6 +302,6 @@ public class HrefLayoutTests
     public void Create_PicksPackageThenHost(string apiUrl, bool isPackage, string expected)
     {
         // A type name: the layouts are internal, a public test method cannot take their type.
-        Assert.Equal(expected, HrefLayout.Create(apiUrl, isPackage, [], new HashSet<string>()).GetType().Name);
+        Assert.Equal(expected, HrefLayout.Create(apiUrl, isPackage, [], new HashSet<string>(), shortVersion: null).GetType().Name);
     }
 }
