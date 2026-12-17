@@ -1,4 +1,5 @@
 using System.Text;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace UnityXrefMaps.Tests;
 
@@ -72,9 +73,10 @@ public sealed class EndOfSupportTests
     }
 
     [Fact]
-    public void LoadDefault_ShippedFile_HasEditorDates()
+    public void TryLoad_ShippedFile_HasEditorDates()
     {
-        Assert.False(EndOfSupport.LoadDefault().IsSupported(new UnityVersion("2017.1", "2017.1.0f3"), Constants.DefaultUnityApiUrl, isPackage: false, Today));
+        Assert.True(EndOfSupport.TryLoad(null, NullLogger.Instance, out EndOfSupport? endOfSupport));
+        Assert.False(endOfSupport.IsSupported(new UnityVersion("2017.1", "2017.1.0f3"), Constants.DefaultUnityApiUrl, isPackage: false, Today));
     }
 
     private static EndOfSupport Load(string json)

@@ -25,11 +25,7 @@ internal sealed class VersionsCommand : Command
         "versions",
         "Print as JSON the newest tag of each supported major.minor version of a cloned repository: the tags the build command uses when --repositoryTags is not set.")
     {
-        Option<string> repositoryPathOption = new("--repositoryPath")
-        {
-            Description = "The path of the cloned Git repository. It is only read: neither fetched nor reset.",
-            DefaultValueFactory = _ => Constants.DefaultUnityRepositoryPath
-        };
+        Option<string> repositoryPathOption = CommonOptions.RepositoryPath("The path of the cloned Git repository. It is only read: neither fetched nor reset.");
 
         Option<string> apiUrlOption = new("--apiUrl")
         {
@@ -38,12 +34,8 @@ internal sealed class VersionsCommand : Command
                 "any other URL the Unity editor's.",
             DefaultValueFactory = _ => Constants.DefaultUnityApiUrl
         };
-        Option<string> packageRegexOption = new("--packageRegex")
-        {
-            Description = "The --packageRegex given to the build command: an --apiUrl it matches documents a package.",
-            DefaultValueFactory = _ => Constants.DefaultPackageRegex
-        };
-        Option<string?> endOfSupportFilePathOption = EndOfSupportOption.Create();
+        Option<string> packageRegexOption = CommonOptions.PackageRegex("The --packageRegex given to the build command: an --apiUrl it matches documents a package.");
+        Option<string?> endOfSupportFilePathOption = CommonOptions.EndOfSupportFilePath();
 
         Options.Add(repositoryPathOption);
         Options.Add(apiUrlOption);
@@ -66,19 +58,17 @@ internal sealed class VersionsCommand : Command
                 return 1;
             }
 
-            if (!EndOfSupportOption.TryLoad(endOfSupportFilePath, logger, out EndOfSupport? endOfSupport))
+            if (!EndOfSupport.TryLoad(endOfSupportFilePath, logger, out EndOfSupport? endOfSupport))
             {
                 return 1;
             }
 
             using Repository repository = new(repositoryPath);
 
-            DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
-
             // The skipped versions are not logged: the console logger writes to the standard output, which holds the JSON.
-            UnityVersion[] versions = [.. repository.GetLatestVersions().Where(version => endOfSupport.IsSupported(version, apiUrl, isPackage, today))];
+            (List<UnityVersion> versions, _) = endOfSupport.SplitBySupport(repository.GetLatestVersions(), apiUrl, isPackage);
 
-            parseResult.InvocationConfiguration.Output.WriteLine(JsonSerializer.Serialize(versions, VersionsJsonSerializerContext.Default.UnityVersionArray));
+            parseResult.InvocationConfiguration.Output.WriteLine(JsonSerializer.Serialize(versions, VersionsJsonSerializerContext.Default.ListUnityVersion));
 
             return 0;
         });
@@ -86,10 +76,10 @@ internal sealed class VersionsCommand : Command
 }
 
 /// <summary>
-/// The source-generated JSON metadata that writes the <see cref="UnityVersion"/> array without reflection, as
+/// The source-generated JSON metadata that writes the <see cref="UnityVersion"/> list without reflection, as
 /// required by Native AOT.
 /// </summary>
-[JsonSerializable(typeof(UnityVersion[]))]
+[JsonSerializable(typeof(List<UnityVersion>))]
 internal sealed partial class VersionsJsonSerializerContext : JsonSerializerContext
 {
 }
