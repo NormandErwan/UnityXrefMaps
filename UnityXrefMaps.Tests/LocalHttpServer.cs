@@ -9,6 +9,7 @@ namespace UnityXrefMaps.Tests;
 internal sealed class LocalHttpServer : IAsyncDisposable
 {
     private readonly HttpListener _listener = new();
+    private readonly CancellationTokenSource _disposed = new();
     private readonly Action<HttpListenerResponse, int>? _handleRequest;
     private readonly Task _serverLoop;
     private int _requestCount;
@@ -36,7 +37,12 @@ internal sealed class LocalHttpServer : IAsyncDisposable
         // A single Close(): Dispose() after Stop() binds the port freed by Stop() again, to unregister the prefixes
         // a second time, and throws when a parallel test holds that port (#85).
         _listener.Close();
+
+        // Close() fails the request waits pending when it runs, and marks the listener closed only once it returns: a
+        // wait the loop starts in between is never completed, so the loop stops waiting for it on its own.
+        await _disposed.CancelAsync();
         await _serverLoop;
+        _disposed.Dispose();
     }
 
     private async Task RunAsync()
@@ -45,7 +51,7 @@ internal sealed class LocalHttpServer : IAsyncDisposable
         {
             while (true)
             {
-                HttpListenerContext context = await _listener.GetContextAsync();
+                HttpListenerContext context = await _listener.GetContextAsync().WaitAsync(_disposed.Token);
 
                 int requestNumber = Interlocked.Increment(ref _requestCount);
                 _handleRequest?.Invoke(context.Response, requestNumber);
@@ -64,6 +70,10 @@ internal sealed class LocalHttpServer : IAsyncDisposable
         catch (InvalidOperationException)
         {
             // Listener stopped before the loop asked for the next request.
+        }
+        catch (OperationCanceledException)
+        {
+            // Server disposed while the loop waited for a request the closed listener never completes.
         }
     }
 
