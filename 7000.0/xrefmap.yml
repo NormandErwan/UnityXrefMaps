@@ -196781,6 +196781,16 @@ references:
   fullName.vb: 
   nameWithType: AssetsModuleAnalyzer.Analyze(AssetAnalysisContext)
   nameWithType.vb: 
+- uid: Unity.ProjectAuditor.Editor.Core.AssetsModuleAnalyzer.OnAnalysisStarted
+  name: OnAnalysisStarted()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unity/projectauditor/editor/core/assetsmoduleanalyzer/onanalysisstarted
+  commentId: M:Unity.ProjectAuditor.Editor.Core.AssetsModuleAnalyzer.OnAnalysisStarted
+  isSpec: 
+  fullName: Unity.ProjectAuditor.Editor.Core.AssetsModuleAnalyzer.OnAnalysisStarted()
+  fullName.vb: 
+  nameWithType: AssetsModuleAnalyzer.OnAnalysisStarted()
+  nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Core.AudioClipAnalysisContext
   name: AudioClipAnalysisContext
   name.vb: 
@@ -321111,6 +321121,16 @@ references:
   fullName.vb: 
   nameWithType: PlayerSettings.GetIncrementalIl2CppBuild(BuildTargetGroup)
   nameWithType.vb: 
+- uid: UnityEditor.PlayerSettings.GetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget)
+  name: GetInvariantGlobalization(NamedBuildTarget)
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityeditor/playersettings/getinvariantglobalization
+  commentId: M:UnityEditor.PlayerSettings.GetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget)
+  isSpec: 
+  fullName: UnityEditor.PlayerSettings.GetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget)
+  fullName.vb: 
+  nameWithType: PlayerSettings.GetInvariantGlobalization(NamedBuildTarget)
+  nameWithType.vb: 
 - uid: UnityEditor.PlayerSettings.GetManagedCodeVariant(UnityEditor.Build.NamedBuildTarget)
   name: GetManagedCodeVariant(NamedBuildTarget)
   name.vb: 
@@ -322931,6 +322951,16 @@ references:
   fullName.vb: UnityEditor.PlayerSettings.SetIncrementalIl2CppBuild(UnityEditor.BuildTargetGroup, Boolean)
   nameWithType: PlayerSettings.SetIncrementalIl2CppBuild(BuildTargetGroup, bool)
   nameWithType.vb: PlayerSettings.SetIncrementalIl2CppBuild(BuildTargetGroup, Boolean)
+- uid: UnityEditor.PlayerSettings.SetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget,System.Boolean)
+  name: SetInvariantGlobalization(NamedBuildTarget, bool)
+  name.vb: SetInvariantGlobalization(NamedBuildTarget, Boolean)
+  href: https://docs.unity.com/en-us/engine/7000.0/script-reference/unityeditor/playersettings/setinvariantglobalization
+  commentId: M:UnityEditor.PlayerSettings.SetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget,System.Boolean)
+  isSpec: 
+  fullName: UnityEditor.PlayerSettings.SetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget, bool)
+  fullName.vb: UnityEditor.PlayerSettings.SetInvariantGlobalization(UnityEditor.Build.NamedBuildTarget, Boolean)
+  nameWithType: PlayerSettings.SetInvariantGlobalization(NamedBuildTarget, bool)
+  nameWithType.vb: PlayerSettings.SetInvariantGlobalization(NamedBuildTarget, Boolean)
 - uid: UnityEditor.PlayerSettings.SetManagedCodeVariant(UnityEditor.Build.NamedBuildTarget,UnityEditor.ManagedCodeVariant)
   name: SetManagedCodeVariant(NamedBuildTarget, ManagedCodeVariant)
   name.vb: 

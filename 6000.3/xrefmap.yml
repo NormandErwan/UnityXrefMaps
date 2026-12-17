@@ -213361,6 +213361,16 @@ references:
   fullName.vb: 
   nameWithType: Screen.currentResolution
   nameWithType.vb: 
+- uid: UnityEngine.Device.Screen.currentSwapChainPreTransform
+  name: currentSwapChainPreTransform
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/device/screen/currentswapchainpretransform
+  commentId: P:UnityEngine.Device.Screen.currentSwapChainPreTransform
+  isSpec: 
+  fullName: UnityEngine.Device.Screen.currentSwapChainPreTransform
+  fullName.vb: 
+  nameWithType: Screen.currentSwapChainPreTransform
+  nameWithType.vb: 
 - uid: UnityEngine.Device.Screen.cutouts
   name: cutouts
   name.vb: 
@@ -334471,6 +334481,56 @@ references:
   fullName.vb: 
   nameWithType: SupportedRenderingFeatures.terrainDetailUnsupported
   nameWithType.vb: 
+- uid: UnityEngine.Rendering.SwapchainPreTransform
+  name: SwapchainPreTransform
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rendering/swapchainpretransform
+  commentId: T:UnityEngine.Rendering.SwapchainPreTransform
+  isSpec: 
+  fullName: UnityEngine.Rendering.SwapchainPreTransform
+  fullName.vb: 
+  nameWithType: SwapchainPreTransform
+  nameWithType.vb: 
+- uid: UnityEngine.Rendering.SwapchainPreTransform.Identity
+  name: Identity
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rendering/swapchainpretransform/identity
+  commentId: F:UnityEngine.Rendering.SwapchainPreTransform.Identity
+  isSpec: 
+  fullName: UnityEngine.Rendering.SwapchainPreTransform.Identity
+  fullName.vb: 
+  nameWithType: SwapchainPreTransform.Identity
+  nameWithType.vb: 
+- uid: UnityEngine.Rendering.SwapchainPreTransform.Rotate180
+  name: Rotate180
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rendering/swapchainpretransform/rotate180
+  commentId: F:UnityEngine.Rendering.SwapchainPreTransform.Rotate180
+  isSpec: 
+  fullName: UnityEngine.Rendering.SwapchainPreTransform.Rotate180
+  fullName.vb: 
+  nameWithType: SwapchainPreTransform.Rotate180
+  nameWithType.vb: 
+- uid: UnityEngine.Rendering.SwapchainPreTransform.Rotate270
+  name: Rotate270
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rendering/swapchainpretransform/rotate270
+  commentId: F:UnityEngine.Rendering.SwapchainPreTransform.Rotate270
+  isSpec: 
+  fullName: UnityEngine.Rendering.SwapchainPreTransform.Rotate270
+  fullName.vb: 
+  nameWithType: SwapchainPreTransform.Rotate270
+  nameWithType.vb: 
+- uid: UnityEngine.Rendering.SwapchainPreTransform.Rotate90
+  name: Rotate90
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rendering/swapchainpretransform/rotate90
+  commentId: F:UnityEngine.Rendering.SwapchainPreTransform.Rotate90
+  isSpec: 
+  fullName: UnityEngine.Rendering.SwapchainPreTransform.Rotate90
+  fullName.vb: 
+  nameWithType: SwapchainPreTransform.Rotate90
+  nameWithType.vb: 
 - uid: UnityEngine.Rendering.SynchronisationStage
   name: SynchronisationStage
   name.vb: 
@@ -341480,6 +341540,16 @@ references:
   fullName: UnityEngine.Screen.currentResolution
   fullName.vb: 
   nameWithType: Screen.currentResolution
+  nameWithType.vb: 
+- uid: UnityEngine.Screen.currentSwapChainPreTransform
+  name: currentSwapChainPreTransform
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/screen/currentswapchainpretransform
+  commentId: P:UnityEngine.Screen.currentSwapChainPreTransform
+  isSpec: 
+  fullName: UnityEngine.Screen.currentSwapChainPreTransform
+  fullName.vb: 
+  nameWithType: Screen.currentSwapChainPreTransform
   nameWithType.vb: 
 - uid: UnityEngine.Screen.cutouts
   name: cutouts

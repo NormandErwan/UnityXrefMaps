@@ -168251,6 +168251,16 @@ references:
   fullName.vb: 
   nameWithType: AssetsModuleAnalyzer.Analyze(AssetAnalysisContext)
   nameWithType.vb: 
+- uid: Unity.ProjectAuditor.Editor.Core.AssetsModuleAnalyzer.OnAnalysisStarted
+  name: OnAnalysisStarted()
+  name.vb: 
+  href: https://docs.unity.com/en-us/engine/6000.7/script-reference/unity/projectauditor/editor/core/assetsmoduleanalyzer/onanalysisstarted
+  commentId: M:Unity.ProjectAuditor.Editor.Core.AssetsModuleAnalyzer.OnAnalysisStarted
+  isSpec: 
+  fullName: Unity.ProjectAuditor.Editor.Core.AssetsModuleAnalyzer.OnAnalysisStarted()
+  fullName.vb: 
+  nameWithType: AssetsModuleAnalyzer.OnAnalysisStarted()
+  nameWithType.vb: 
 - uid: Unity.ProjectAuditor.Editor.Core.AudioClipAnalysisContext
   name: AudioClipAnalysisContext
   name.vb: 
