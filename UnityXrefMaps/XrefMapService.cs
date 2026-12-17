@@ -33,14 +33,16 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
 
     /// <summary>
     /// Fixes the <see cref="XrefMapReference.Href"/> of the references with the <see cref="HrefLayout"/> of
-    /// <paramref name="apiUrl"/>. The references are modified in place.
+    /// <paramref name="apiUrl"/> and of the Unity <paramref name="shortVersion"/>, <c>null</c> when unknown. The
+    /// references are modified in place.
     /// </summary>
     /// <returns>
     /// The references whose href was fixed, in their order. A reference with an <c>Overload:</c> comment id (see
     /// <see cref="XrefMapReference.IsOverload"/>) is left out, and so is one without a <c>&lt;type&gt;:&lt;uid&gt;</c>
     /// comment id, logged as a warning.
     /// </returns>
-    public XrefMapReference[] Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage)
+    public XrefMapReference[] Process(string apiUrl, IEnumerable<XrefMapReference> references, IEnumerable<string> hrefNamespacesToTrim, bool isPackage,
+        string? shortVersion = null)
     {
         List<XrefMapReference> fixedReferences = [];
 
@@ -51,7 +53,7 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
             .Where(reference => reference.CommentId?.StartsWith("N:", StringComparison.Ordinal) == true)
             .Select(reference => reference.CommentId![2..])];
 
-        HrefLayout layout = HrefLayout.Create(apiUrl, isPackage, hrefNamespacesToTrim, namespaces);
+        HrefLayout layout = HrefLayout.Create(apiUrl, isPackage, hrefNamespacesToTrim, namespaces, shortVersion);
 
         foreach (XrefMapReference reference in allReferences)
         {

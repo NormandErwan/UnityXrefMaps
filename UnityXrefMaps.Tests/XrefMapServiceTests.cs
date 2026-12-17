@@ -167,6 +167,22 @@ references:
         Assert.Equal("https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/methodcollectionenumerator/dispose", processed[1].Href);
     }
 
+    [Theory]
+    [InlineData("2020.3", "Vector2Int-operator_")]
+    [InlineData("2022.2", "Vector2Int-operator_Vector3Int")]
+    public void Process_DocsUnity3d_NamesExplicitConversionPagesByVersion(string shortVersion, string expectedPage)
+    {
+        string apiUrl = $"https://docs.unity3d.com/{shortVersion}/Documentation/ScriptReference/";
+        XrefMapReference[] references =
+        [
+            new() { Uid = "UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", CommentId = "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int" },
+        ];
+
+        XrefMapReference[] processed = [.. new XrefMapService(NullLogger<XrefMapService>.Instance).Process(apiUrl, references, ["UnityEngine"], isPackage: false, shortVersion)];
+
+        Assert.Equal($"{apiUrl}{expectedPage}.html", processed[0].Href);
+    }
+
     private static async Task<XrefMap> LoadAsync(string xrefMapText)
     {
         string filePath = Path.GetTempFileName();

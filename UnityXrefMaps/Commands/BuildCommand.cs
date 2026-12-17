@@ -327,7 +327,7 @@ internal sealed class BuildCommand : RootCommand
 
             (string apiUrl, string[] trimNamespaces) = settings.ResolveApiUrl(shortVersion);
 
-            xrefMap.References = xrefMapService.Process(apiUrl, xrefMap.References, trimNamespaces, settings.IsPackage);
+            xrefMap.References = xrefMapService.Process(apiUrl, xrefMap.References, trimNamespaces, settings.IsPackage, shortVersion);
 
             await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
 

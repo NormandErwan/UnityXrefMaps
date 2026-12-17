@@ -18,5 +18,5 @@
   { "uid": "UnityEngine.Vector3.op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)", "rule": "arithmetic operator" },
   { "uid": "UnityEngine.Vector3.op_Equality(UnityEngine.Vector3,UnityEngine.Vector3)", "rule": "comparison operator" },
   { "uid": "UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3", "rule": "implicit conversion, named after its source type" },
-  { "uid": "UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "rule": "explicit conversion, named after its target type; in 2019.4 and older, Unity's own page is Vector2Int-operator_" }
+  { "uid": "UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "rule": "explicit conversion, named after its target type; operator_ alone up to 2022.1, 2021.3 excepted" }
 ]

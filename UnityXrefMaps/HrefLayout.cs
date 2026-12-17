@@ -17,7 +17,12 @@ internal abstract class HrefLayout(string apiUrl)
     /// <param name="isPackage">Whether the map documents a Unity package rather than the Unity API.</param>
     /// <param name="hrefNamespacesToTrim">The namespaces docs.unity3d.com omits from its page names; ignored otherwise.</param>
     /// <param name="namespaces">The namespaces of the map, which tell a docs.unity.com href where a uid's namespace ends.</param>
-    public static HrefLayout Create(string apiUrl, bool isPackage, IEnumerable<string> hrefNamespacesToTrim, IReadOnlySet<string> namespaces)
+    /// <param name="shortVersion">
+    /// The <c>major.minor</c> Unity version of the documentation, which some docs.unity3d.com page names depend on;
+    /// <c>null</c> when unknown.
+    /// </param>
+    public static HrefLayout Create(string apiUrl, bool isPackage, IEnumerable<string> hrefNamespacesToTrim, IReadOnlySet<string> namespaces,
+        string? shortVersion = null)
     {
         if (isPackage)
         {
@@ -27,7 +32,7 @@ internal abstract class HrefLayout(string apiUrl)
         return Uri.TryCreate(apiUrl, UriKind.Absolute, out Uri? uri)
             && string.Equals(uri.Host, DocsUnityComHrefLayout.Host, StringComparison.OrdinalIgnoreCase)
             ? new DocsUnityComHrefLayout(apiUrl, namespaces)
-            : new DocsUnity3dHrefLayout(apiUrl, hrefNamespacesToTrim);
+            : new DocsUnity3dHrefLayout(apiUrl, hrefNamespacesToTrim, shortVersion);
     }
 
     /// <summary>

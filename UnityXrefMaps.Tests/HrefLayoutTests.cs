@@ -85,6 +85,29 @@ public class HrefLayoutTests
         Assert.Equal($"{apiUrl}{expectedPage}.html", new DocsUnity3dHrefLayout(apiUrl, ["UnityEditor", "UnityEngine"]).Fix(xrefMapReference));
     }
 
+    // Up to 2022.1, 2021.3 excepted, an explicit conversion page is `operator_` alone; each page checked online (status
+    // 200, and 404 for the other name) on 2026-12-17. Implicit conversions keep their name.
+    [Theory]
+    [InlineData("2018.3", "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_")]
+    [InlineData("2021.2", "M:UnityEngine.Vector3Int.op_Explicit(UnityEngine.Vector3Int)~UnityEngine.Vector2Int", "Vector3Int-operator_")]
+    [InlineData("2022.1", "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_")]
+    [InlineData("2021.3", "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
+    [InlineData("2022.2", "M:UnityEngine.Vector3Int.op_Explicit(UnityEngine.Vector3Int)~UnityEngine.Vector2Int", "Vector3Int-operator_Vector2Int")]
+    [InlineData(null, "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
+    [InlineData("2020.3", "M:UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3", "Vector2-operator_Vector2")]
+    public void Unity_Fix_ExplicitConversion_DependsOnVersion(string? shortVersion, string commentId, string expectedPage)
+    {
+        string apiUrl = $"https://docs.unity3d.com/{shortVersion ?? "6000.1"}/Documentation/ScriptReference/";
+
+        XrefMapReference xrefMapReference = new()
+        {
+            Name = "operator",
+            CommentId = commentId,
+        };
+
+        Assert.Equal($"{apiUrl}{expectedPage}.html", new DocsUnity3dHrefLayout(apiUrl, ["UnityEngine"], shortVersion).Fix(xrefMapReference));
+    }
+
     // Conversion types whose generic arguments must be removed from the page name, nested ones included.
     [Theory]
     [InlineData("M:Namespace.Type.op_Implicit(System.Span{System.Collections.Generic.List{System.Int32}})~Namespace.Type", "Namespace.Type-operator_SpanT")]

@@ -9,8 +9,12 @@ namespace UnityXrefMaps;
 /// </summary>
 /// <param name="apiUrl">The root URL of the documentation, formatted with the version and ending with a slash.</param>
 /// <param name="hrefNamespacesToTrim">The namespaces docs.unity3d.com omits from its page names.</param>
-internal sealed partial class DocsUnity3dHrefLayout(string apiUrl, IEnumerable<string> hrefNamespacesToTrim) : HrefLayout(apiUrl)
+/// <param name="shortVersion">The <c>major.minor</c> Unity version of the documentation; <c>null</c> when unknown.</param>
+internal sealed partial class DocsUnity3dHrefLayout(string apiUrl, IEnumerable<string> hrefNamespacesToTrim, string? shortVersion = null)
+    : HrefLayout(apiUrl)
 {
+    private readonly bool _unnamedExplicitConversionPages = HasUnnamedExplicitConversionPages(shortVersion);
+
     protected override string GetHref(string type, string uid)
     {
         string href;
@@ -24,7 +28,7 @@ internal sealed partial class DocsUnity3dHrefLayout(string apiUrl, IEnumerable<s
         {
             href = type switch
             {
-                "M" => ReplaceOperatorName(uid),
+                "M" => ReplaceOperatorName(uid, _unnamedExplicitConversionPages),
                 // An indexer's metadata name is Item; Unity names its page Index_operator.
                 "P" => IndexerUidRegex().Replace(uid, ".Index_operator("),
                 _ => uid,
@@ -103,9 +107,10 @@ internal sealed partial class DocsUnity3dHrefLayout(string apiUrl, IEnumerable<s
     /// <summary>
     /// Replaces an operator's member name, parameters and return type in its uid by the name of its Unity
     /// Scripting API page: <c>Namespace.Type.op_Inequality(Namespace.Type,Namespace.Type)</c> becomes
-    /// <c>Namespace.Type.operator_ne</c>.
+    /// <c>Namespace.Type.operator_ne</c>. When <c>unnamedExplicitConversionPages</c>, an explicit conversion page is
+    /// <c>operator_</c> alone.
     /// </summary>
-    private static string ReplaceOperatorName(string uid)
+    private static string ReplaceOperatorName(string uid, bool unnamedExplicitConversionPages)
     {
         Match match = OperatorUidRegex().Match(uid);
 
@@ -117,12 +122,26 @@ internal sealed partial class DocsUnity3dHrefLayout(string apiUrl, IEnumerable<s
         string name = match.Groups["name"].Value;
         Group target = match.Groups["target"];
 
-        string pageName = target.Success
-            ? GetConversionPageName(name == "Implicit" ? match.Groups["parameter"].Value : target.Value)
-            : s_unityOperatorNames.GetValueOrDefault(name, name);
+        string pageName = (target.Success, name) switch
+        {
+            (true, "Explicit") when unnamedExplicitConversionPages => string.Empty,
+            (true, "Implicit") => GetConversionPageName(match.Groups["parameter"].Value),
+            (true, _) => GetConversionPageName(target.Value),
+            _ => s_unityOperatorNames.GetValueOrDefault(name, name),
+        };
 
         return $"{match.Groups["type"].Value}.operator_{pageName}";
     }
+
+    /// <summary>
+    /// Returns whether Unity names the page of an explicit conversion <c>operator_</c> alone
+    /// (<c>Vector2Int-operator_</c>), as it does up to 2022.1, 2021.3 excepted: checked online on 2026-12-17 for the
+    /// conversions of <c>Vector2Int</c> and <c>Vector3Int</c> in 2018.3, 2020.3, 2021.2, 2021.3, 2022.1 and 2022.2.
+    /// </summary>
+    private static bool HasUnnamedExplicitConversionPages(string? shortVersion) =>
+        Version.TryParse(shortVersion, out Version? version)
+        && version < new Version(2022, 2)
+        && version != new Version(2021, 3);
 
     /// <summary>
     /// Returns the name Unity gives to the page of a conversion operator: the name of the type an <c>implicit</c>
