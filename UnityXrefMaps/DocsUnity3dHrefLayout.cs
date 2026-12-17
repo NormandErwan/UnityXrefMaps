@@ -3,148 +3,15 @@ using System.Text.RegularExpressions;
 namespace UnityXrefMaps;
 
 /// <summary>
-/// Replaces the DocFX href of each xref map reference by the URL of its page in the online documentation, whose
-/// <see cref="HrefLayout"/> depends on the site. The href is built from the comment id only
-/// (<c>&lt;type&gt;:&lt;uid&gt;</c>), never from the DocFX href or the name. <c>XRefHrefFixerTests</c> lists the
-/// expected href of each case.
+/// docs.unity3d.com: no namespace page (<c>index</c>) and no anchor, one <c>.html</c> page per member, overloads
+/// sharing one. A member whose name starts with a lowercase letter is joined to its type with a dash
+/// (<c>Type-member</c>), as Unity names those pages.
 /// </summary>
-internal static partial class XRefHrefFixer
+/// <param name="apiUrl">The root URL of the documentation, formatted with the version and ending with a slash.</param>
+/// <param name="hrefNamespacesToTrim">The namespaces docs.unity3d.com omits from its page names.</param>
+internal sealed partial class DocsUnity3dHrefLayout(string apiUrl, IEnumerable<string> hrefNamespacesToTrim) : HrefLayout(apiUrl)
 {
-    /// <summary>
-    /// Returns the URL of the page of a reference, or <c>null</c> when its comment id is not <c>&lt;type&gt;:&lt;uid&gt;</c>.
-    /// </summary>
-    /// <param name="apiUrl">The root URL of the documentation, formatted with the version and ending with a slash.</param>
-    /// <param name="xrefMapReference">The reference; only its comment id is read.</param>
-    /// <param name="hrefNamespacesToTrim">The namespaces docs.unity3d.com omits from its page names; ignored otherwise.</param>
-    /// <param name="layout">The URL layout of <paramref name="apiUrl"/>, from <see cref="GetLayout"/>.</param>
-    /// <param name="namespaces">The namespaces of the map, which tell a docs.unity.com href where a uid's namespace ends.</param>
-    public static string? Fix(string apiUrl, XrefMapReference xrefMapReference, IEnumerable<string> hrefNamespacesToTrim, HrefLayout layout,
-        IReadOnlySet<string>? namespaces = null)
-    {
-        // A comment id is `<type>:<uid>`; the uid can hold colons, e.g. multidimensional array bounds `[0:,0:]`.
-        string[]? parts = xrefMapReference.CommentId?.Split(':', 2);
-
-        if (parts is not [string type, string uid])
-        {
-            return null;
-        }
-
-        return layout switch
-        {
-            HrefLayout.Package => FixPackage(apiUrl, type, uid),
-            HrefLayout.DocsUnityCom => FixUnityDocs(apiUrl, type, uid, namespaces ?? new HashSet<string>()),
-            HrefLayout.DocsUnity3d => FixUnity(apiUrl, type, uid, hrefNamespacesToTrim),
-            _ => throw new ArgumentOutOfRangeException(nameof(layout), layout, null),
-        };
-    }
-
-    /// <summary>
-    /// Returns <see cref="HrefLayout.Package"/> for a package, otherwise the layout of <paramref name="apiUrl"/>'s host.
-    /// </summary>
-    public static HrefLayout GetLayout(string apiUrl, bool isPackage)
-    {
-        if (isPackage)
-        {
-            return HrefLayout.Package;
-        }
-
-        return Uri.TryCreate(apiUrl, UriKind.Absolute, out Uri? uri)
-            && string.Equals(uri.Host, DocsUnityComHost, StringComparison.OrdinalIgnoreCase)
-            ? HrefLayout.DocsUnityCom
-            : HrefLayout.DocsUnity3d;
-    }
-
-    private const string DocsUnityComHost = "docs.unity.com";
-
-    /// <summary>
-    /// docs.unity.com: the uid without its signature, lowercase, one path segment per namespace or type
-    /// (<c>unityengine/vector3/op-inequality</c>). The types nested in the outermost one are joined into one segment,
-    /// which needs the uid's namespace from <paramref name="namespaces"/>.
-    /// </summary>
-    private static string FixUnityDocs(string apiUrl, string type, string uid, IReadOnlySet<string> namespaces)
-    {
-        // The parameter list can hold dots, and a conversion's return type follows it: both go before the uid is split on its dots.
-        string[] segments = UnityDocsSignatureRegex().Replace(uid, string.Empty).Split('.');
-
-        int namespaceLength = GetNamespaceLength(segments, namespaces);
-
-        if (type is not "N" && namespaceLength > 0)
-        {
-            // The type names, then the member name unless the entry is a type.
-            int typeNamesEnd = type == "T" ? segments.Length : segments.Length - 1;
-            int nestedStart = namespaceLength + 1;
-
-            if (typeNamesEnd - nestedStart > 1)
-            {
-                string nestedTypeNames = string.Concat(segments[nestedStart..typeNamesEnd]);
-
-                segments = [.. segments[..nestedStart], nestedTypeNames, .. segments[typeNamesEnd..]];
-            }
-        }
-
-        string path = string.Join('/', segments);
-
-        path = path.Replace("#ctor", "ctor");
-        path = MethodTypeParametersRegex().Replace(path, string.Empty);
-        path = path.Replace("`", string.Empty);
-        path = path.Replace('_', '-');
-
-        return apiUrl + path.ToLowerInvariant();
-    }
-
-    /// <summary>
-    /// Returns how many leading <paramref name="segments"/> form the longest known namespace, 0 when none does.
-    /// </summary>
-    private static int GetNamespaceLength(string[] segments, IReadOnlySet<string> namespaces)
-    {
-        for (int length = segments.Length; length > 0; length--)
-        {
-            if (namespaces.Contains(string.Join('.', segments[..length])))
-            {
-                return length;
-            }
-        }
-
-        return 0;
-    }
-
-    /// <summary>
-    /// Package API site, DocFX's layout: a namespace or a type has its own page, a member is an anchor on its declaring
-    /// type's page, made of its uid with every non-word character as <c>_</c>.
-    /// </summary>
-    /// <seealso href="https://github.com/dotnet/docfx/blob/main/src/Docfx.Dotnet/SymbolUrlResolver.cs#L37"/>
-    private static string FixPackage(string apiUrl, string type, string uid)
-    {
-        if (type is "N" or "T")
-        {
-            return $"{apiUrl}{uid}.html";
-        }
-
-        string anchor = NonWordCharRegex().Replace(uid, "_");
-
-        return $"{apiUrl}{GetDeclaringTypeFullName(uid)}.html#{anchor}";
-    }
-
-    /// <summary>
-    /// Returns everything before the member name of a uid. The parameter list goes first, as it can hold dots. The
-    /// display name is not used: it differs from the uid for constructors, operators, indexers and finalizers.
-    /// </summary>
-    private static string GetDeclaringTypeFullName(string memberUid)
-    {
-        int parameterListStart = memberUid.IndexOf('(');
-        string memberFullName = parameterListStart < 0 ? memberUid : memberUid[..parameterListStart];
-
-        int memberNameStart = memberFullName.LastIndexOf('.');
-
-        return memberNameStart < 0 ? string.Empty : memberFullName[..memberNameStart];
-    }
-
-    /// <summary>
-    /// docs.unity3d.com: no namespace page (<c>index</c>) and no anchor, one <c>.html</c> page per member, overloads
-    /// sharing one. A member whose name starts with a lowercase letter is joined to its type with a dash
-    /// (<c>Type-member</c>), as Unity names those pages.
-    /// </summary>
-    private static string FixUnity(string apiUrl, string type, string uid, IEnumerable<string> hrefNamespacesToTrim)
+    protected override string GetHref(string type, string uid)
     {
         string href;
 
@@ -186,7 +53,7 @@ internal static partial class XRefHrefFixer
             }
         }
 
-        return apiUrl + href + ".html";
+        return ApiUrl + href + ".html";
     }
 
     /// <summary>
@@ -334,16 +201,4 @@ internal static partial class XRefHrefFixer
     // From the first member whose name starts with a lowercase letter, captured without its dot.
     [GeneratedRegex(@"\.([a-z].*)$")]
     private static partial Regex PropertyHrefRegex();
-
-    // Matches a character that is not a letter, a digit or an underscore; it becomes `_` in a package anchor.
-    [GeneratedRegex(@"\W")]
-    private static partial Regex NonWordCharRegex();
-
-    // A parameter list, then a conversion's return type, or a return type alone: `(A,B)~C`, `(A)`, `~C`.
-    [GeneratedRegex(@"(\(.*\))?(~.*)?$")]
-    private static partial Regex UnityDocsSignatureRegex();
-
-    // The type parameters of a generic method: ``2 (a generic type has a single backtick).
-    [GeneratedRegex(@"``\d+")]
-    private static partial Regex MethodTypeParametersRegex();
 }

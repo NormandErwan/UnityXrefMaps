@@ -51,7 +51,7 @@ internal static class Constants
     /// <summary>
     /// The default regular expression an API URL is matched against to tell a Unity package from the Unity Scripting
     /// API: <c>https://docs.unity3d.com/Packages/</c>, so a URL under it is a package one (see
-    /// <see cref="XRefHrefFixer"/>).
+    /// <see cref="HrefLayout"/>).
     /// </summary>
     public const string DefaultPackageRegex = @"https://docs.unity3d.com/Packages/";
 }

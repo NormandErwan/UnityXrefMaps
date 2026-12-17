@@ -32,8 +32,8 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
     }
 
     /// <summary>
-    /// Fixes the <see cref="XrefMapReference.Href"/> of the references with <see cref="XRefHrefFixer.Fix"/>, which
-    /// documents the URL layouts. The references are modified in place.
+    /// Fixes the <see cref="XrefMapReference.Href"/> of the references with the <see cref="HrefLayout"/> of
+    /// <paramref name="apiUrl"/>. The references are modified in place.
     /// </summary>
     /// <returns>
     /// The references whose href was fixed, in their order. A reference with an <c>Overload:</c> comment id (see
@@ -51,7 +51,7 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
             .Where(reference => reference.CommentId?.StartsWith("N:", StringComparison.Ordinal) == true)
             .Select(reference => reference.CommentId![2..])];
 
-        HrefLayout layout = XRefHrefFixer.GetLayout(apiUrl, isPackage);
+        HrefLayout layout = HrefLayout.Create(apiUrl, isPackage, hrefNamespacesToTrim, namespaces);
 
         foreach (XrefMapReference reference in allReferences)
         {
@@ -60,7 +60,7 @@ internal sealed class XrefMapService(ILogger<XrefMapService> logger)
                 continue;
             }
 
-            string? href = XRefHrefFixer.Fix(apiUrl, reference, hrefNamespacesToTrim, layout, namespaces);
+            string? href = layout.Fix(reference);
 
             if (href is null)
             {

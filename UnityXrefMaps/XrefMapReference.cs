@@ -5,7 +5,7 @@ namespace UnityXrefMaps;
 /// <summary>
 /// Represents a reference item on a <see cref="XrefMap"/>: one documented API entry (namespace, type or member) and
 /// where its documentation page is. Each property maps to the YAML key of the same name in the xref map, and is
-/// <c>null</c> when the key is absent. Only <see cref="Href"/> is changed by the tool, see <see cref="XRefHrefFixer"/>.
+/// <c>null</c> when the key is absent. Only <see cref="Href"/> is changed by the tool, see <see cref="HrefLayout"/>.
 /// </summary>
 public sealed class XrefMapReference
 {
@@ -29,7 +29,7 @@ public sealed class XrefMapReference
 
     /// <summary>
     /// Gets or sets the URL of the documentation page of the entry. It is replaced by the href built from
-    /// <see cref="CommentId"/> by <see cref="XRefHrefFixer.Fix"/>.
+    /// <see cref="CommentId"/> by <see cref="HrefLayout.Fix"/>.
     /// </summary>
     [YamlMember(Alias = "href")]
     public string? Href { get; set; }
