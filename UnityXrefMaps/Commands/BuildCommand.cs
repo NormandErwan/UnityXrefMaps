@@ -17,7 +17,7 @@ namespace UnityXrefMaps.Commands;
 /// <remarks>
 /// Syncs the repository, then for each tag: hard resets the repository to it, runs <c>docfx</c> with the configuration
 /// file, then writes the generated <c>xrefmap.yml</c> to the <c>--xrefMapsPath</c> of the tag, its hrefs fixed with
-/// <see cref="XRefHrefFixer"/>. A tag that fails is logged and skipped; the others are still built. The exit code is 0
+/// <see cref="HrefLayout"/>. A tag that fails is logged and skipped; the others are still built. The exit code is 0
 /// when every tag succeeded, 1 otherwise, or when the configuration or the end of support file cannot be read.
 /// </remarks>
 internal sealed class BuildCommand : RootCommand
@@ -327,7 +327,7 @@ internal sealed class BuildCommand : RootCommand
 
             (string apiUrl, string[] trimNamespaces) = settings.ResolveApiUrl(shortVersion);
 
-            xrefMap.References = xrefMapService.Process(apiUrl, xrefMap.References, trimNamespaces, settings.IsPackage);
+            xrefMap.References = xrefMapService.Process(apiUrl, xrefMap.References, trimNamespaces, settings.IsPackage, shortVersion);
 
             await xrefMapService.Save(xrefMapPath, xrefMap, cancellationToken);
 

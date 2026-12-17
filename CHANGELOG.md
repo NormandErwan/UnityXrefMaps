@@ -26,7 +26,8 @@ the release fails when the tagged version has no section.
 - Xref maps changed: operator hrefs now point to their Unity Scripting API page, multidimensional array uids keep their
   bounds, and package member hrefs are taken from their uid. On docs.unity3d.com, an event's page is joined to its type
   with a dash (`Application-unloading`), an indexer's page is `Type.Index_operator`, and a conversion operator's page is
-  named after its source type when implicit, its target type when explicit, as Unity names them.
+  named after its source type when implicit, its target type when explicit, as Unity names them. Up to 2022.1,
+  2021.3 excepted, an explicit conversion's page is `operator_` alone (`Vector2Int-operator_`), as Unity names it there.
 
 ### Highlights
 

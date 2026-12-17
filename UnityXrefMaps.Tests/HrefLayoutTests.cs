@@ -1,6 +1,6 @@
 namespace UnityXrefMaps.Tests;
 
-public class XRefHrefFixerTests
+public class HrefLayoutTests
 {
     [Theory]
     [InlineData(
@@ -36,7 +36,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEngine"], HrefLayout.DocsUnity3d));
+        Assert.Equal(expected, new DocsUnity3dHrefLayout(apiUrl, ["UnityEngine"]).Fix(xrefMapReference));
     }
 
     // Operator pages of the Unity 6000.6 Scripting API, each checked online (status 200) on 2026-12-05; the conversion
@@ -82,7 +82,30 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], HrefLayout.DocsUnity3d));
+        Assert.Equal($"{apiUrl}{expectedPage}.html", new DocsUnity3dHrefLayout(apiUrl, ["UnityEditor", "UnityEngine"]).Fix(xrefMapReference));
+    }
+
+    // Up to 2022.1, 2021.3 excepted, an explicit conversion page is `operator_` alone; each page checked online (status
+    // 200, and 404 for the other name) on 2026-12-17. Implicit conversions keep their name.
+    [Theory]
+    [InlineData("2018.3", "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_")]
+    [InlineData("2021.2", "M:UnityEngine.Vector3Int.op_Explicit(UnityEngine.Vector3Int)~UnityEngine.Vector2Int", "Vector3Int-operator_")]
+    [InlineData("2022.1", "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_")]
+    [InlineData("2021.3", "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
+    [InlineData("2022.2", "M:UnityEngine.Vector3Int.op_Explicit(UnityEngine.Vector3Int)~UnityEngine.Vector2Int", "Vector3Int-operator_Vector2Int")]
+    [InlineData(null, "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", "Vector2Int-operator_Vector3Int")]
+    [InlineData("2020.3", "M:UnityEngine.Vector2.op_Implicit(UnityEngine.Vector2)~UnityEngine.Vector3", "Vector2-operator_Vector2")]
+    public void Unity_Fix_ExplicitConversion_DependsOnVersion(string? shortVersion, string commentId, string expectedPage)
+    {
+        string apiUrl = $"https://docs.unity3d.com/{shortVersion ?? "6000.1"}/Documentation/ScriptReference/";
+
+        XrefMapReference xrefMapReference = new()
+        {
+            Name = "operator",
+            CommentId = commentId,
+        };
+
+        Assert.Equal($"{apiUrl}{expectedPage}.html", new DocsUnity3dHrefLayout(apiUrl, ["UnityEngine"], shortVersion).Fix(xrefMapReference));
     }
 
     // Conversion types whose generic arguments must be removed from the page name, nested ones included.
@@ -100,7 +123,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal($"{apiUrl}{expectedPage}.html", XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.DocsUnity3d));
+        Assert.Equal($"{apiUrl}{expectedPage}.html", new DocsUnity3dHrefLayout(apiUrl, []).Fix(xrefMapReference));
     }
 
     // Pages of the Unity 6000.3 Scripting API on docs.unity.com, one per kind of entry, each checked online (status 200)
@@ -136,7 +159,7 @@ public class XRefHrefFixerTests
         };
 
         // docs.unity.com keeps every namespace in its paths: the namespaces to trim are ignored.
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, ["UnityEditor", "UnityEngine"], HrefLayout.DocsUnityCom, s_namespaces));
+        Assert.Equal(apiUrl + expectedPage, new DocsUnityComHrefLayout(apiUrl, s_namespaces).Fix(xrefMapReference));
     }
 
     // The namespaces of the docs.unity.com cases, as the N: references of a map give them.
@@ -163,7 +186,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.DocsUnityCom, s_namespaces));
+        Assert.Equal(apiUrl + expectedPage, new DocsUnityComHrefLayout(apiUrl, s_namespaces).Fix(xrefMapReference));
     }
 
     [Theory]
@@ -215,7 +238,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(expected, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.Package));
+        Assert.Equal(expected, new PackageHrefLayout(apiUrl).Fix(xrefMapReference));
     }
 
     [Theory]
@@ -232,7 +255,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        string? href = XRefHrefFixer.Fix("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/", xrefMapReference, [], HrefLayout.Package);
+        string? href = new PackageHrefLayout("https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/api/").Fix(xrefMapReference);
 
         Assert.Equal(expected, href);
     }
@@ -258,7 +281,7 @@ public class XRefHrefFixerTests
             CommentId = commentId,
         };
 
-        Assert.Equal(apiUrl + expectedPage, XRefHrefFixer.Fix(apiUrl, xrefMapReference, [], HrefLayout.Package));
+        Assert.Equal(apiUrl + expectedPage, new PackageHrefLayout(apiUrl).Fix(xrefMapReference));
     }
 
     [Theory]
@@ -268,17 +291,17 @@ public class XRefHrefFixerTests
     {
         XrefMapReference xrefMapReference = new() { CommentId = commentId };
 
-        Assert.Null(XRefHrefFixer.Fix("https://docs.unity3d.com/6000.0/Documentation/ScriptReference/", xrefMapReference, [], HrefLayout.DocsUnity3d));
+        Assert.Null(new DocsUnity3dHrefLayout("https://docs.unity3d.com/6000.0/Documentation/ScriptReference/", []).Fix(xrefMapReference));
     }
 
     [Theory]
-    [InlineData("https://docs.unity3d.com/6000.0/Documentation/ScriptReference/", false, "DocsUnity3d")]
-    [InlineData("https://DOCS.UNITY.COM/en-us/engine/6000.3/script-reference/", false, "DocsUnityCom")]
-    [InlineData("https://docs.unity.com/en-us/engine/6000.3/script-reference/", true, "Package")]
-    [InlineData("not a url", false, "DocsUnity3d")]
-    public void GetLayout_PicksPackageThenHost(string apiUrl, bool isPackage, string expected)
+    [InlineData("https://docs.unity3d.com/6000.0/Documentation/ScriptReference/", false, nameof(DocsUnity3dHrefLayout))]
+    [InlineData("https://DOCS.UNITY.COM/en-us/engine/6000.3/script-reference/", false, nameof(DocsUnityComHrefLayout))]
+    [InlineData("https://docs.unity.com/en-us/engine/6000.3/script-reference/", true, nameof(PackageHrefLayout))]
+    [InlineData("not a url", false, nameof(DocsUnity3dHrefLayout))]
+    public void Create_PicksPackageThenHost(string apiUrl, bool isPackage, string expected)
     {
-        // A string: HrefLayout is internal, a public test method cannot take it.
-        Assert.Equal(Enum.Parse<HrefLayout>(expected), XRefHrefFixer.GetLayout(apiUrl, isPackage));
+        // A type name: the layouts are internal, a public test method cannot take their type.
+        Assert.Equal(expected, HrefLayout.Create(apiUrl, isPackage, [], new HashSet<string>(), shortVersion: null).GetType().Name);
     }
 }

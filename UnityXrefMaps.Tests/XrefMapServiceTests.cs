@@ -134,7 +134,7 @@ references:
             new() { Uid = "Sample.Clock", Href = "b.html", CommentId = "T:Sample.Clock" },
         ];
 
-        XrefMapReference[] processed = new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false);
+        XrefMapReference[] processed = new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false, shortVersion: null);
 
         Assert.Equal("Sample.Clock", Assert.Single(processed).Uid);
         Assert.Contains(logger.Collector.GetSnapshot(), r => r.Level == LogLevel.Warning && r.Message.Contains("Sample.Invalid", StringComparison.Ordinal));
@@ -146,7 +146,7 @@ references:
         FakeLogger<XrefMapService> logger = new();
         XrefMapReference[] references = [new() { Uid = "Sample.Clock.Tick*", CommentId = "Overload:Sample.Clock.Tick" }];
 
-        XrefMapReference[] processed = new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false);
+        XrefMapReference[] processed = new XrefMapService(logger).Process("https://docs.unity3d.com/ScriptReference/", references, [], isPackage: false, shortVersion: null);
 
         Assert.Empty(processed);
         Assert.Empty(logger.Collector.GetSnapshot());
@@ -162,9 +162,25 @@ references:
             new() { Uid = "UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose", CommentId = "M:UnityEditor.TypeCache.MethodCollection.Enumerator.Dispose" },
         ];
 
-        XrefMapReference[] processed = new XrefMapService(NullLogger<XrefMapService>.Instance).Process("https://docs.unity.com/en-us/engine/6000.3/script-reference/", references, [], isPackage: false);
+        XrefMapReference[] processed = new XrefMapService(NullLogger<XrefMapService>.Instance).Process("https://docs.unity.com/en-us/engine/6000.3/script-reference/", references, [], isPackage: false, shortVersion: null);
 
         Assert.Equal("https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/typecache/methodcollectionenumerator/dispose", processed[1].Href);
+    }
+
+    [Theory]
+    [InlineData("2020.3", "Vector2Int-operator_")]
+    [InlineData("2022.2", "Vector2Int-operator_Vector3Int")]
+    public void Process_DocsUnity3d_NamesExplicitConversionPagesByVersion(string shortVersion, string expectedPage)
+    {
+        string apiUrl = $"https://docs.unity3d.com/{shortVersion}/Documentation/ScriptReference/";
+        XrefMapReference[] references =
+        [
+            new() { Uid = "UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int", CommentId = "M:UnityEngine.Vector2Int.op_Explicit(UnityEngine.Vector2Int)~UnityEngine.Vector3Int" },
+        ];
+
+        XrefMapReference[] processed = new XrefMapService(NullLogger<XrefMapService>.Instance).Process(apiUrl, references, ["UnityEngine"], isPackage: false, shortVersion);
+
+        Assert.Equal($"{apiUrl}{expectedPage}.html", processed[0].Href);
     }
 
     private static async Task<XrefMap> LoadAsync(string xrefMapText)
