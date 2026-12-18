@@ -41,5 +41,8 @@
       "Bash(git push * -f)",
       "Bash(git push * -f *)"
     ]
+  },
+  "worktree": {
+    "baseRef": "head"
   }
 }
