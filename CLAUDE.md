@@ -56,4 +56,6 @@ Prerequisites, build and test command: `README.md` "Contribute". CI runs the sam
 - Git tags: UnityCsReference uses lightweight tags; needle-mirror package repositories use
   annotated tags. Code reading `Tag.Target` must handle both.
 - Commits and PR titles: Conventional Commits (`fix:`, `feat:`, `ci:`, `chore(deps):`).
+- PR whose change users notice (a `feat` or `fix` title, or a breaking `!`) -> its line under `## [Unreleased]` in
+  `CHANGELOG.md`, in the same PR; a breaking change under `### Breaking changes`, saying what the user must change.
 - Backlog: GitHub issues, conventions in `BACKLOG.md`.
